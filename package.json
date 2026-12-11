@@ -67,7 +67,7 @@
   },
   "devDependencies": {
     "@types/n3": "1.26.1",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
