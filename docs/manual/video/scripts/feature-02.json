@@ -1,0 +1,149 @@
+{
+ "title": "入力項目の設定",
+ "output": "features/02-入力項目の設定.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　02",
+     "title": "入力項目の設定",
+     "subtitle": "研究代表者向け：入力画面に並べる項目を用意します",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "「設定・入出力」→「入力項目の設定」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^入力項目の設定"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "はじめに「標準の入力項目を入れる」を押すと、よく使う項目がまとめて入ります\nすでに設定がある種類はそのまま残ります",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "標準の入力項目を入れる"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "項目を足す例：一次史料に「所蔵機関」を足します。一次史料の「編集」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "css": "div.lg\\:flex-row:has-text(\"使う種類: 一次史料\") >> a:has-text(\"編集\")"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "「歴史研究でよく使う項目」の「＋所蔵機関」を押します",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 900,
+     "target": {
+      "text": "歴史研究でよく使う項目",
+      "exact": false
+     },
+     "offset": 140
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "所蔵機関"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "いちばん下に「所蔵機関」が加わりました\n一覧にない項目は「項目を追加」で、項目名と入れるものを選びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "role": "button",
+      "name": "項目を追加"
+     },
+     "offset": 400
+    }
+   ]
+  },
+  {
+   "caption": "「保存」を押すと、入力画面にすぐ反映されます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "保存"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "一次史料の入力画面に「所蔵機関」の欄が出ました",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}/entities/new",
+     "wait": 2200
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^一次史料"
+     },
+     "wait": 1500
+    },
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "dataField": "schema:holdingArchive"
+     },
+     "offset": 350
+    }
+   ]
+  }
+ ]
+}

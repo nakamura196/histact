@@ -1,0 +1,396 @@
+{
+ "title": "7. 根拠をさかのぼる",
+ "output": "usecases/A-天保期A村の人口変動/7-根拠をさかのぼる.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "7. 根拠をさかのぼる",
+     "subtitle": "論文草稿から、つながりをたどって元の史料と所蔵機関まで戻ります",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "論文の「人口減少は二段階」という主張は、どの史料に基づくのか？\n検索欄で論文草稿を探します",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "placeholder": "このプロジェクトを検索"
+     },
+     "text": "論文草稿",
+     "wait": 700,
+     "delay": 180
+    },
+    {
+     "do": "press",
+     "key": "Enter",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "論文草稿を開きます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^論文草稿「天保期A村の人口変動」"
+     },
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "「つながり」を「表」にすると、この論文を生んだ作業が分かります",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 2000
+    }
+   ]
+  },
+  {
+   "caption": "「論文草稿の執筆」を開くと、使ったのは歴史叙述「二段階で進んだ」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^論文草稿の執筆"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "歴史叙述を開き、つながりの表を見ると…",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^A村の人口減少は二段階で進んだ"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 1000,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "caption": "…「人口減少の要因の検討」から生まれたと分かります。開きます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^人口減少の要因の検討"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "使った知見のうち「天保3年のA村は82戸・412人」を開くと、根拠は翻刻テキスト",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^天保3年のA村は82戸・412人"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "翻刻テキストを開き、つながりの表から翻刻の作業へ",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^翻刻テキスト（天保3年\\ 人別改帳）"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 1000,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 1800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^翻刻:\\ A村\\ 宗門人別改帳（天保3年）"
+     },
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "翻刻の元は一次史料「A村 宗門人別改帳（天保3年）」",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1000,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^A村\\ 宗門人別改帳（天保3年）"
+     },
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "その所蔵機関は「架空市立歴史資料館」、請求記号は A-1-3。論文から原本までたどれました",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2000,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-7-source",
+     "scrollText": "記録の内容"
+    }
+   ]
+  },
+  {
+   "caption": "「つながり」の「たどる範囲」を広げると、何段先まで一度に表で見られます",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}/search?q=%E8%AB%96%E6%96%87%E8%8D%89%E7%A8%BF",
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^論文草稿「天保期A村の人口変動」"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 1000,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    },
+    {
+     "do": "select",
+     "target": {
+      "role": "combobox",
+      "hasText": "段先まで"
+     },
+     "label": "3 段先まで",
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 2200
+    },
+    {
+     "do": "snap",
+     "name": "story-7-network",
+     "select": {
+      "hasText": "段先まで",
+      "label": "3 段先まで"
+     },
+     "clickButtons": [
+      "表"
+     ],
+     "scrollText": "つながり"
+    }
+   ]
+  },
+  {
+   "caption": "「閲覧する」→「年表」：問いから論文まで、研究の流れが時間順に並びます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^閲覧する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^年表"
+     },
+     "wait": 3500
+    },
+    {
+     "do": "snap",
+     "name": "story-7-timeline",
+     "wait": 4000
+    }
+   ]
+  },
+  {
+   "caption": "最後に「設定・入出力」→「データの書き出し」で、記録を CSV に保存できます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^データの書き出し"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "download",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "CSV をダウンロード"
+     },
+     "as": "csv",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "caption": "CSV は Excel でそのまま開けます（1 行に 1 つの記録）",
+   "actions": [
+    {
+     "do": "csv",
+     "file": "{csv}",
+     "rows": 9,
+     "cols": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "title": "ダウンロードした CSV（先頭の行）"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ]
+  }
+ ]
+}

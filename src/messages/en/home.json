@@ -1,0 +1,49 @@
+{
+  "HomePage": {
+    "subtitle": "Research data management system",
+    "mainTitle": "Record historical research\nby linking your work and sources",
+    "description": "Record research work — surveying sources, extracting information, interpreting, writing — together with the sources used and the outputs produced. Works with your GakuNin RDM projects.",
+    "features": {
+      "recording": {
+        "title": "Record your work",
+        "description": "Keep when, where and who did what, with which sources."
+      },
+      "context": {
+        "title": "Trace the evidence",
+        "description": "Follow a finding back to the work and sources it came from."
+      },
+      "process": {
+        "title": "Work together",
+        "description": "Share records with project members; every change is kept."
+      }
+    },
+    "cta": {
+      "description": "Sign in with your GakuNin RDM account to see your projects."
+    },
+    "signedInLead": "Your projects on GakuNin RDM. Open one to start recording.",
+    "aboutLink": "About HistAct"
+  },
+  "ProjectList": {
+    "lead": "Your projects on GakuNin RDM. Open a project to record or browse.",
+    "loading": "Loading projects…",
+    "errorTitle": "Could not show your projects",
+    "loadFailed": "Could not load the project list",
+    "sessionExpired": "Your login has expired. Please sign in again.",
+    "needLogin": "Sign in to see your projects.",
+    "signIn": "Sign in with GakuNin RDM",
+    "stale": "Could not reach GakuNin RDM, so the last saved list is shown (it may be out of date).",
+    "empty": "You are not in any project yet",
+    "emptyHint": "Create a project on GakuNin RDM, or ask to be added to one.",
+    "public": "Public",
+    "private": "Private",
+    "records": "Research records: {count}",
+    "noRecords": "No records yet",
+    "updated": "Updated: {date}",
+    "created": "Created: {date}",
+    "open": "Open",
+    "openInRdm": "Open in RDM",
+    "newWindow": "(opens in a new window)",
+    "prevPage": "Previous page",
+    "nextPage": "Next page"
+  }
+}

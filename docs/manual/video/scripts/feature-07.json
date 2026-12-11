@@ -1,0 +1,190 @@
+{
+ "title": "検索",
+ "output": "features/07-検索.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　07",
+     "title": "検索",
+     "subtitle": "作業の記録・史料・人を、言葉で探します",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "画面上の「このプロジェクトを検索」に言葉を入れて Enter",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "placeholder": "このプロジェクトを検索"
+     },
+     "text": "宗門",
+     "wait": 600,
+     "delay": 220
+    },
+    {
+     "do": "press",
+     "key": "Enter",
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "作業の記録も史料も、まとめて見つかります。どこに一致したかも出ます",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": "link",
+      "nameRe": "^A村 宗門人別改帳",
+      "nth": 0
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "「作業の記録」「史料・成果物」や「記録の種類」で絞り込めます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^史料・成果物"
+     },
+     "wait": 2200
+    }
+   ]
+  },
+  {
+   "caption": "「参加しているすべてのプロジェクト」で、ほかのプロジェクトも一緒に探せます",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": "button",
+      "name": "参加しているすべてのプロジェクト"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "読み（ひらがな）でも探せます。ただし「よみ」が空の記録は見つからず、案内が出ます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "placeholder": "探したい言葉"
+     },
+     "text": "ごにんぐみ",
+     "wait": 500,
+     "delay": 200,
+     "clear": true
+    },
+    {
+     "do": "press",
+     "key": "Enter",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "史料の「よみ」に読みを入れておきます：史料の画面で「編集」→「よみ」→「保存」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{sourcePath}",
+     "wait": 2200
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "編集"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:alternateName"
+     },
+     "text": "びーむら ごにんぐみちょう",
+     "clear": true,
+     "delay": 110,
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "保存"
+     },
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "もう一度「ごにんぐみ」で探すと見つかります。結果に「よみに一致」と出ます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "placeholder": "このプロジェクトを検索"
+     },
+     "text": "ごにんぐみ",
+     "delay": 200,
+     "wait": 500
+    },
+    {
+     "do": "press",
+     "key": "Enter",
+     "wait": 2800
+    },
+    {
+     "do": "hover",
+     "target": {
+      "text": "よみに一致",
+      "exact": true
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "ひらがなとカタカナは区別しません\n「シュウモン」でも、宗門人別改帳が見つかります",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "placeholder": "探したい言葉"
+     },
+     "text": "シュウモン",
+     "clear": true,
+     "delay": 200,
+     "wait": 500
+    },
+    {
+     "do": "press",
+     "key": "Enter",
+     "wait": 2800
+    }
+   ]
+  }
+ ]
+}

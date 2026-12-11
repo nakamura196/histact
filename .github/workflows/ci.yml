@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: hisrepo
+          POSTGRES_PASSWORD: hisrepo
+          POSTGRES_DB: hisrepo
+        # Same host port as docker-compose.yml: package.json scripts
+        # (test:store etc.) hardcode 127.0.0.1:54329.
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U hisrepo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://hisrepo:hisrepo@127.0.0.1:54329/hisrepo
+      DIRECT_URL: postgresql://hisrepo:hisrepo@127.0.0.1:54329/hisrepo
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history so the docs check can diff against the base branch.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+
+      # Flags code changes whose documents were not updated (rules: CONTRIBUTING.md).
+      # Fails only on errors; warnings are shown as annotations on the PR.
+      - name: Docs check
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: npm run -s docs:check -- --base "origin/$BASE_REF"
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: npm audit (high and above)
+        run: npm audit --audit-level=high
+
+      - name: Typecheck (app)
+        run: npm run typecheck
+
+      - name: Lint
+        run: npx eslint .
+
+      - name: Typecheck (CLI)
+        run: npm run -s typecheck:cli
+
+      - name: Ontology (generated.ts up to date, sanity checks)
+        run: npm run ontology:check
+
+      - name: Unit tests (no DB)
+        run: |
+          npx tsx scripts/dev/test-dates.ts
+          npx tsx scripts/dev/test-merge.ts
+
+      - name: Apply migrations to a fresh database
+        run: npx prisma migrate deploy
+
+      - name: Store smoke test (DB)
+        run: npm run test:store
+
+      - name: Search normalization tests (DB)
+        run: npx tsx scripts/dev/test-search-normalize.ts

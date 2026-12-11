@@ -1,0 +1,203 @@
+{
+ "title": "史料を登録してつなぐ",
+ "output": "features/04-史料を登録してつなぐ.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　04",
+     "title": "史料を登録してつなぐ",
+     "subtitle": "一次史料を登録し、それを使った作業の記録とつなぎます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "「史料・成果物を登録」→「一次史料」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "史料・成果物を登録"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^一次史料"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルと成立年代を入れます。「天保7年」は 1836年として並びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "B村 五人組帳（天保7年）",
+     "wait": 700,
+     "delay": 90
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:dateCreated"
+     },
+     "text": "天保7年",
+     "wait": 1500,
+     "delay": 150
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:identifier"
+     },
+     "text": "B-3-7",
+     "wait": 700,
+     "delay": 90
+    }
+   ]
+  },
+  {
+   "caption": "所蔵機関を候補から選び、「登録する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:holdingArchive"
+     },
+     "text": "文書館",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "架空県立文書館"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/entities/[0-9a-f-]+$",
+     "wait": 2400
+    },
+    {
+     "do": "saveUrl",
+     "as": "source"
+    }
+   ]
+  },
+  {
+   "caption": "史料の画面の「この記録を使った作業」→「既存の作業に追加」",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 900,
+     "target": {
+      "text": "この記録を使った作業",
+      "exact": true
+     },
+     "offset": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "既存の作業に追加"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "作業のタイトルで絞り込み、選んで「追加する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "within": "dialog",
+      "css": "input"
+     },
+     "text": "名主家",
+     "wait": 1200,
+     "delay": 200
+    },
+    {
+     "do": "click",
+     "target": {
+      "within": "dialog",
+      "text": "架空県立文書館での名主家文書の調査"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "追加する",
+      "within": "dialog"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "つながりました。作業の記録の「使った史料」にも入ります",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "この記録を使った作業",
+      "exact": true
+     },
+     "offset": 160
+    }
+   ]
+  },
+  {
+   "caption": "まだ記録していない作業なら「この記録を使った作業を記録する」で、史料が入った入力画面が開きます",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "この記録を使った作業を記録する"
+     },
+     "wait": 1500
+    }
+   ]
+  }
+ ]
+}

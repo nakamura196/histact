@@ -1,0 +1,408 @@
+{
+ "title": "3. 翻刻する",
+ "output": "usecases/A-天保期A村の人口変動/3-翻刻する.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "3. 翻刻する",
+     "subtitle": "OCR ソフトの下読みを人の目で校訂し、翻刻テキストを作ります",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "問い: 天保飢饉の前後で、A村の人口はどう変わったのか\n撮影した人別改帳を翻刻します。まず、できた翻刻テキストを「史料・成果物を登録」で登録します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "史料・成果物を登録"
+     },
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "種類は「データ（翻刻テキストなど）」を選びます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^データ（翻刻テキストなど）"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "名前を入れて「登録する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "翻刻テキスト（天保3年 人別改帳）",
+     "wait": 700,
+     "delay": 90
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/entities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "翻刻の作業を記録します：「作業を記録する」→「史料の編集（翻刻・校訂）」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^史料の編集"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトル・日付・方法を入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "翻刻: A村 宗門人別改帳（天保3年）",
+     "wait": 700,
+     "delay": 70
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年6月10日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "hisrepo:appliedMethod"
+     },
+     "text": "OCR下読みの後、人手で校訂",
+     "wait": 700,
+     "delay": 80
+    }
+   ]
+  },
+  {
+   "caption": "関わった人：翻刻した人を選び、OCR ソフトも「ソフトウェア・AI モデル」として登録します",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "文書",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "文書 太郎"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#wasAssociatedWith\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith",
+      "i": 1
+     },
+     "text": "古文書OCR ver.2（架空）",
+     "wait": 1400,
+     "delay": 80
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^ソフトウェア・AI モデル(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "使った史料には元の人別改帳を、できた成果には翻刻テキストを選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "天保3",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村 宗門人別改帳（天保3年）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated"
+     },
+     "text": "翻刻テキスト",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "翻刻テキスト（天保3年 人別改帳）"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "史料 → 翻刻 → 翻刻テキスト、とつながりました",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-3-editing",
+     "scrollText": "記録の内容"
+    }
+   ]
+  },
+  {
+   "caption": "残り 3 点（天保5年・天保9年の人別改帳、過去帳）の翻刻も、同じように記録しておきます",
+   "actions": []
+  },
+  {
+   "cut": true,
+   "actions": [
+    {
+     "do": "apiFind",
+     "as": "TARO",
+     "label": "文書 太郎"
+    },
+    {
+     "do": "apiFind",
+     "as": "OCR",
+     "label": "古文書OCR ver.2（架空）"
+    },
+    {
+     "do": "apiCreate",
+     "as": "T5",
+     "kind": "entity",
+     "type": "prov:Entity",
+     "values": {
+      "rdfs:label": "翻刻テキスト（天保5年 人別改帳）"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "T5E",
+     "kind": "activity",
+     "type": "hisrepo:SourceEditing",
+     "values": {
+      "rdfs:label": "翻刻: A村 宗門人別改帳（天保5年）",
+      "prov:startedAtTime": "2026-06-10",
+      "hisrepo:appliedMethod": "OCR下読みの後、人手で校訂",
+      "prov:used": "{S5}",
+      "prov:wasAssociatedWith": [
+       "{TARO}",
+       "{OCR}"
+      ],
+      "prov:generated": "{T5}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "T9",
+     "kind": "entity",
+     "type": "prov:Entity",
+     "values": {
+      "rdfs:label": "翻刻テキスト（天保9年 人別改帳）"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "T9E",
+     "kind": "activity",
+     "type": "hisrepo:SourceEditing",
+     "values": {
+      "rdfs:label": "翻刻: A村 宗門人別改帳（天保9年）",
+      "prov:startedAtTime": "2026-06-10",
+      "hisrepo:appliedMethod": "OCR下読みの後、人手で校訂",
+      "prov:used": "{S9}",
+      "prov:wasAssociatedWith": [
+       "{TARO}",
+       "{OCR}"
+      ],
+      "prov:generated": "{T9}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "TK",
+     "kind": "entity",
+     "type": "prov:Entity",
+     "values": {
+      "rdfs:label": "翻刻テキスト（過去帳）"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "TKE",
+     "kind": "activity",
+     "type": "hisrepo:SourceEditing",
+     "values": {
+      "rdfs:label": "翻刻: 架空寺 過去帳（天保年間）",
+      "prov:startedAtTime": "2026-06-10",
+      "hisrepo:appliedMethod": "OCR下読みの後、人手で校訂",
+      "prov:used": "{KAKO}",
+      "prov:wasAssociatedWith": [
+       "{TARO}",
+       "{OCR}"
+      ],
+      "prov:generated": "{TK}"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^閲覧する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^年表"
+     },
+     "wait": 3500
+    }
+   ]
+  },
+  {
+   "caption": "年表でも、翻刻の作業が 4 件並びました",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "text": "翻刻: A村 宗門人別改帳（天保3年）",
+      "exact": true
+     },
+     "wait": 1500
+    }
+   ]
+  }
+ ]
+}

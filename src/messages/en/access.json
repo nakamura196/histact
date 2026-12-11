@@ -1,0 +1,19 @@
+{
+  "ProjectAccess": {
+    "checking": "Checking whether you can view this project…",
+    "signinTitle": "Sign in to view this project",
+    "signinBody": "This project is private on GakuNin RDM. Sign in as a member of the project to view it.",
+    "signinExpired": "Your login has expired. This project is private; sign in again to view it.",
+    "signin": "Sign in with GakuNin RDM",
+    "forbiddenTitle": "You do not have permission to view this project",
+    "forbiddenBody": "You do not seem to be a member of this project on GakuNin RDM. Ask a project administrator to add you if you need access.",
+    "notFoundTitle": "Project not found",
+    "notFoundBody": "This project does not exist on GakuNin RDM. Please check the URL.",
+    "unavailableTitle": "The project cannot be opened right now",
+    "unavailableBody": "Could not check your access with GakuNin RDM. Please try again in a moment.",
+    "retry": "Try again",
+    "backToProjects": "Back to projects",
+    "readOnlyTitle": "You can only view this project",
+    "readOnlyBody": "You do not have write permission for this project in GakuNin RDM, so records cannot be added or edited. Ask a project administrator if you need access."
+  }
+}

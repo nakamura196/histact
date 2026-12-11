@@ -1,0 +1,132 @@
+// Prisma schema for HistAct.
+//
+// Postgres is the source of truth. RDF (Turtle / the Dydra graph) is generated
+// from these tables by src/lib/rdf/export.ts. See
+// docs/blog/why-rdf-store-is-not-suitable-for-routine-editing.md for the
+// rationale behind moving the source of truth from Dydra to Postgres.
+
+generator client {
+  provider   = "prisma-client-js"
+  // Query compiler in JS/Wasm (no Rust engine binary): required on Cloudflare Workers.
+  // PrismaClient must then be given a driver adapter (see src/lib/db.ts).
+  engineType = "client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")  // Supabase Transaction pooler (port 6543)
+  directUrl = env("DIRECT_URL")    // Supabase Direct connection (port 5432), used by `prisma migrate`
+}
+
+model ApiKey {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id")
+  hash       String    @unique
+  prefix     String
+  label      String?
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(6)
+
+  @@index([userId])
+  @@map("api_keys")
+}
+
+// A GakuNin RDM node. Created lazily on first write / import.
+model Project {
+  id        String     @id                                  // RDM node ID (e.g. "zzexample")
+  graphUri  String     @unique @map("graph_uri")            // Named graph the export is published to
+  title     String?
+  rdmSyncedAt DateTime? @map("rdm_synced_at") @db.Timestamptz(6) // last time title was refreshed from RDM
+  rdmNode   Json?      @map("rdm_node")                     // last RDM node seen (user-independent attributes), served while RDM is re-checked in the background
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  resources Resource[]
+  members   ProjectMember[]
+
+  @@map("projects")
+}
+
+enum ResourceKind {
+  activity
+  entity
+  agent
+  profile   // sh:NodeShape / sh:PropertyShape
+  schema    // rdfs:Class, rdf:Property, skos:Concept, vocabularies, ...
+  other
+}
+
+// One RDF subject in a project graph.
+//
+// `props` holds every triple of the subject except rdf:type, as
+//   { "<predicate IRI>": [ { "type": "uri"|"bnode"|"literal", "value": "...",
+//                            "datatype"?: "...", "xml:lang"?: "..." } ] }
+// (the SPARQL 1.1 JSON results term shape), so a round trip through the RDB
+// is lossless. `label`, `startedAt`, `endedAt` are derived from props on every
+// write and exist only for listing / sorting.
+model Resource {
+  id         String       @id @default(uuid()) @db.Uuid
+  projectId  String       @map("project_id")
+  project    Project      @relation(fields: [projectId], references: [id])
+  uri        String                                          // subject IRI, or "_:label" for blank nodes
+  kind       ResourceKind
+  types      String[]                                        // rdf:type IRIs
+  props      Json         @default("{}")
+  label      String?
+  startedAt  String?      @map("started_at")                 // lexical form; data contains "2019-07"
+  endedAt    String?      @map("ended_at")
+  version    Int          @default(1)                        // optimistic lock
+  createdBy  String?      @map("created_by")
+  updatedBy  String?      @map("updated_by")
+  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt  DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  revisions  ResourceRevision[]
+
+  @@unique([projectId, uri])
+  @@index([projectId, kind, createdAt(sort: Desc)])
+  @@index([types], type: Gin)
+  @@index([props(ops: JsonbPathOps)], type: Gin)
+  @@map("resources")
+}
+
+// One-way cache of RDM permissions (RDM stays authoritative).
+// Browser-session writes always re-check RDM live and refresh this row.
+// API-key writes (no RDM token) are allowed only if this row says "write"
+// and was verified recently — see src/lib/store/access.ts.
+model ProjectMember {
+  projectId   String   @map("project_id")
+  project     Project  @relation(fields: [projectId], references: [id])
+  userId      String   @map("user_id")
+  permissions String[]
+  verifiedAt  DateTime @map("verified_at") @db.Timestamptz(6)
+
+  @@id([projectId, userId])
+  @@map("project_members")
+}
+
+// Snapshot of a resource *before* each update / delete (edit history).
+model ResourceRevision {
+  id         BigInt   @id @default(autoincrement())
+  resourceId String   @map("resource_id") @db.Uuid
+  resource   Resource @relation(fields: [resourceId], references: [id])
+  version    Int                                     // version number of the snapshot
+  types      String[]
+  props      Json
+  deleted    Boolean  @default(false)                // snapshot was taken by a delete
+  userId     String?  @map("user_id")                // who made the change that replaced this snapshot
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([resourceId, version(sort: Desc)])
+  @@map("resource_revisions")
+}
+
+// Display names of GakuNin RDM users, so screens can say "史料 花子 さんが"
+// instead of a user id. A cache only (RDM stays authoritative): filled at
+// sign-in and when a project's RDM contributors are read.
+model UserProfile {
+  id        String   @id                                     // RDM user id (same as created_by / user_id elsewhere)
+  name      String
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("user_profiles")
+}

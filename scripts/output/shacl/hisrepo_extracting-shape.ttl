@@ -1,0 +1,82 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix hisrepo: <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix shape: <urn:hisrepo-shape:> .
+
+shape:HisrepoExtractingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Extracting ;
+  rdfs:label "hisrepo:Extracting" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:used ;
+      sh:name "prov:used" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:appliedAlgorithm ;
+      sh:name "hisrepo:appliedAlgorithm" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:File ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path hisrepo:appliedMethod ;
+      sh:name "hisrepo:appliedMethod" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:HistoricalKnowledge ;
+      sh:order 5
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 6
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 7
+    ] ,
+    [
+      sh:path schema:instrument ;
+      sh:name "schema:instrument" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:SoftwareAgent ;
+      sh:maxCount 1 ;
+      sh:order 8
+    ] .

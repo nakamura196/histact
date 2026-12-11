@@ -1,0 +1,49 @@
+{
+  "HomePage": {
+    "subtitle": "研究データ管理システム",
+    "mainTitle": "歴史研究の「作業」と史料を\nつないで記録する",
+    "description": "史料の調査、情報の取り出し、解釈、論文の執筆といった研究の作業を、使った史料やできた成果と結びつけて記録します。GakuNin RDM のプロジェクトごとに使えます。",
+    "features": {
+      "recording": {
+        "title": "作業を記録する",
+        "description": "いつ、どこで、誰が、どの史料を使って何をしたかを残します。"
+      },
+      "context": {
+        "title": "根拠をたどる",
+        "description": "知見がどの作業と史料から生まれたかを、あとからたどれます。"
+      },
+      "process": {
+        "title": "共同研究で使う",
+        "description": "プロジェクトの参加者で記録を共有し、変更の履歴も残ります。"
+      }
+    },
+    "cta": {
+      "description": "GakuNin RDM のアカウントでサインインすると、参加しているプロジェクトが表示されます。"
+    },
+    "signedInLead": "GakuNin RDM で参加しているプロジェクトです。プロジェクトを開くと記録を始められます。",
+    "aboutLink": "HistAct について"
+  },
+  "ProjectList": {
+    "lead": "GakuNin RDM で参加しているプロジェクトです。プロジェクトを開くと、記録の入力や閲覧ができます。",
+    "loading": "プロジェクトを読み込み中…",
+    "errorTitle": "プロジェクトを表示できませんでした",
+    "loadFailed": "プロジェクトの一覧を取得できませんでした",
+    "sessionExpired": "ログインの有効期限が切れました。もう一度サインインしてください。",
+    "needLogin": "プロジェクトの一覧を見るにはサインインしてください。",
+    "signIn": "GakuNin RDM でサインイン",
+    "stale": "GakuNin RDM に接続できなかったため、前回取得した一覧を表示しています（最新でない可能性があります）。",
+    "empty": "参加しているプロジェクトはまだありません",
+    "emptyHint": "GakuNin RDM でプロジェクトを作るか、参加者に追加してもらってください。",
+    "public": "公開",
+    "private": "非公開",
+    "records": "研究の記録 {count}",
+    "noRecords": "まだ記録はありません",
+    "updated": "更新: {date}",
+    "created": "作成: {date}",
+    "open": "開く",
+    "openInRdm": "RDM で開く",
+    "newWindow": "（新しいウィンドウで開きます）",
+    "prevPage": "前のページ",
+    "nextPage": "次のページ"
+  }
+}

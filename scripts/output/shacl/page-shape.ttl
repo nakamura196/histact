@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix hisrepo: <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix shape: <urn:hisrepo-shape:> .
+
+shape:PageShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Page ;
+  rdfs:label "基本ページ" ;
+  rdfs:comment "「About us」のような、あまり更新されない内容の場合は <em>基本ページ</em> を使ってください。" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "本文" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .

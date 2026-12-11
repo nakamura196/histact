@@ -1,0 +1,223 @@
+{
+ "title": "6. 論文を書く",
+ "output": "usecases/A-天保期A村の人口変動/6-論文を書く.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "6. 論文を書く",
+     "subtitle": "まとめた叙述をもとに、論文草稿を書きます",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "問い: 天保飢饉の前後で、A村の人口はどう変わったのか\n書き始めた論文草稿を「史料・成果物を登録」で登録します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "史料・成果物を登録"
+     },
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "種類は「論文・出版物」を選びます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^論文・出版物"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルを入れて「登録する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "論文草稿「天保期A村の人口変動」",
+     "wait": 700,
+     "delay": 100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/entities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "執筆の作業を記録します：「作業を記録する」→「叙述（論文・発表を書く）」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^叙述"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトル・開始日・関わった人を入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "論文草稿の執筆",
+     "wait": 700,
+     "delay": 100
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年8月1日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "史料",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "史料 花子"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "使った史料には歴史叙述を、できた成果には論文草稿を選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "二段階",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村の人口減少は二段階で進んだ"
+     },
+     "wait": 900
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated"
+     },
+     "text": "論文草稿",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "論文草稿「天保期A村の人口変動」"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "問いから論文草稿まで、研究の流れがすべて記録されました",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-6-narrating",
+     "scrollText": "記録の内容"
+    }
+   ]
+  }
+ ]
+}

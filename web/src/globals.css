@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import 'vis-timeline/styles/vis-timeline-graph2d.min.css';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@plugin "@tailwindcss/typography";
+
+/*
+ * Placeholders (U-32): Tailwind's default is the text colour at 50% opacity
+ * (about 3.4:1 on white). gray-500 on white is 4.8:1; in dark mode gray-300 on
+ * the gray-700/900 fields is above 7:1. Utilities such as placeholder-gray-600 still win.
+ */
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-500);
+    opacity: 1;
+  }
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: var(--color-gray-300);
+  }
+}
+
+/* Timeline (ProjectTimelineView): short records drawn as a coloured dot with a readable title beside it. */
+.timeline-container .vis-item.vis-point.tl-short {
+  color: var(--color-gray-900, #111827);
+  background: transparent;
+  border: none;
+}
+.timeline-container .vis-item.vis-dot.tl-short {
+  border-color: var(--tl-color, #6b7280);
+  border-width: 5px;
+  border-radius: 5px;
+}
+.dark .timeline-container .vis-item.vis-point.tl-short {
+  color: var(--color-gray-100, #f3f4f6);
+}

@@ -1,0 +1,13 @@
+{
+  "label": "碑文",
+  "targetClass": "hisrepo:PrimarySource",
+  "description": "ユースケース C（架空の碑文データ）の一次史料の入力項目",
+  "properties": [
+    { "path": "rdfs:label", "name": "碑文", "valueKind": "text", "minCount": 1, "maxCount": 1, "order": 0 },
+    { "path": "schema:identifier", "name": "碑文の番号", "valueKind": "text", "maxCount": 1, "order": 1, "description": "例: CIF I 35（架空の碑文集成の巻と番号）" },
+    { "path": "", "name": "出土地", "valueKind": "text", "maxCount": 1, "order": 2 },
+    { "path": "schema:dateCreated", "name": "年代", "valueKind": "date", "maxCount": 1, "order": 3 },
+    { "path": "dcterms:isPartOf", "name": "碑文集成", "valueKind": "source", "order": 4 },
+    { "path": "schema:description", "name": "翻刻と訳", "valueKind": "longText", "maxCount": 1, "order": 5 }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "Common": {
+    "title": "HistAct",
+    "description": "Research Data Management System",
+    "home": "Home"
+  },
+  "Auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "signInWith": "Sign in with GakuNin RDM",
+    "welcome": "Welcome",
+    "profile": "Profile",
+    "noName": "No Name",
+    "noEmail": "No Email",
+    "reloginTitle": "Please sign in again",
+    "reloginSessionExpired": "Your login session has expired.",
+    "reloginTokenExpired": "Your GakuNin RDM login has expired.",
+    "reloginUnauthorized": "You need to sign in for this.",
+    "reloginHint": "After signing in you will return to this page. You can keep reading what is shown.",
+    "relogin": "Sign in again",
+    "accountMenu": "Account menu",
+    "reloginDraftHint": "What you have entered will be put back on this page after you sign in (it is not saved yet).",
+    "draftRestored": "What you entered before signing in again has been put back. It is not saved yet: check it, then save.",
+    "draftDiscard": "Discard the restored input"
+  },
+  "ProfilePage": {
+    "title": "Profile",
+    "accountInfo": "Account Information",
+    "name": "Name",
+    "email": "Email",
+    "userId": "User ID",
+    "sessionExpires": "Login valid until",
+    "apiAccess": "API Access",
+    "accessToken": "Access Token",
+    "sessionError": "Session Error",
+    "notSet": "Not set",
+    "noName": "No Name",
+    "noEmail": "No Email",
+    "apiKeys": {
+      "title": "API Keys",
+      "description": "Issue keys to access the API from scripts or external tools. The plaintext key is shown only once at creation — store it somewhere safe.",
+      "labelPlaceholder": "Key purpose (e.g. batch import script)",
+      "create": "Create key",
+      "creating": "Creating…",
+      "createdNotice": "New API key created. You won't be able to see it again after closing this notice.",
+      "copy": "Copy",
+      "dismiss": "Dismiss",
+      "loading": "Loading…",
+      "empty": "No API keys yet",
+      "unnamed": "(unnamed)",
+      "createdAt": "Created",
+      "lastUsedAt": "Last used",
+      "revoke": "Revoke",
+      "confirmRevoke": "Revoke this key? This cannot be undone."
+    },
+    "developer": "For developers (API keys, etc.)",
+    "developerHint": "Needed only when using HistAct from scripts or the command line."
+  },
+  "ResourceKinds": {
+    "activity": "Work records",
+    "entity": "Sources & outputs",
+    "agent": "People & organizations",
+    "profile": "Form settings",
+    "schema": "Vocabulary",
+    "other": "Other"
+  }
+}

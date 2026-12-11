@@ -1,0 +1,9 @@
+# 媒介中心性（正規化）の上位 8 人。架空のデータ
+1	0.441	M. Fictius Rufus	ingenuus	A
+2	0.323	M. Fictius Hermes	libertus	A
+3	0.308	C. Imaginius Celer	ingenuus	B
+4	0.210	P. Nonius Verus	ingenuus	B
+5	0.145	L. Varius Probus	ingenuus	A
+6	0.115	M. Fictius Eros	libertus	A
+7	0.113	M. Fictius Rufus f.	ingenuus	A
+8	0.112	Fictia Chloe	liberta	A

@@ -1,0 +1,400 @@
+{
+ "title": "5. まとめ上げる",
+ "output": "usecases/A-天保期A村の人口変動/5-まとめ上げる.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "5. まとめ上げる",
+     "subtitle": "知見どうしを結びつけ、人口減少の要因を考えます",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "問い: 天保飢饉の前後で、A村の人口はどう変わったのか\n6 つの知見から「人口減少は二段階で進んだ」と考えました。まず、その結論を登録します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "史料・成果物を登録"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^歴史叙述"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "種類は「歴史叙述」。タイトルと説明を入れて「登録する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "A村の人口減少は二段階で進んだ",
+     "wait": 700,
+     "delay": 100
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:description"
+     },
+     "text": "天保4〜5年は凶作に伴う死亡の増加、天保7年以降は欠落による流出が主因であった。",
+     "wait": 700,
+     "delay": 45
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/entities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "考えた作業を記録します：「作業を記録する」→「まとめ上げ（総合）」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^まとめ上げ"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルと日付を入れ、関わった人を選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "人口減少の要因の検討",
+     "wait": 700,
+     "delay": 90
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年7月15日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "2026年7月30日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "史料",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "史料 花子"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#wasAssociatedWith\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith",
+      "i": 1
+     },
+     "text": "統計",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "統計 次郎"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "使った史料：もとにした知見を選びます（ここでは凶作と死亡の 2 件）",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "凶作",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "天保4年は大凶作で年貢が半免された"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 1
+     },
+     "text": "死亡者",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "天保4〜5年の死亡者は平年の約3倍（年28人）"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "できた成果：さきほど登録した歴史叙述を選び、「登録する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated"
+     },
+     "text": "二段階",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村の人口減少は二段階で進んだ"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "残りの知見と、知見どうしの関係（凶作 → 死亡の増加 など 3 件）も登録しておきます",
+   "actions": []
+  },
+  {
+   "cut": true,
+   "actions": [
+    {
+     "do": "saveUrl",
+     "as": "COLL"
+    },
+    {
+     "do": "apiFind",
+     "as": "K1",
+     "label": "天保3年のA村は82戸・412人"
+    },
+    {
+     "do": "apiFind",
+     "as": "D1",
+     "label": "A村の人口減少は二段階で進んだ"
+    },
+    {
+     "do": "apiUpdate",
+     "id": "{COLL}",
+     "values": {
+      "prov:used": [
+       "{K1}",
+       "{K2}",
+       "{K3}",
+       "{K4}",
+       "{K5}",
+       "{K6}"
+      ]
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "R1",
+     "kind": "entity",
+     "type": "hisrepo:Colligation",
+     "values": {
+      "rdfs:label": "凶作 → 死亡の増加",
+      "schema:additionalType": "hisrepo:AsAResult",
+      "hisrepo:source": "{K6}",
+      "hisrepo:target": "{K4}",
+      "hisrepo:interpretation": "天保4年の凶作が翌年にかけての死亡増加を招いた",
+      "prov:wasGeneratedBy": "{COLL}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "R2",
+     "kind": "entity",
+     "type": "hisrepo:Colligation",
+     "values": {
+      "rdfs:label": "死亡の増加 → 天保5年の人口減",
+      "schema:additionalType": "hisrepo:AsAResult",
+      "hisrepo:source": "{K4}",
+      "hisrepo:target": "{K2}",
+      "prov:wasGeneratedBy": "{COLL}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "R3",
+     "kind": "entity",
+     "type": "hisrepo:Colligation",
+     "values": {
+      "rdfs:label": "欠落 → 天保9年の戸数減",
+      "schema:additionalType": "hisrepo:AsAResult",
+      "hisrepo:source": "{K5}",
+      "hisrepo:target": "{K3}",
+      "hisrepo:interpretation": "天保5年以降の減少は死亡よりも村外流出による",
+      "prov:wasGeneratedBy": "{COLL}"
+     }
+    },
+    {
+     "do": "apiUpdate",
+     "id": "{D1}",
+     "values": {
+      "prov:wasDerivedFrom": [
+       "{R1}",
+       "{R2}",
+       "{R3}"
+      ],
+      "prov:wasGeneratedBy": "{COLL}"
+     }
+    },
+    {
+     "do": "reload",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "まとめ上げの記録ができました。使った知見 6 件と、できた叙述が並びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-5-colligating",
+     "scrollText": "記録の内容"
+    }
+   ]
+  },
+  {
+   "caption": "下の「つながり」を「表」にすると、知見どうしの関係もたどれます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 2200
+    }
+   ]
+  }
+ ]
+}

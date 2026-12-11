@@ -1,0 +1,194 @@
+{
+ "title": "Excel から取り込む",
+ "output": "features/10-Excelから取り込む.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　10",
+     "title": "Excel から取り込む",
+     "subtitle": "テンプレートに書いた記録を、確認してからまとめて取り込みます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "「設定・入出力」→「Excel から取り込む」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^Excel から取り込む"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "「テンプレートをダウンロード（.xlsx）」を押します",
+   "actions": [
+    {
+     "do": "download",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "nameRe": "テンプレートをダウンロード"
+     },
+     "as": "template",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "cut": true,
+   "actions": [
+    {
+     "do": "exec",
+     "cmd": [
+      "node",
+      "scripts/manual/fill-template.cjs",
+      "{template}",
+      "scripts/manual/.filled.xlsx"
+     ],
+     "as": "filled",
+     "value": "scripts/manual/.filled.xlsx"
+    }
+   ]
+  },
+  {
+   "caption": "Excel で「作業の記録」シートに 1 行 1 件を書きます（名前で書けば、人や場所につながります）",
+   "actions": [
+    {
+     "do": "sheet",
+     "file": "{filled}",
+     "sheet": "作業の記録",
+     "rows": 5,
+     "cols": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7
+     ],
+     "title": "テンプレートに書き込んだ例（作業の記録シート）"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ]
+  },
+  {
+   "caption": "「史料・成果物」シートには史料を。成立年代は「天保年間」「1834年頃」とも書けます",
+   "actions": [
+    {
+     "do": "sheet",
+     "file": "{filled}",
+     "sheet": "史料・成果物",
+     "rows": 4,
+     "cols": [
+      0,
+      1,
+      3,
+      4,
+      5
+     ],
+     "title": "テンプレートに書き込んだ例（史料・成果物シート）"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    },
+    {
+     "do": "hidePanel"
+    }
+   ]
+  },
+  {
+   "caption": "保存したファイルを選び、「取り込む内容を確認する」。まだ何も保存されません",
+   "actions": [
+    {
+     "do": "upload",
+     "target": {
+      "css": "input[type=file]"
+     },
+     "file": "{filled}",
+     "wait": 1200
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "取り込む内容を確認する"
+     },
+     "wait": 4000
+    }
+   ]
+  },
+  {
+   "caption": "新しく入る記録の件数と中身、「確認してほしいこと」が出ます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2500,
+     "target": {
+      "text": "新しく入る記録",
+      "exact": false
+     },
+     "offset": 300
+    }
+   ]
+  },
+  {
+   "caption": "よければ「この内容で取り込む」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "この内容で取り込む"
+     },
+     "wait": 4500
+    }
+   ]
+  },
+  {
+   "caption": "取り込みました。同じファイルをもう一度取り込んでも、二重にはなりません",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2000,
+     "target": {
+      "text": "取り込みました。",
+      "exact": false
+     },
+     "offset": 300
+    }
+   ]
+  }
+ ]
+}

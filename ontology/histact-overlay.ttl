@@ -1,0 +1,667 @@
+# HistAct overlay — what the app adds on top of HisRePO.ttl.
+#
+# このファイルに書くのは「HistAct の画面がどう扱うか」だけです。
+# クラスや属性の定義そのもの（rdfs:subClassOf、rdfs:domain など）は HisRePO.ttl が正本です。
+#
+#   ontology/HisRePO.ttl                              HisRePOnto からの写し（npm run ontology:update で取り直す。手で直さない）
+#   ontology/histact-overlay.ttl                      このファイル（画面の名前・ヒント・並び順・種類の分け方）
+#   ontology/proposals/*.ttl                          HisRePO に追加を提案中の語彙（書かれたとおりの日付など）
+#   src/lib/ontology/generated.ts                     上の 3 つから npm run ontology:build が作る（手で直さない）
+#
+# 手順は docs/ontology/README.md を参照。
+#
+# 書き方の決まり
+# - 用語が並ぶ順番は、画面の用語集（CLASS_TERMS / PREDICATE_TERMS）の順番になる。
+# - HisRePO.ttl にも PROV-O などにも無い語をここで使うときは、rdf:type（owl:Class / rdf:Property など）を必ず書く。
+#   型の分からない語があると ontology:build が止まる（綴りの誤りを見つけるため）。
+# - ここに書いた rdfs:subClassOf は「HistAct がそう扱う」という前提であり、書き出す RDF には入らない。
+
+@prefix : <https://github.com/nakamura196/hisrepo_next/blob/main/ontology/histact-overlay.ttl#> .
+@prefix histact: <https://github.com/nakamura196/hisrepo_next/blob/main/ontology/histact-overlay.ttl#> .
+@prefix hisrepo: <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix hico: <http://purl.org/emmedi/hico/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#    Annotation properties used below
+#################################################################
+#
+# skos:prefLabel @ja @en   画面に出す名前（用語集）。これが無い語は、画面では局所名（Collecting など）で出る
+# skos:definition @ja @en  種類を選ぶカードに出す短い説明（ヒント）
+# rdfs:comment @ja         クラスの一覧（語彙・設定）に出す短い注記
+# skos:hiddenLabel @ja     Excel の「種類」欄で受け付ける別名（古い様式の言葉など）
+
+histact:kind a owl:AnnotationProperty ;
+    rdfs:comment "記録の大分類（\"activity\" 作業 / \"entity\" 史料・成果物 / \"agent\" 人・組織）。ふつうは rdfs:subClassOf を prov:Activity / prov:Entity / prov:Agent までたどって自動で決まるので、書くのは例外のときだけ。"@ja .
+
+histact:treeParent a owl:AnnotationProperty ;
+    rdfs:comment "オントロジーが上位クラスを定めていない外部のクラス（schema:Person など）を、HistAct の種類の木のどこに置くか。種類の判定にも使う。"@ja .
+
+histact:offerAsKind a owl:AnnotationProperty ;
+    rdfs:comment "true のクラスは、記録がまだ無いプロジェクトでも「新しく登録」の種類の候補とクラスの一覧に出す。"@ja .
+
+histact:browseOrder a owl:AnnotationProperty ;
+    rdfs:comment "「種類別の一覧」に、記録が無くても出すクラス。数字は兄弟の間での並び順。"@ja .
+
+histact:chooserGroup a owl:AnnotationProperty ;
+    rdfs:comment "種類を選ぶカードのまとまり（activitySources など。見出しの文言は src/messages の KindChooser にある）。Excel の様式の「種類」の選択肢も同じまとまりから作る。"@ja .
+
+histact:chooserOrder a owl:AnnotationProperty ;
+    rdfs:comment "種類を選ぶカードでの並び順（同じ大分類の中で通し番号）。"@ja .
+
+histact:entityGroup a owl:AnnotationProperty ;
+    rdfs:comment "史料・成果物のうち、別に数えて一覧するもの（\"place\" 場所・所蔵機関 / \"file\" 添付ファイル）。"@ja .
+
+histact:isDate a owl:AnnotationProperty ;
+    rdfs:comment "true の属性は、入力項目の設定が無くても日付として読み書きする（和暦などの原文は proposals の …Text 属性に入る）。"@ja .
+
+histact:predicateListOrder a owl:AnnotationProperty ;
+    rdfs:comment "入力項目の設定で「項目」の候補に最初から出す属性。数字は並び順。"@ja .
+
+histact:suggestedDatatype a owl:AnnotationProperty ;
+    rdfs:comment "候補の属性を選んだときに、入力欄の型として提案する datatype。"@ja .
+
+histact:suggestedNodeKind a owl:AnnotationProperty ;
+    rdfs:comment "候補の属性を選んだときに提案する sh:nodeKind（sh:IRI なら、ほかの記録を選ぶ欄になる）。"@ja .
+
+histact:suggestedClass a owl:AnnotationProperty ;
+    rdfs:comment "候補の属性を選んだときに提案する sh:class（選べる記録の種類）。"@ja .
+
+#################################################################
+#    Classes（記録の種類）
+#################################################################
+
+# --- 作業（prov:Activity とその下位） -----------------------------------------
+
+prov:Activity
+    skos:prefLabel "作業（種類を決めない）"@ja , "Work (unspecified)"@en ;
+    rdfs:comment "PROV の活動"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 0 .
+
+hisrepo:Problematizing
+    skos:prefLabel "問いを立てる"@ja , "Posing questions"@en ;
+    skos:definition "先行研究を読み、研究の問いを決める"@ja , "Reading prior work and setting research questions"@en ;
+    rdfs:comment "問題設定"@ja ;
+    skos:hiddenLabel "問題設定"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 1 ;
+    histact:chooserGroup "activityThinking" ; histact:chooserOrder 4 .
+
+hisrepo:Collecting
+    skos:prefLabel "史料の調査・収集"@ja , "Surveying & collecting sources"@en ;
+    skos:definition "資料館での調査、撮影、複写の入手など"@ja , "Archive visits, photographing, obtaining copies"@en ;
+    rdfs:comment "史料・情報の収集"@ja ;
+    skos:hiddenLabel "資料収集"@ja , "史料収集"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 2 ;
+    histact:chooserGroup "activitySources" ; histact:chooserOrder 1 .
+
+hisrepo:SourceEditing
+    skos:prefLabel "史料の編集（翻刻・校訂）"@ja , "Editing sources (transcription)"@en ;
+    skos:definition "翻刻、校訂、目録づくり"@ja , "Transcribing, collating, cataloguing"@en ;
+    rdfs:comment "史料の編集"@ja ;
+    skos:hiddenLabel "史料編纂"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 4 ;
+    histact:chooserGroup "activitySources" ; histact:chooserOrder 2 .
+
+hisrepo:Interpreting
+    skos:prefLabel "解釈"@ja , "Interpreting"@en ;
+    skos:definition "史料から読み取ったことを考察する"@ja , "Considering what the sources say"@en ;
+    rdfs:comment "解釈"@ja ;
+    skos:hiddenLabel "解釈"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 3 ;
+    histact:chooserGroup "activityThinking" ; histact:chooserOrder 5 .
+
+hisrepo:Extracting
+    skos:prefLabel "情報の取り出し"@ja , "Extracting information"@en ;
+    skos:definition "戸数を数える、記事を抜き出すなど"@ja , "Counting households, excerpting entries"@en ;
+    rdfs:comment "抽出"@ja ;
+    skos:hiddenLabel "抽出"@ja , "情報抽出"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 5 ;
+    histact:chooserGroup "activitySources" ; histact:chooserOrder 3 .
+
+hisrepo:Colligating
+    skos:prefLabel "まとめ上げ（総合）"@ja , "Colligating"@en ;
+    skos:definition "複数の知見を結びつけ、因果や関係を考える"@ja , "Connecting findings into causes and relations"@en ;
+    rdfs:comment "総合"@ja ;
+    skos:hiddenLabel "照合"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 6 ;
+    histact:chooserGroup "activityThinking" ; histact:chooserOrder 6 .
+
+hisrepo:Narrating
+    skos:prefLabel "叙述（論文・発表を書く）"@ja , "Narrating (writing)"@en ;
+    skos:definition "論文、発表、報告書を書く"@ja , "Writing papers, talks, reports"@en ;
+    rdfs:comment "叙述"@ja ;
+    skos:hiddenLabel "叙述"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 7 ;
+    histact:chooserGroup "activityWriting" ; histact:chooserOrder 7 .
+
+# --- 史料・成果物（prov:Entity とその下位） ------------------------------------
+
+prov:Entity
+    skos:prefLabel "史料・成果物（種類を決めない）"@ja , "Source / output (unspecified)"@en ;
+    rdfs:comment "PROV の実体"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 0 .
+
+hisrepo:Source
+    skos:prefLabel "史料・文献（全般）"@ja , "Sources (general)"@en ;
+    rdfs:comment "史料"@ja ;
+    skos:hiddenLabel "史料"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 5 ;
+    histact:chooserGroup "entitySources" ; histact:chooserOrder 3 .
+
+# HisRePO.ttl には無い（以前のデータで使われていた名前）。
+hisrepo:HistoricalSource a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "史料・文献（全般）"@ja , "Sources (general)"@en ;
+    histact:browseOrder 11 ;
+    histact:chooserGroup "entitySources" ; histact:chooserOrder 4 .
+
+hisrepo:PrimarySource
+    skos:prefLabel "一次史料"@ja , "Primary source"@en ;
+    skos:definition "古文書、帳簿、日記、碑文など"@ja , "Documents, registers, diaries, inscriptions"@en ;
+    rdfs:comment "一次史料"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 6 ;
+    histact:chooserGroup "entitySources" ; histact:chooserOrder 1 .
+
+hisrepo:SecondarySource
+    skos:prefLabel "二次文献"@ja , "Secondary literature"@en ;
+    skos:definition "論文、研究書、史料集など"@ja , "Articles, monographs, source editions"@en ;
+    rdfs:comment "二次史料"@ja ;
+    skos:hiddenLabel "文献"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 7 ;
+    histact:chooserGroup "entitySources" ; histact:chooserOrder 2 .
+
+hisrepo:Question
+    skos:prefLabel "問い"@ja , "Question"@en ;
+    skos:definition "研究で明らかにしたいこと"@ja , "What the research wants to find out"@en ;
+    rdfs:comment "問い"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 4 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 6 .
+
+hisrepo:HistoricalKnowledge
+    skos:prefLabel "歴史的知見"@ja , "Historical finding"@en ;
+    skos:definition "史料から分かった一つの事実（例: 天保5年は79戸）"@ja , "A single fact learned from sources"@en ;
+    rdfs:comment "歴史知識"@ja ;
+    skos:hiddenLabel "歴史知識"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 8 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 7 .
+
+hisrepo:HistoricalDescription
+    skos:prefLabel "歴史叙述"@ja , "Historical description"@en ;
+    skos:definition "知見をまとめた説明の文章"@ja , "An account that brings findings together"@en ;
+    rdfs:comment "歴史叙述"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 10 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 10 .
+
+hisrepo:Colligation
+    skos:prefLabel "知見どうしの関係"@ja , "Relation between findings"@en ;
+    rdfs:comment "総合の結果"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 9 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 9 .
+
+hisrepo:ColligationType
+    skos:prefLabel "関係の種類"@ja , "Kind of relation"@en .
+
+hisrepo:AsAResult
+    skos:prefLabel "その結果として"@ja , "As a result"@en .
+
+hisrepo:Enables
+    skos:prefLabel "可能にする"@ja , "Enables"@en .
+
+# HisRePO.ttl には無い（HistAct のデモと以前のデータで使用）。
+hisrepo:Hence a owl:Class ;
+    rdfs:subClassOf hisrepo:ColligationType ;
+    skos:prefLabel "したがって"@ja , "Hence"@en .
+
+hisrepo:Specific
+    skos:prefLabel "具体例として"@ja , "Specifically"@en .
+
+# HisRePO.ttl には無い（以前のデータで使われていた名前）。
+hisrepo:Interpretation a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "解釈"@ja , "Interpretation"@en ;
+    histact:browseOrder 14 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 8 .
+
+# HisRePO.ttl には無い（HistAct が「新しく登録」で使う）。追加の相談候補。
+hisrepo:Data a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "データ（翻刻テキストなど）"@ja , "Data (e.g. transcriptions)"@en ;
+    skos:definition "翻刻テキスト、史料の画像データなど（表・CSV は「データセット」）"@ja , "Transcriptions, image data of sources (tables and CSV: Dataset)"@en ;
+    rdfs:comment "データ（翻刻テキストなど）"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 12 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 12 .
+
+# HisRePO.ttl には無い（HistAct が「新しく登録」で使う）。追加の相談候補。
+hisrepo:Publication a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "論文・出版物"@ja , "Publication"@en ;
+    rdfs:comment "論文・出版物"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 13 ;
+    histact:chooserGroup "entityFindings" ; histact:chooserOrder 11 .
+
+prov:Collection
+    skos:prefLabel "史料群"@ja , "Collection"@en ;
+    histact:browseOrder 1 ;
+    histact:chooserGroup "entitySources" ; histact:chooserOrder 5 .
+
+# PROV-O: prov:Bundle rdfs:subClassOf prov:Entity
+prov:Bundle a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "まとまり"@ja , "Bundle"@en ;
+    histact:browseOrder 2 .
+
+# PROV-O: prov:Plan rdfs:subClassOf prov:Entity
+prov:Plan a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "計画・手順"@ja , "Plan"@en ;
+    histact:browseOrder 3 .
+
+prov:Role a owl:Class ;
+    skos:prefLabel "役割"@ja , "Role"@en .
+
+prov:Influence a owl:Class ;
+    skos:prefLabel "影響"@ja , "Influence"@en .
+
+# HisRePO.ttl には無い（以前のデータで使われていた名前）。
+hisrepo:Place a owl:Class ;
+    skos:prefLabel "場所・所蔵機関"@ja , "Place / holding institution"@en ;
+    histact:entityGroup "place" .
+
+# PROV-O では prov:Entity の下位ではないが、HistAct では史料・成果物の一つとして扱う。
+prov:Location a owl:Class ;
+    histact:treeParent prov:Entity ;
+    skos:prefLabel "場所・所蔵機関"@ja , "Place / holding institution"@en ;
+    rdfs:comment "場所・所蔵機関"@ja ;
+    histact:entityGroup "place" ;
+    histact:offerAsKind true ;
+    histact:chooserGroup "entityPlaces" ; histact:chooserOrder 13 .
+
+schema:Place a owl:Class ;
+    skos:prefLabel "場所・所蔵機関"@ja , "Place / holding institution"@en ;
+    histact:entityGroup "place" ;
+    histact:chooserGroup "entityPlaces" ; histact:chooserOrder 14 .
+
+# --- デジタル・ヒストリー（データ・スクリプト・図）。docs/design/architecture.md §4「デジタル・ヒストリーの研究過程」
+# schema.org のクラスは prov:Entity の下位と定められていないので、histact:treeParent で史料・成果物に置く。
+
+schema:Dataset a owl:Class ;
+    histact:treeParent prov:Entity ;
+    skos:prefLabel "データセット"@ja , "Dataset"@en ;
+    skos:definition "史料から作った表・CSV、集計データなど"@ja , "Tables or CSV files built from sources, aggregated data"@en ;
+    rdfs:comment "データセット（schema.org）"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 15 ;
+    histact:chooserGroup "entityDigital" ; histact:chooserOrder 15 .
+
+schema:SoftwareSourceCode a owl:Class ;
+    histact:treeParent prov:Entity ;
+    skos:prefLabel "スクリプト・プログラム"@ja , "Script / program"@en ;
+    skos:definition "分析に使った Python・R などのスクリプト（版やコミットも）"@ja , "Python or R scripts used in the analysis (with version or commit)"@en ;
+    rdfs:comment "ソースコード（schema.org）"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 16 ;
+    histact:chooserGroup "entityDigital" ; histact:chooserOrder 16 .
+
+schema:DigitalDocument a owl:Class ;
+    skos:prefLabel "文書ファイル"@ja , "Document file"@en .
+
+schema:ImageObject a owl:Class ;
+    histact:treeParent prov:Entity ;
+    skos:prefLabel "図・可視化"@ja , "Figure / visualization"@en ;
+    skos:definition "ネットワーク図、グラフ、地図など（画像は添付）"@ja , "Network graphs, charts, maps (attach the image)"@en ;
+    rdfs:comment "画像・図（schema.org）"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 17 ;
+    histact:chooserGroup "entityDigital" ; histact:chooserOrder 17 .
+
+# GakuNin RDM から添付したファイル（src/lib/attachments/model.ts）。
+schema:MediaObject a owl:Class ;
+    skos:prefLabel "添付ファイル"@ja , "Attached file"@en ;
+    histact:entityGroup "file" .
+
+# --- 人・組織（prov:Agent とその下位） -----------------------------------------
+
+prov:Agent
+    skos:prefLabel "人・組織（種類を決めない）"@ja , "Person / organization (unspecified)"@en ;
+    rdfs:comment "PROV の主体"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 0 .
+
+prov:Person
+    skos:prefLabel "人"@ja , "Person"@en ;
+    rdfs:comment "人物"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 1 ;
+    histact:chooserGroup "agentPeople" ; histact:chooserOrder 1 .
+
+prov:Organization
+    skos:prefLabel "組織"@ja , "Organization"@en ;
+    rdfs:comment "組織"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 2 ;
+    histact:chooserGroup "agentPeople" ; histact:chooserOrder 2 .
+
+prov:SoftwareAgent
+    skos:prefLabel "ソフトウェア・AI モデル"@ja , "Software / AI model"@en ;
+    skos:definition "NetworkX、Gephi、OCR、生成 AI のモデルなど"@ja , "NetworkX, Gephi, OCR, generative AI models"@en ;
+    rdfs:comment "ソフトウェア"@ja ;
+    skos:hiddenLabel "ソフトウェア"@ja , "AI"@ja , "生成AI"@ja ;
+    histact:offerAsKind true ; histact:browseOrder 3 ;
+    histact:chooserGroup "agentSoftware" ; histact:chooserOrder 5 .
+
+schema:Person a owl:Class ;
+    histact:treeParent prov:Agent ;
+    skos:prefLabel "人"@ja , "Person"@en ;
+    histact:browseOrder 4 ;
+    histact:chooserGroup "agentPeople" ; histact:chooserOrder 3 .
+
+schema:Organization a owl:Class ;
+    histact:treeParent prov:Agent ;
+    skos:prefLabel "組織"@ja , "Organization"@en ;
+    histact:browseOrder 5 ;
+    histact:chooserGroup "agentPeople" ; histact:chooserOrder 4 .
+
+foaf:Person a owl:Class ;
+    histact:treeParent prov:Agent ;
+    skos:prefLabel "人"@ja , "Person"@en ;
+    histact:browseOrder 6 .
+
+foaf:Organization a owl:Class ;
+    histact:treeParent prov:Agent ;
+    skos:prefLabel "組織"@ja , "Organization"@en ;
+    histact:browseOrder 7 .
+
+# --- HisRePO.ttl が読み込む外部のクラス -----------------------------------------
+
+hico:InterpretationAct
+    skos:prefLabel "解釈行為（HiCO）"@ja , "Interpretation act (HiCO)"@en .
+
+#################################################################
+#    Properties（項目・つながり方）
+#################################################################
+
+rdf:type a rdf:Property ;
+    skos:prefLabel "記録の種類"@ja , "Kind of record"@en .
+
+rdfs:label a rdf:Property ;
+    skos:prefLabel "タイトル"@ja , "Title"@en ;
+    histact:predicateListOrder 1 ; histact:suggestedDatatype xsd:string .
+
+rdfs:comment a rdf:Property ;
+    skos:prefLabel "説明"@ja , "Description"@en .
+
+schema:description a rdf:Property ;
+    skos:prefLabel "説明"@ja , "Description"@en ;
+    histact:predicateListOrder 2 ; histact:suggestedDatatype xsd:string .
+
+schema:name a rdf:Property ;
+    skos:prefLabel "名前"@ja , "Name"@en .
+
+schema:affiliation a rdf:Property ;
+    skos:prefLabel "所属"@ja , "Affiliation"@en .
+
+schema:additionalType a rdf:Property ;
+    skos:prefLabel "関係の種類"@ja , "Kind of relation"@en .
+
+schema:identifier a rdf:Property ;
+    skos:prefLabel "請求記号・番号"@ja , "Call number / identifier"@en .
+
+dcterms:isPartOf a rdf:Property ;
+    skos:prefLabel "史料群"@ja , "Collection"@en .
+
+schema:alternateName a rdf:Property ;
+    skos:prefLabel "よみ"@ja , "Reading"@en .
+
+schema:address a rdf:Property ;
+    skos:prefLabel "所在地"@ja , "Address"@en .
+
+schema:dateCreated a rdf:Property ;
+    skos:prefLabel "成立年代"@ja , "Date of the source"@en ;
+    histact:isDate true .
+
+schema:holdingArchive a rdf:Property ;
+    skos:prefLabel "所蔵機関"@ja , "Holding institution"@en .
+
+schema:associatedMedia a rdf:Property ;
+    skos:prefLabel "添付ファイル"@ja , "Attached files"@en .
+
+schema:contentUrl a rdf:Property ;
+    skos:prefLabel "ファイルの場所"@ja , "File location"@en .
+
+schema:encodingFormat a rdf:Property ;
+    skos:prefLabel "ファイルの形式"@ja , "File format"@en .
+
+schema:contentSize a rdf:Property ;
+    skos:prefLabel "ファイルの大きさ"@ja , "File size"@en .
+
+schema:instrument a rdf:Property ;
+    skos:prefLabel "使った道具"@ja , "Tools used"@en ;
+    histact:predicateListOrder 15 ; histact:suggestedNodeKind sh:IRI .
+
+schema:inLanguage a rdf:Property ;
+    skos:prefLabel "言語"@ja , "Language"@en ;
+    histact:predicateListOrder 16 ; histact:suggestedDatatype xsd:string .
+
+schema:audience a rdf:Property ;
+    skos:prefLabel "想定する読者"@ja , "Audience"@en .
+
+dc:source a rdf:Property ;
+    skos:prefLabel "出典"@ja , "Source"@en .
+
+# 記録そのものの出典（2026-12-09）。
+# 他人の論文から記録を起こしたときに、その論文の記録を指す。prov:wasDerivedFrom・prov:hadPrimarySource は
+# rdfs:domain が prov:Entity なので作業の記録には付けられず、データの系譜（データ → データ）とも混ざるため、
+# 定義域の無い dcterms:source を使う。論文の中の箇所は提案中の hisrepo:sourceLocator に書く。
+dcterms:source a rdf:Property ;
+    skos:prefLabel "この記録の出典"@ja , "Source of this record"@en ;
+    histact:predicateListOrder 34 ; histact:suggestedNodeKind sh:IRI .
+
+hisrepo:sourceLocator
+    skos:prefLabel "出典の箇所"@ja , "Location in the source"@en ;
+    histact:predicateListOrder 35 ; histact:suggestedDatatype xsd:string .
+
+dcterms:created a rdf:Property ;
+    skos:prefLabel "作成日時"@ja , "Created"@en .
+
+dcterms:modified a rdf:Property ;
+    skos:prefLabel "更新日時"@ja , "Updated"@en .
+
+prov:wasAssociatedWith a owl:ObjectProperty ;
+    skos:prefLabel "関わった人"@ja , "People involved"@en ;
+    histact:predicateListOrder 8 ; histact:suggestedNodeKind sh:IRI ; histact:suggestedClass prov:Agent .
+
+prov:startedAtTime a owl:DatatypeProperty ;
+    skos:prefLabel "開始日"@ja , "Start date"@en ;
+    histact:isDate true ;
+    histact:predicateListOrder 4 ; histact:suggestedDatatype xsd:dateTime .
+
+prov:endedAtTime a owl:DatatypeProperty ;
+    skos:prefLabel "終了日"@ja , "End date"@en ;
+    histact:isDate true ;
+    histact:predicateListOrder 5 ; histact:suggestedDatatype xsd:dateTime .
+
+prov:atLocation a owl:ObjectProperty ;
+    skos:prefLabel "場所・所蔵機関"@ja , "Place / institution"@en ;
+    histact:predicateListOrder 11 ; histact:suggestedNodeKind sh:IRI .
+
+prov:used a owl:ObjectProperty ;
+    skos:prefLabel "使った史料"@ja , "Sources used"@en ;
+    histact:predicateListOrder 6 ; histact:suggestedNodeKind sh:IRI .
+
+prov:generated a owl:ObjectProperty ;
+    skos:prefLabel "できた成果"@ja , "Outputs"@en ;
+    histact:predicateListOrder 7 ; histact:suggestedNodeKind sh:IRI .
+
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    skos:prefLabel "どの作業から生まれたか"@ja , "Produced by"@en ;
+    histact:predicateListOrder 12 ; histact:suggestedNodeKind sh:IRI ; histact:suggestedClass prov:Activity .
+
+prov:generatedAtTime a owl:DatatypeProperty ;
+    skos:prefLabel "できた日"@ja , "Date produced"@en ;
+    histact:isDate true .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    skos:prefLabel "根拠・元になったもの"@ja , "Based on"@en ;
+    histact:predicateListOrder 13 ; histact:suggestedNodeKind sh:IRI .
+
+prov:wasInfluencedBy a owl:ObjectProperty ;
+    skos:prefLabel "影響を受けたもの"@ja , "Influenced by"@en ;
+    histact:predicateListOrder 10 ; histact:suggestedNodeKind sh:IRI .
+
+prov:influenced a owl:ObjectProperty ;
+    skos:prefLabel "影響を与えたもの"@ja , "Influenced"@en .
+
+prov:wasInformedBy a owl:ObjectProperty ;
+    skos:prefLabel "前提となった作業"@ja , "Informed by"@en ;
+    histact:predicateListOrder 9 ; histact:suggestedNodeKind sh:IRI ; histact:suggestedClass prov:Activity .
+
+prov:wasAttributedTo a owl:ObjectProperty ;
+    skos:prefLabel "作成者"@ja , "Attributed to"@en ;
+    histact:predicateListOrder 14 ; histact:suggestedNodeKind sh:IRI ; histact:suggestedClass prov:Agent .
+
+prov:actedOnBehalfOf a owl:ObjectProperty ;
+    skos:prefLabel "代理元"@ja , "Acted on behalf of"@en .
+
+prov:hadMember a owl:ObjectProperty ;
+    skos:prefLabel "含まれるもの"@ja , "Members"@en .
+
+hisrepo:appliedMethod
+    skos:prefLabel "方法"@ja , "Method"@en ;
+    histact:predicateListOrder 17 .
+
+hisrepo:appliedAlgorithm
+    skos:prefLabel "条件・パラメータ"@ja , "Algorithm & parameters"@en ;
+    histact:predicateListOrder 18 ; histact:suggestedDatatype xsd:string .
+
+schema:codeRepository a rdf:Property ;
+    skos:prefLabel "置き場所（URL）"@ja , "Repository (URL)"@en ;
+    histact:predicateListOrder 19 ; histact:suggestedDatatype xsd:anyURI .
+
+schema:programmingLanguage a rdf:Property ;
+    skos:prefLabel "言語・環境"@ja , "Language / environment"@en ;
+    histact:predicateListOrder 20 ; histact:suggestedDatatype xsd:string .
+
+schema:runtimePlatform a rdf:Property ;
+    skos:prefLabel "実行環境"@ja , "Runtime platform"@en ;
+    histact:predicateListOrder 24 ; histact:suggestedDatatype xsd:string .
+
+schema:version a rdf:Property ;
+    skos:prefLabel "版"@ja , "Version"@en ;
+    histact:predicateListOrder 21 ; histact:suggestedDatatype xsd:string .
+
+schema:softwareVersion a rdf:Property ;
+    skos:prefLabel "版・モデルの識別子"@ja , "Version / model identifier"@en ;
+    histact:predicateListOrder 22 ; histact:suggestedDatatype xsd:string .
+
+schema:url a rdf:Property ;
+    skos:prefLabel "URL"@ja , "URL"@en ;
+    histact:predicateListOrder 23 ; histact:suggestedDatatype xsd:anyURI .
+
+# 二次文献の書誌情報（2026-11-01、DOI・ISBN からの自動入力。docs/design/architecture.md
+# 「書誌情報の自動入力」）。HisRePO.ttl に書誌の属性が無いので schema.org の語を使う。
+# 著者・掲載誌・出版者は、記録へのつなぎではなく目録に書かれた文字のまま持つ。
+schema:author a rdf:Property ;
+    skos:prefLabel "著者・編者"@ja , "Authors / editors"@en ;
+    histact:predicateListOrder 25 ; histact:suggestedDatatype xsd:string .
+
+schema:datePublished a rdf:Property ;
+    skos:prefLabel "発行年"@ja , "Date published"@en ;
+    histact:predicateListOrder 26 ; histact:isDate true .
+
+schema:isPartOf a rdf:Property ;
+    skos:prefLabel "掲載誌・収録書"@ja , "Published in"@en ;
+    histact:predicateListOrder 27 ; histact:suggestedDatatype xsd:string .
+
+schema:volumeNumber a rdf:Property ;
+    skos:prefLabel "巻"@ja , "Volume"@en ;
+    histact:predicateListOrder 28 ; histact:suggestedDatatype xsd:string .
+
+schema:issueNumber a rdf:Property ;
+    skos:prefLabel "号"@ja , "Issue"@en ;
+    histact:predicateListOrder 29 ; histact:suggestedDatatype xsd:string .
+
+schema:pagination a rdf:Property ;
+    skos:prefLabel "ページ"@ja , "Pages"@en ;
+    histact:predicateListOrder 30 ; histact:suggestedDatatype xsd:string .
+
+schema:publisher a rdf:Property ;
+    skos:prefLabel "出版者"@ja , "Publisher"@en ;
+    histact:predicateListOrder 31 ; histact:suggestedDatatype xsd:string .
+
+schema:sameAs a rdf:Property ;
+    skos:prefLabel "DOI"@ja , "DOI"@en ;
+    histact:predicateListOrder 32 ; histact:suggestedDatatype xsd:anyURI .
+
+schema:isbn a rdf:Property ;
+    skos:prefLabel "ISBN"@ja , "ISBN"@en ;
+    histact:predicateListOrder 33 ; histact:suggestedDatatype xsd:string .
+
+hisrepo:hasNarratFormat
+    skos:prefLabel "叙述の形式"@ja , "Form of writing"@en .
+
+hisrepo:satisfies
+    skos:prefLabel "応える問い"@ja , "Answers question"@en .
+
+hisrepo:source
+    skos:prefLabel "起点"@ja , "From"@en .
+
+hisrepo:target
+    skos:prefLabel "行き先"@ja , "To"@en .
+
+hisrepo:interpretation
+    skos:prefLabel "解釈の内容"@ja , "Interpretation"@en .
+
+# HisRePO.ttl には無い（以前のデータで使われていた名前）。
+hisrepo:respecting a owl:ObjectProperty ;
+    skos:prefLabel "参照する資料"@ja , "With respect to"@en .
+
+hisrepo:citing
+    skos:prefLabel "引用した文献"@ja , "Works cited"@en .
+
+cito:cites
+    skos:prefLabel "引用している文献"@ja , "Cites"@en .
+
+# 知見と先行研究の関係（2026-12-09）。CiTO の語をそのまま使う（いずれも cito:cites の下位属性で、
+# 定義域・値域が無い）。主語は知見や記述（引用する側）、目的語は二次文献の記録（引用される側）。
+cito:supports a owl:ObjectProperty ;
+    rdfs:subPropertyOf cito:cites ;
+    skos:prefLabel "支持する先行研究"@ja , "Supports"@en ;
+    histact:predicateListOrder 36 ; histact:suggestedNodeKind sh:IRI .
+
+cito:qualifies a owl:ObjectProperty ;
+    rdfs:subPropertyOf cito:cites ;
+    skos:prefLabel "条件を付ける先行研究"@ja , "Qualifies"@en ;
+    histact:predicateListOrder 37 ; histact:suggestedNodeKind sh:IRI .
+
+cito:disputes a owl:ObjectProperty ;
+    rdfs:subPropertyOf cito:cites ;
+    skos:prefLabel "異を唱える先行研究"@ja , "Disputes"@en ;
+    histact:predicateListOrder 38 ; histact:suggestedNodeKind sh:IRI .
+
+<http://schema.org/citation>
+    skos:prefLabel "引用文献"@ja , "Citation"@en .
+
+# 以下は用語集の名前を持たない（または候補にだけ出す）属性。
+dcterms:title a rdf:Property ;
+    skos:prefLabel "タイトル"@ja , "Title"@en ;
+    histact:predicateListOrder 3 ; histact:suggestedDatatype xsd:string .
+
+prov:invalidatedAtTime a owl:DatatypeProperty ;
+    histact:isDate true .
+
+prov:atTime a owl:DatatypeProperty ;
+    histact:isDate true .
+
+schema:startDate a rdf:Property ;
+    histact:isDate true .
+
+schema:endDate a rdf:Property ;
+    histact:isDate true .
+
+dcterms:date a rdf:Property ;
+    histact:isDate true .

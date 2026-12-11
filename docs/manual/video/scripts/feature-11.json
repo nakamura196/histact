@@ -1,0 +1,125 @@
+{
+ "title": "データの書き出し",
+ "output": "features/11-データの書き出し.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　11",
+     "title": "データの書き出し",
+     "subtitle": "記録をファイルとしてパソコンに保存します",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "「設定・入出力」→「データの書き出し」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^データの書き出し"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "Excel で見るなら「Excel で見る → CSV」を選び、「CSV をダウンロード」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "text": "Excel で見る → CSV",
+      "exact": false
+     },
+     "wait": 900
+    },
+    {
+     "do": "download",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "CSV をダウンロード"
+     },
+     "as": "csv",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "caption": "CSV は 1 行に 1 つの記録。Excel でそのまま開けます",
+   "actions": [
+    {
+     "do": "csv",
+     "file": "{csv}",
+     "rows": 9,
+     "cols": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "title": "ダウンロードした CSV（先頭の行）"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    },
+    {
+     "do": "hidePanel"
+    }
+   ]
+  },
+  {
+   "caption": "CSV を直して取り込み直すことはできません（取り込みは Excel のテンプレートで）",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "知っておくと安心なこと",
+      "exact": true
+     },
+     "offset": 200
+    }
+   ]
+  },
+  {
+   "caption": "「HistAct や他のシステムに移す → Turtle」は、バックアップや引っ越し用です",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "text": "HistAct や他のシステムに移す → Turtle",
+      "exact": false
+     },
+     "wait": 1500
+    }
+   ]
+  }
+ ]
+}

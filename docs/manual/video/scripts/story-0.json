@@ -1,0 +1,15 @@
+{
+ "title": "天保期A村の人口変動（全体）",
+ "crf": 35,
+ "output": "usecases/A-天保期A村の人口変動/0-全体.mp4",
+ "concat": [
+  "usecases/A-天保期A村の人口変動/.intro.mp4",
+  "usecases/A-天保期A村の人口変動/1-問いを立てる.mp4",
+  "usecases/A-天保期A村の人口変動/2-史料を集める.mp4",
+  "usecases/A-天保期A村の人口変動/3-翻刻する.mp4",
+  "usecases/A-天保期A村の人口変動/4-情報を取り出す.mp4",
+  "usecases/A-天保期A村の人口変動/5-まとめ上げる.mp4",
+  "usecases/A-天保期A村の人口変動/6-論文を書く.mp4",
+  "usecases/A-天保期A村の人口変動/7-根拠をさかのぼる.mp4"
+ ]
+}

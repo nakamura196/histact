@@ -1,0 +1,34 @@
+{
+  "label": "歴史知識",
+  "targetClass": "hisrepo:HistoricalKnowledge",
+  "properties": [
+    {
+      "path": "rdfs:label",
+      "name": "内容（一文で）",
+      "order": 0,
+      "datatype": "xsd:string",
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "path": "schema:description",
+      "name": "補足",
+      "order": 1,
+      "datatype": "xsd:string",
+      "maxCount": 1
+    },
+    {
+      "path": "prov:wasDerivedFrom",
+      "name": "根拠",
+      "order": 2,
+      "nodeKind": "sh:IRI",
+      "minCount": 1
+    },
+    {
+      "path": "prov:wasGeneratedBy",
+      "name": "抽出した作業",
+      "order": 3,
+      "nodeKind": "sh:IRI"
+    }
+  ]
+}

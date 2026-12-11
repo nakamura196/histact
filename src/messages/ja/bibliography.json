@@ -1,0 +1,36 @@
+{
+  "FormsBibliography": {
+    "title": "DOI・ISBN から入力",
+    "hint": "論文や本の DOI か ISBN を入れると、タイトル・著者・発行年などを下の欄に入れます。DOI も ISBN も無いもの（報告書など）は、下の欄に直接書いてください。",
+    "inputLabel": "DOI または ISBN",
+    "placeholder": "例: 10.1093/llc/fqab040、978-4-00-431835-4",
+    "button": "書誌情報を取得",
+    "busy": "取得しています…",
+    "found": "{kind}が見つかりました（{source}から取得）。",
+    "filled": "空いていた {count} 項目に入れました: {fields}",
+    "nothingFilled": "空いている欄に入れるものはありませんでした。",
+    "kept": "次の欄は、入力済みのためそのままにしました: {fields}",
+    "replace": "取得した内容で置き換える",
+    "checkThenSave": "まだ保存していません。内容を確かめてから保存してください。",
+    "errorUnrecognized": "DOI（10. で始まる番号）か ISBN（10 桁か 13 桁の番号）を入れてください。ISBN は最後の 1 桁が合っているかも確かめてください。",
+    "errorNotFound": "この番号の書誌情報は見つかりませんでした。下の欄に直接書いてください。",
+    "errorUpstream": "書誌情報の提供元から返事がありませんでした。時間をおいてもう一度お試しください。",
+    "kind": {
+      "article": "論文",
+      "book": "本",
+      "chapter": "本の章",
+      "dataset": "研究データ",
+      "software": "ソフトウェア",
+      "report": "報告書・学位論文",
+      "other": "資料"
+    },
+    "source": {
+      "crossref": "Crossref",
+      "datacite": "DataCite",
+      "jalc": "ジャパンリンクセンター",
+      "ndl": "国立国会図書館サーチ",
+      "openlibrary": "Open Library",
+      "doi": "DOI の登録機関"
+    }
+  }
+}

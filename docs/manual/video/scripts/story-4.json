@@ -1,0 +1,475 @@
+{
+ "title": "4. 情報を取り出す",
+ "output": "usecases/A-天保期A村の人口変動/4-情報を取り出す.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "4. 情報を取り出す",
+     "subtitle": "翻刻から戸数と人口を数え、分かったことを「歴史的知見」として残します",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "問い: 天保飢饉の前後で、A村の人口はどう変わったのか\n翻刻テキストから戸数・人口を集計した作業を記録します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^情報の取り出し"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトル・日付・方法を入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "人別改帳からの戸数・人口の集計",
+     "wait": 700,
+     "delay": 70
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年7月1日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "2026年7月5日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "hisrepo:appliedMethod"
+     },
+     "text": "表計算による集計（家ごとに人数を計上）",
+     "wait": 700,
+     "delay": 60
+    }
+   ]
+  },
+  {
+   "caption": "関わった人：自分と、集計を手伝った人（その場で登録）",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "史料",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "史料 花子"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#wasAssociatedWith\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith",
+      "i": 1
+     },
+     "text": "統計 次郎",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^人(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "使った史料：3 冊分の翻刻テキストを選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "翻刻テキスト（天保3",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "翻刻テキスト（天保3年 人別改帳）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 1
+     },
+     "text": "翻刻テキスト（天保5",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "翻刻テキスト（天保5年 人別改帳）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 2
+     },
+     "text": "翻刻テキスト（天保9",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "翻刻テキスト（天保9年 人別改帳）"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    },
+    {
+     "do": "saveUrl",
+     "as": "EXT"
+    }
+   ]
+  },
+  {
+   "caption": "分かったことを登録します：「史料・成果物を登録」→「歴史的知見」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "史料・成果物を登録"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^歴史的知見"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "知見の内容：「天保3年のA村は82戸・412人」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "天保3年のA村は82戸・412人",
+     "wait": 700,
+     "delay": 110
+    }
+   ]
+  },
+  {
+   "caption": "根拠には翻刻テキストを、どの作業から生まれたかには集計の作業を選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasDerivedFrom"
+     },
+     "text": "天保3",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "翻刻テキスト（天保3年 人別改帳）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasGeneratedBy"
+     },
+     "text": "集計",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "人別改帳からの戸数・人口の集計"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します。知見が、根拠と作業につながりました",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/entities/[0-9a-f-]+$",
+     "wait": 2400
+    },
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-4-knowledge",
+     "scrollText": "記録の内容"
+    }
+   ]
+  },
+  {
+   "caption": "ほかの知見（天保5年は79戸・371人 など 5 件）と、過去帳・名主日記からの取り出しも記録しておきます",
+   "actions": []
+  },
+  {
+   "cut": true,
+   "actions": [
+    {
+     "do": "apiFind",
+     "as": "T5",
+     "label": "翻刻テキスト（天保5年 人別改帳）"
+    },
+    {
+     "do": "apiFind",
+     "as": "T9",
+     "label": "翻刻テキスト（天保9年 人別改帳）"
+    },
+    {
+     "do": "apiFind",
+     "as": "TK",
+     "label": "翻刻テキスト（過去帳）"
+    },
+    {
+     "do": "apiFind",
+     "as": "HANAKO",
+     "label": "史料 花子"
+    },
+    {
+     "do": "apiCreate",
+     "as": "K2",
+     "kind": "entity",
+     "type": "hisrepo:HistoricalKnowledge",
+     "values": {
+      "rdfs:label": "天保5年のA村は79戸・371人",
+      "prov:wasDerivedFrom": "{T5}",
+      "prov:wasGeneratedBy": "{EXT}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "K3",
+     "kind": "entity",
+     "type": "hisrepo:HistoricalKnowledge",
+     "values": {
+      "rdfs:label": "天保9年のA村は71戸・318人",
+      "prov:wasDerivedFrom": "{T9}",
+      "prov:wasGeneratedBy": "{EXT}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "EXT2",
+     "kind": "activity",
+     "type": "hisrepo:Extracting",
+     "values": {
+      "rdfs:label": "過去帳・名主日記からの死亡と欠落の記事の抽出",
+      "prov:startedAtTime": "2026-07-08",
+      "hisrepo:appliedMethod": "年ごとの死亡者数の計数、欠落（村外流出）記事の採録",
+      "prov:used": [
+       "{TK}",
+       "{NIKKI}",
+       "{NENGU}"
+      ],
+      "prov:wasAssociatedWith": "{HANAKO}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "K4",
+     "kind": "entity",
+     "type": "hisrepo:HistoricalKnowledge",
+     "values": {
+      "rdfs:label": "天保4〜5年の死亡者は平年の約3倍（年28人）",
+      "prov:wasDerivedFrom": "{TK}",
+      "prov:wasGeneratedBy": "{EXT2}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "K5",
+     "kind": "entity",
+     "type": "hisrepo:HistoricalKnowledge",
+     "values": {
+      "rdfs:label": "天保7〜8年に9家が欠落（村外へ流出）",
+      "prov:wasDerivedFrom": "{NIKKI}",
+      "prov:wasGeneratedBy": "{EXT2}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "K6",
+     "kind": "entity",
+     "type": "hisrepo:HistoricalKnowledge",
+     "values": {
+      "rdfs:label": "天保4年は大凶作で年貢が半免された",
+      "prov:wasDerivedFrom": "{NENGU}",
+      "prov:wasGeneratedBy": "{EXT2}"
+     }
+    },
+    {
+     "do": "goto",
+     "url": "{P}/entity-hierarchy/",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "「閲覧する」→「種類別の一覧」で、歴史的知見が 6 件になりました",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^歴史的知見"
+     },
+     "wait": 2500
+    }
+   ]
+  }
+ ]
+}

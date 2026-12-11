@@ -1,0 +1,36 @@
+{
+  "FormsBibliography": {
+    "title": "Fill in from a DOI or ISBN",
+    "hint": "Enter the DOI or ISBN of an article or a book to fill in the title, authors, date and more below. For things with neither (reports, etc.), type into the fields below.",
+    "inputLabel": "DOI or ISBN",
+    "placeholder": "e.g. 10.1093/llc/fqab040, 978-4-00-431835-4",
+    "button": "Look up",
+    "busy": "Looking up…",
+    "found": "Found: {kind} (from {source}).",
+    "filled": "Filled {count} empty fields: {fields}",
+    "nothingFilled": "There was nothing to put into empty fields.",
+    "kept": "These fields already had values and were left as they are: {fields}",
+    "replace": "Replace with the values found",
+    "checkThenSave": "Nothing is saved yet. Check the values, then save.",
+    "errorUnrecognized": "Enter a DOI (a number starting with 10.) or an ISBN (10 or 13 digits). For an ISBN, check the last digit too.",
+    "errorNotFound": "No bibliographic data was found for this number. Please type into the fields below.",
+    "errorUpstream": "The bibliographic service did not answer. Please try again later.",
+    "kind": {
+      "article": "an article",
+      "book": "a book",
+      "chapter": "a book chapter",
+      "dataset": "research data",
+      "software": "software",
+      "report": "a report or thesis",
+      "other": "an item"
+    },
+    "source": {
+      "crossref": "Crossref",
+      "datacite": "DataCite",
+      "jalc": "Japan Link Center",
+      "ndl": "NDL Search",
+      "openlibrary": "Open Library",
+      "doi": "the DOI agency"
+    }
+  }
+}

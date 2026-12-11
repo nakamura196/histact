@@ -1,0 +1,212 @@
+{
+ "title": "ファイルの添付",
+ "output": "features/05-ファイルの添付.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{sourcePath}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　05",
+     "title": "ファイルの添付",
+     "subtitle": "写真や翻刻のファイルを記録に添付します（保存先は GakuNin RDM）",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "史料の画面の「ファイルを添付」を押します",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 900,
+     "target": {
+      "role": "heading",
+      "nameRe": "添付ファイル"
+     },
+     "offset": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "ファイルを添付"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "「ファイルを選ぶ」でパソコンのファイルを選びます（ドラッグしても可）",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": "button",
+      "name": "ファイルを選ぶ"
+     },
+     "wait": 800
+    },
+    {
+     "do": "upload",
+     "target": {
+      "css": "input[type=file]"
+     },
+     "file": "scripts/manual/assets/gonin-gumi-cho_p1.jpg",
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "「1 件を添付する」。ファイルは GakuNin RDM に保存され、HistAct にはつながりが残ります",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "件を添付する$"
+     },
+     "wait": 3000
+    },
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "role": "heading",
+      "nameRe": "添付ファイル"
+     },
+     "offset": 160
+    }
+   ]
+  },
+  {
+   "caption": "写真は「添付ファイル」の欄に縮小表示で並びます。押すと大きく表示されます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 800,
+     "target": {
+      "text": "gonin-gumi-cho_p1.jpg",
+      "exact": true
+     },
+     "offset": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "を大きく表示$"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "大きな表示にも「RDM で開く」があります。「閉じる」か Esc キーで戻ります",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "nameRe": "RDM で開く",
+      "within": "dialog"
+     },
+     "wait": 1200
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "閉じる",
+      "within": "dialog",
+      "nth": "last"
+     },
+     "wait": 1500
+    }
+   ],
+   "captionTop": true
+  },
+  {
+   "caption": "「RDM で開く」で、ファイル本体を GakuNin RDM で見られます（元の大きさの写真のダウンロードなど）",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 800,
+     "target": {
+      "text": "gonin-gumi-cho_p1.jpg",
+      "exact": true
+     },
+     "offset": 300
+    },
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "nameRe": "RDM で開く"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "「外す」はこの記録から外すだけ。GakuNin RDM のファイルは消えません",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "外す"
+     },
+     "wait": 2000
+    }
+   ]
+  },
+  {
+   "caption": "「RDM からも削除」はファイルそのものを消します。元に戻せません",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "RDM からも削除"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "「元に戻せないことを理解しました」に印を付けないと押せません\n迷ったら「やめる」／「外す」だけにします",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "text": "元に戻せないことを理解しました",
+      "exact": true
+     },
+     "wait": 1500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "やめる"
+     },
+     "wait": 1500
+    }
+   ]
+  }
+ ]
+}

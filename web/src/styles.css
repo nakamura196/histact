@@ -1,0 +1,4 @@
+/* The app's stylesheet (globals.css), plus the folders Tailwind must scan for class names. */
+@import './globals.css';
+@source '../../src';
+@source '.';

@@ -1,0 +1,1893 @@
+{
+  "exportDate": "2025-10-15T06:37:31.404Z",
+  "source": "https://histact.aws.ldas.jp/jsonapi",
+  "contentTypeCount": 21,
+  "contentTypes": [
+    {
+      "contentTypeId": "article",
+      "contentTypeName": "記事",
+      "description": "ニュースやプレスリリース、ブログのような時系列が重要なコンテンツには<em>記事</em>を使ってください。",
+      "fieldCount": 4,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "本文",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "comment",
+          "label": "コメント",
+          "fieldType": "comment",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "default_mode": 1,
+            "per_page": 50,
+            "anonymous": 0,
+            "form_location": true,
+            "preview": 1
+          },
+          "storageSettings": {
+            "comment_type": "comment"
+          }
+        },
+        {
+          "fieldName": "field_image",
+          "label": "画像",
+          "fieldType": "image",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "file",
+          "settings": {
+            "handler": "default:file",
+            "handler_settings": [],
+            "file_directory": "[date:custom:Y]-[date:custom:m]",
+            "file_extensions": "png gif jpg jpeg webp",
+            "max_filesize": "",
+            "max_resolution": "",
+            "min_resolution": "",
+            "alt_field": true,
+            "alt_field_required": true,
+            "title_field": false,
+            "title_field_required": false,
+            "default_image": {
+              "uuid": null,
+              "alt": "",
+              "title": "",
+              "width": null,
+              "height": null
+            }
+          },
+          "storageSettings": {
+            "target_type": "file",
+            "display_field": false,
+            "display_default": false,
+            "uri_scheme": "public",
+            "default_image": {
+              "uuid": null,
+              "alt": "",
+              "title": "",
+              "width": null,
+              "height": null
+            }
+          }
+        },
+        {
+          "fieldName": "field_tags",
+          "label": "タグ",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "コンマ区切りのリストを入力してください。例: アムステルダム, メキシコシティ, \"クリーブランド, オハイオ\"",
+          "isEntityReference": true,
+          "targetEntityType": "taxonomy_term",
+          "targetBundles": {
+            "tags": "tags"
+          },
+          "settings": {
+            "handler": "default:taxonomy_term",
+            "handler_settings": {
+              "target_bundles": {
+                "tags": "tags"
+              },
+              "sort": {
+                "field": "_none"
+              },
+              "auto_create": true
+            }
+          },
+          "storageSettings": {
+            "target_type": "taxonomy_term"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "file",
+      "contentTypeName": "hisrepo:File",
+      "description": "",
+      "fieldCount": 2,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_content",
+          "label": "content",
+          "fieldType": "file",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "file",
+          "settings": {
+            "handler": "default:file",
+            "handler_settings": [],
+            "file_directory": "[date:custom:Y]-[date:custom:m]",
+            "file_extensions": "txt jpg png jpeg xml json tsv csv",
+            "max_filesize": "",
+            "description_field": false
+          },
+          "storageSettings": {
+            "target_type": "file",
+            "display_field": false,
+            "display_default": false,
+            "uri_scheme": "public"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_colligating",
+      "contentTypeName": "hisrepo:Colligating",
+      "description": "",
+      "fieldCount": 8,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_field_prov_used",
+          "label": "prov:used",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_historicaldescription": "hisrepo_historicaldescription",
+            "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_historicaldescription": "hisrepo_historicaldescription",
+                "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_historicaldescription"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_citing",
+          "label": "hisrepo:citing",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_endedattime",
+          "label": "prov:endedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_generated",
+          "label": "prov:generated",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_colligation": "hisrepo_colligation",
+            "hisrepo_historicaldescription": "hisrepo_historicaldescription"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_colligation": "hisrepo_colligation",
+                "hisrepo_historicaldescription": "hisrepo_historicaldescription"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_colligation"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_startedattime",
+          "label": "prov:startedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasassociatedwith",
+          "label": "prov:wasAssociatedWith",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_organization": "prov_organization",
+            "prov_person": "prov_person"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_organization": "prov_organization",
+                "prov_person": "prov_person"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "prov_organization"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasinfluencedby",
+          "label": "prov:wasInfluencedBy",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_question": "hisrepo_question",
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_question": "hisrepo_question",
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_colligation",
+      "contentTypeName": "hisrepo:Colligation",
+      "description": "",
+      "fieldCount": 3,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_source",
+          "label": "hisrepo:source",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_historicaldescription": "hisrepo_historicaldescription",
+            "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_historicaldescription": "hisrepo_historicaldescription",
+                "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_historicaldescription"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_target",
+          "label": "hisrepo:target",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_historicaldescription": "hisrepo_historicaldescription",
+            "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_historicaldescription": "hisrepo_historicaldescription",
+                "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_historicaldescription"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_extracting",
+      "contentTypeName": "hisrepo:Extracting",
+      "description": "",
+      "fieldCount": 9,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_field_prov_used",
+          "label": "prov:used",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_appliedalgorithm",
+          "label": "hisrepo:appliedAlgorithm",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "file": "file"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "file": "file"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_appliedmethod",
+          "label": "hisrepo:appliedMethod",
+          "fieldType": "string",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "storageSettings": {
+            "max_length": 255,
+            "case_sensitive": false,
+            "is_ascii": false
+          }
+        },
+        {
+          "fieldName": "field_prov_endedattime",
+          "label": "prov:endedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_generated",
+          "label": "prov:generated",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_historicalknowledge": "hisrepo_historicalknowledge"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_startedattime",
+          "label": "prov:startedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasassociatedwith",
+          "label": "prov:wasAssociatedWith",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_organization": "prov_organization",
+            "prov_person": "prov_person"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_organization": "prov_organization",
+                "prov_person": "prov_person"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "prov_organization"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_schema_instrument",
+          "label": "schema:instrument",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_softwareagent": "prov_softwareagent"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_softwareagent": "prov_softwareagent"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_historicaldescription",
+      "contentTypeName": "hisrepo:HistoricalDescription",
+      "description": "",
+      "fieldCount": 2,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_satisfies",
+          "label": "hisrepo:satisfies",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_question": "hisrepo_question"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_question": "hisrepo_question"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_historicalknowledge",
+      "contentTypeName": "hisrepo:HistoricalKnowledge",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_narrating",
+      "contentTypeName": "hisrepo:Narrating",
+      "description": "",
+      "fieldCount": 10,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_field_prov_used",
+          "label": "prov:used",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_historicaldescription": "hisrepo_historicaldescription"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_historicaldescription": "hisrepo_historicaldescription"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_historicaldescription"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_narrativeformat",
+          "label": "hisrepo:NarrativeFormat",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "schema_book": "schema_book",
+            "schema_scholarlyarticle": "schema_scholarlyarticle"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "schema_book": "schema_book",
+                "schema_scholarlyarticle": "schema_scholarlyarticle"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "schema_book"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_endedattime",
+          "label": "prov:endedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_generated",
+          "label": "prov:generated",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_colligation"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_startedattime",
+          "label": "prov:startedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasassociatedwith",
+          "label": "prov:wasAssociatedWith",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_organization": "prov_organization",
+            "prov_person": "prov_person"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_organization": "prov_organization",
+                "prov_person": "prov_person"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "prov_organization"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_schema_audience",
+          "label": "schema:audience",
+          "fieldType": "string",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "storageSettings": {
+            "max_length": 255,
+            "case_sensitive": false,
+            "is_ascii": false
+          }
+        },
+        {
+          "fieldName": "field_schema_inlanguage",
+          "label": "schema:inLanguage",
+          "fieldType": "string",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "max_length": 255,
+            "case_sensitive": false,
+            "is_ascii": false
+          }
+        },
+        {
+          "fieldName": "field_schema_instrument",
+          "label": "schema:instrument",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_softwareagent": "prov_softwareagent"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_softwareagent": "prov_softwareagent"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_problematizing",
+      "contentTypeName": "hisrepo:Problematizing",
+      "description": "",
+      "fieldCount": 6,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_prov_endedattime",
+          "label": "prov:endedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_generated",
+          "label": "prov:generated",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_question": "hisrepo_question"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_question": "hisrepo_question"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_startedattime",
+          "label": "prov:startedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasassociatedwith",
+          "label": "prov:wasAssociatedWith",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_organization": "prov_organization",
+            "prov_person": "prov_person"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_organization": "prov_organization",
+                "prov_person": "prov_person"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "prov_organization"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasinfluencedby",
+          "label": "prov:wasInfluencedBy",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_question": "hisrepo_question",
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_question": "hisrepo_question",
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrepo_question",
+      "contentTypeName": "hisrepo:Question",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "hisrespo_collecting",
+      "contentTypeName": "hisrespo:Collecting",
+      "description": "",
+      "fieldCount": 10,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_field_prov_used",
+          "label": "prov:used",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "hisrepo_question": "hisrepo_question"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "hisrepo_question": "hisrepo_question"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_appliedalgorithm",
+          "label": "hisrepo:appliedAlgorithm",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "file": "file"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "file": "file"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_appliedmethod",
+          "label": "hisrepo:appliedMethod",
+          "fieldType": "string",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "storageSettings": {
+            "max_length": 255,
+            "case_sensitive": false,
+            "is_ascii": false
+          }
+        },
+        {
+          "fieldName": "field_prov_atlocation",
+          "label": "prov:atLocation",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_location": "prov_location"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_location": "prov_location"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_endedattime",
+          "label": "prov:endedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_generated",
+          "label": "prov:generated",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_collection": "prov_collection"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_collection": "prov_collection"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_startedattime",
+          "label": "prov:startedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasassociatedwith",
+          "label": "prov:wasAssociatedWith",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_organization": "prov_organization",
+            "prov_person": "prov_person"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_organization": "prov_organization",
+                "prov_person": "prov_person"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "prov_organization"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_schema_instrument",
+          "label": "schema:instrument",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_softwareagent": "prov_softwareagent"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_softwareagent": "prov_softwareagent"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "page",
+      "contentTypeName": "基本ページ",
+      "description": "「About us」のような、あまり更新されない内容の場合は <em>基本ページ</em> を使ってください。",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "本文",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "prov_collection",
+      "contentTypeName": "prov:Collection",
+      "description": "",
+      "fieldCount": 2,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_prov_had_member",
+          "label": "prov:had_member",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "prov_location",
+      "contentTypeName": "prov:Location",
+      "description": "",
+      "fieldCount": 2,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_schema_url",
+          "label": "schema:url",
+          "fieldType": "link",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "title": 1,
+            "link_type": 17
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "prov_organization",
+      "contentTypeName": "prov:Organization",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "prov_person",
+      "contentTypeName": "prov:Person",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "prov_softwareagent",
+      "contentTypeName": "prov:SoftwareAgent",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "prov_sourceediting",
+      "contentTypeName": "prov:SourceEditing",
+      "description": "",
+      "fieldCount": 9,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_field_prov_used",
+          "label": "prov:used",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_appliedalgorithm",
+          "label": "hisrepo:appliedAlgorithm",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "file": "file"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "file": "file"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_hisrepo_appliedmethod",
+          "label": "hisrepo:appliedMethod",
+          "fieldType": "string",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "storageSettings": {
+            "max_length": 255,
+            "case_sensitive": false,
+            "is_ascii": false
+          }
+        },
+        {
+          "fieldName": "field_prov_endedattime",
+          "label": "prov:endedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_generated",
+          "label": "prov:generated",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "source": "source"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "source": "source"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "hisrepo_question"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_prov_startedattime",
+          "label": "prov:startedAtTime",
+          "fieldType": "datetime",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": true,
+          "description": "",
+          "storageSettings": {
+            "datetime_type": "datetime"
+          }
+        },
+        {
+          "fieldName": "field_prov_wasassociatedwith",
+          "label": "prov:wasAssociatedWith",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_organization": "prov_organization",
+            "prov_person": "prov_person"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_organization": "prov_organization",
+                "prov_person": "prov_person"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": "prov_organization"
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        },
+        {
+          "fieldName": "field_schema_instrument",
+          "label": "schema:instrument",
+          "fieldType": "entity_reference",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "prov_softwareagent": "prov_softwareagent"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "prov_softwareagent": "prov_softwareagent"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "schema_book",
+      "contentTypeName": "schema:Book",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "schema_scholarlyarticle",
+      "contentTypeName": "schema:ScholarlyArticle",
+      "description": "",
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        }
+      ]
+    },
+    {
+      "contentTypeId": "source",
+      "contentTypeName": "hisrepo:Source",
+      "description": "",
+      "fieldCount": 2,
+      "fields": [
+        {
+          "fieldName": "body",
+          "label": "Body",
+          "fieldType": "text_with_summary",
+          "cardinality": 1,
+          "isMultiple": false,
+          "required": false,
+          "description": "",
+          "settings": {
+            "display_summary": true,
+            "required_summary": false,
+            "allowed_formats": []
+          }
+        },
+        {
+          "fieldName": "field_file",
+          "label": "file",
+          "fieldType": "entity_reference",
+          "cardinality": "unlimited",
+          "isMultiple": true,
+          "required": false,
+          "description": "",
+          "isEntityReference": true,
+          "targetEntityType": "node",
+          "targetBundles": {
+            "file": "file"
+          },
+          "settings": {
+            "handler": "default:node",
+            "handler_settings": {
+              "target_bundles": {
+                "file": "file"
+              },
+              "sort": {
+                "field": "_none",
+                "direction": "ASC"
+              },
+              "auto_create": false,
+              "auto_create_bundle": ""
+            }
+          },
+          "storageSettings": {
+            "target_type": "node"
+          }
+        }
+      ]
+    }
+  ]
+}

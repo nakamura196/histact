@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    # Supply-chain protection: skip versions published only a few days ago.
+    # Hijacked-maintainer releases (chalk/debug worm 2025-09, eslint-config-prettier
+    # 2025-07, ua-parser-js 2021) were detected and yanked within hours to days.
+    # Security updates ignore cooldown, so advisories are still fixed right away.
+    cooldown:
+      default-days: 5
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    # Supply-chain cooldown (tj-actions/changed-files 2025-03). github-actions does not
+    # support semver-*-days, so only default-days is set.
+    # Dependabot rewrites both the pinned SHA and the "# vX" comment.
+    cooldown:
+      default-days: 5

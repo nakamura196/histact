@@ -1,0 +1,67 @@
+{
+  "Common": {
+    "title": "HistAct",
+    "description": "研究データ管理システム",
+    "home": "ホーム"
+  },
+  "Auth": {
+    "signIn": "サインイン",
+    "signOut": "サインアウト",
+    "signInWith": "GakuNin RDMでサインイン",
+    "welcome": "ようこそ",
+    "profile": "プロフィール",
+    "noName": "名前なし",
+    "noEmail": "メールアドレスなし",
+    "reloginTitle": "もう一度サインインしてください",
+    "reloginSessionExpired": "ログインの有効期限が切れました。",
+    "reloginTokenExpired": "GakuNin RDM のログインの有効期限が切れました。",
+    "reloginUnauthorized": "この操作にはサインインが必要です。",
+    "reloginHint": "サインインし直すと、この画面に戻ります。表示中の内容はそのまま見られます。",
+    "relogin": "サインインし直す",
+    "accountMenu": "アカウントのメニュー",
+    "reloginDraftHint": "入力中の内容は、サインインし直したあとにこの画面へ戻します（まだ保存されていません）。",
+    "draftRestored": "サインインし直す前に入力していた内容を戻しました。まだ保存されていません。内容を確かめてから保存してください。",
+    "draftDiscard": "戻した内容を消す"
+  },
+  "ProfilePage": {
+    "title": "プロフィール",
+    "accountInfo": "アカウント情報",
+    "name": "名前",
+    "email": "メールアドレス",
+    "userId": "ユーザー ID",
+    "sessionExpires": "ログインの有効期限",
+    "apiAccess": "APIアクセス",
+    "accessToken": "アクセストークン",
+    "sessionError": "セッションエラー",
+    "notSet": "未設定",
+    "noName": "名前なし",
+    "noEmail": "メールアドレスなし",
+    "apiKeys": {
+      "title": "API キー",
+      "description": "スクリプトや外部ツールから API を利用するためのキーを発行できます。発行直後の 1 度だけ平文を表示するため、安全な場所に保管してください。",
+      "labelPlaceholder": "キーの用途（例: バッチ登録スクリプト）",
+      "create": "キーを発行",
+      "creating": "発行中...",
+      "createdNotice": "新しい API キーを発行しました。この画面を閉じると二度と表示できません。",
+      "copy": "コピー",
+      "dismiss": "閉じる",
+      "loading": "読み込み中...",
+      "empty": "発行済みのキーはありません",
+      "unnamed": "（名称未設定）",
+      "createdAt": "発行日時",
+      "lastUsedAt": "最終使用",
+      "revoke": "失効",
+      "confirmRevoke": "このキーを失効しますか？ 失効後は復元できません。"
+    },
+    "developer": "開発者向け（API キーなど）",
+    "developerHint": "スクリプトやコマンドラインから HistAct を使うときに必要な情報です。ふだんの記録には使いません。"
+  },
+  "ResourceKinds": {
+    "activity": "作業の記録",
+    "entity": "史料・成果物",
+    "agent": "人・組織",
+    "profile": "入力項目の設定",
+    "schema": "語彙",
+    "other": "その他"
+  }
+}

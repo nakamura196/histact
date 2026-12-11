@@ -1,0 +1,37 @@
+{
+ "title": "天保期A村の人口変動（はじめに）",
+ "output": "usecases/A-天保期A村の人口変動/.intro.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct 利用例 A",
+     "title": "例でたどる　天保期A村の人口変動",
+     "subtitle": "架空の研究を、問いを立てるところから論文を書くまで\nHistAct に記録していきます（7 章）",
+     "seconds": 5
+    }
+   ]
+  },
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "この動画の流れ",
+     "title": "問いを立てる → 史料を集める → 翻刻する → 情報を取り出す\n→ まとめ上げる → 論文を書く → 根拠をさかのぼる",
+     "subtitle": "人名・史料名・機関名はすべて架空です",
+     "seconds": 5
+    }
+   ]
+  }
+ ]
+}

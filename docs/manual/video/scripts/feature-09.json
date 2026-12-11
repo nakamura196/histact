@@ -1,0 +1,93 @@
+{
+ "title": "つながりの図",
+ "output": "features/09-つながりの図.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}/search?q=%E4%BA%8C%E6%AE%B5%E9%9A%8E",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　09",
+     "title": "つながりの図",
+     "subtitle": "記録どうしのつながりをたどり、根拠を確かめます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "記録を開きます（ここでは歴史叙述「A村の人口減少は二段階で進んだ」）",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "A村の人口減少は二段階で進んだ"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "画面の下の「つながり」：丸が記録、線がつながり方です。丸を押すとその記録が開きます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2500,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    }
+   ]
+  },
+  {
+   "caption": "「たどる範囲」を「2 段先まで」にすると、つながりの先まで出ます\nつながる記録が 12 件以上になると、はじめから「表」で表示されます",
+   "actions": [
+    {
+     "do": "select",
+     "target": {
+      "role": "combobox",
+      "hasText": "段先まで"
+     },
+     "label": "2 段先まで",
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "「表」は、記録 → つながり方 → 相手、の順に読みます\n図で見たいときは「図」を押し、ホイールで拡大します",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": "button",
+      "name": "図"
+     },
+     "wait": 1200
+    },
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "y": 99999
+    },
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    }
+   ]
+  }
+ ]
+}

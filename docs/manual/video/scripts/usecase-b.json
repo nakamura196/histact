@@ -1,0 +1,501 @@
+{
+ "title": "Excel の史料台帳から移行する",
+ "output": "usecases/B-Excelの史料台帳から移行する/Excelの史料台帳から移行する.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct 利用例 B",
+     "title": "Excel の史料台帳から移行する",
+     "subtitle": "研究室で Excel に付けてきた史料台帳（15 件）を HistAct に移し、\n調査の記録と書き出しまで行います",
+     "seconds": 4.5
+    }
+   ]
+  },
+  {
+   "caption": "研究室の史料台帳：史料名・成立年代（和暦）・請求記号・所蔵機関を Excel で管理してきました",
+   "actions": [
+    {
+     "do": "sheet",
+     "file": "docs/manual/video/usecases/B-Excelの史料台帳から移行する/sample.xlsx",
+     "sheet": "史料・成果物",
+     "rows": 9,
+     "cols": [
+      0,
+      3,
+      4,
+      5
+     ],
+     "title": "研究室の史料台帳（架空）— 15 件のうち先頭"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    },
+    {
+     "do": "hidePanel"
+    }
+   ]
+  },
+  {
+   "caption": "「設定・入出力」→「Excel から取り込む」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^Excel から取り込む"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "「テンプレートをダウンロード」。テンプレートの「史料・成果物」シートに台帳の列を貼り付けます",
+   "actions": [
+    {
+     "do": "download",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "nameRe": "テンプレートをダウンロード"
+     },
+     "as": "template",
+     "wait": 1200
+    },
+    {
+     "do": "sheet",
+     "file": "docs/manual/video/usecases/B-Excelの史料台帳から移行する/sample.xlsx",
+     "sheet": "史料・成果物",
+     "rows": 16,
+     "cols": [
+      0,
+      1,
+      3,
+      4,
+      5
+     ],
+     "title": "テンプレートの「史料・成果物」シートに貼り付けたところ（sample.xlsx）"
+    },
+    {
+     "do": "wait",
+     "ms": 4500
+    },
+    {
+     "do": "hidePanel"
+    }
+   ]
+  },
+  {
+   "caption": "保存したファイルを選び、「取り込む内容を確認する」",
+   "actions": [
+    {
+     "do": "upload",
+     "target": {
+      "css": "input[type=file]"
+     },
+     "file": "docs/manual/video/usecases/B-Excelの史料台帳から移行する/sample.xlsx",
+     "wait": 1200
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "取り込む内容を確認する"
+     },
+     "wait": 4000
+    }
+   ]
+  },
+  {
+   "caption": "新しく入る記録は 17 件（史料 15 件と、所蔵機関 2 件）。まだ何も保存されていません",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 3000,
+     "target": {
+      "text": "新しく入る記録",
+      "exact": false
+     },
+     "offset": 300
+    }
+   ]
+  },
+  {
+   "caption": "「確認してほしいこと」：まだ登録のない所蔵機関は、新しく登録されます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2500,
+     "target": {
+      "text": "確認してほしいこと",
+      "exact": false
+     },
+     "offset": 300
+    }
+   ]
+  },
+  {
+   "caption": "「この内容で取り込む」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "この内容で取り込む"
+     },
+     "wait": 5000
+    },
+    {
+     "do": "scroll",
+     "wait": 2000,
+     "target": {
+      "text": "取り込みました。",
+      "exact": false
+     },
+     "offset": 300
+    }
+   ]
+  },
+  {
+   "caption": "「閲覧する」→「種類別の一覧」→「史料・成果物」→「一次史料」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^閲覧する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^種類別の一覧"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button",
+       "tab"
+      ],
+      "name": "史料・成果物"
+     },
+     "wait": 1800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^一次史料"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "台帳の 15 件が並びました。成立年代は「天保5年（1834年）」のように、和暦と西暦で表示されます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2500,
+     "y": 260
+    },
+    {
+     "do": "snap",
+     "name": "usecase-b-list"
+    }
+   ]
+  },
+  {
+   "caption": "「並べ替え」を「成立年代が古い順」にすると、寛永・文政・天保の順に並びます",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}/entities",
+     "wait": 2500
+    },
+    {
+     "do": "select",
+     "target": {
+      "css": "select",
+      "nth": 1
+     },
+     "label": "成立年代が古い順",
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "取り込んだ史料を使って、調査の記録を付けます：「作業を記録する」→「史料の調査・収集」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^史料の調査・収集"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルと日付を入れ、場所は取り込んだ所蔵機関から選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "架空町郷土館での宗門人別改帳の調査",
+     "wait": 700,
+     "delay": 70
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年10月3日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:atLocation"
+     },
+     "text": "郷土館",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "架空町郷土館"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "使った史料：取り込んだ台帳の史料から 2 件選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "C村 宗門",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "C村 宗門人別改帳（天保5年）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 1
+     },
+     "text": "C村 宗門",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "C村 宗門人別改帳（天保8年）"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "関わった人を入れて「登録する」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "台帳 一子",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^人(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "記録ができました。台帳から移した史料と、調査の記録がつながっています",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2000,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "usecase-b-collecting",
+     "scrollText": "記録の内容"
+    }
+   ]
+  },
+  {
+   "caption": "最後に「設定・入出力」→「データの書き出し」→「CSV をダウンロード」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^データの書き出し"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "download",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "CSV をダウンロード"
+     },
+     "as": "csv",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "caption": "CSV は Excel でそのまま開けます。これまでの台帳の代わりに、一覧として使えます",
+   "actions": [
+    {
+     "do": "csv",
+     "file": "{csv}",
+     "rows": 10,
+     "cols": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "title": "書き出した CSV（先頭の行）"
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ]
+  }
+ ]
+}

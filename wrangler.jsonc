@@ -1,0 +1,42 @@
+// HistAct on Cloudflare: Vite + React SPA (web/) served by Workers Assets,
+// Hono API worker (worker/) for /api/* only. Design: docs/design/react-hono-migration.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "histact",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat: node:crypto / node:async_hooks / pg sockets; process.env is populated from vars and secrets.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "web/dist",
+    "binding": "ASSETS",
+    // Unknown paths (/projects/abc, /en/about) get index.html; React Router takes over.
+    "not_found_handling": "single-page-application",
+    // Only the API runs the worker; pages and files never cost a worker invocation.
+    "run_worker_first": ["/api/*"]
+  },
+  // The shared code under src/ is still written for Next.js; these stand-ins let it run here.
+  "alias": {
+    // sharp is native and cannot load on Workers; the stub throws on import, so previews are served unresized (the existing fallback).
+    "sharp": "./worker/src/shims/sharp-stub.ts"
+  },
+  "triggers": {
+    // The account's 5 cron triggers are all in use, so the keepalive is not
+    // registered here (TODO.md). When it is: ["17 3 * * *"], in sync with
+    // CRON_KEEPALIVE in worker/src/cron.ts.
+    "crons": []
+  },
+  // Production database: Hyperdrive in front of Supabase. The worker prefers env.HYPERDRIVE.connectionString and
+  // falls back to the DATABASE_URL secret (worker/src/env.ts databaseUrl()), so this can stay commented until the
+  // owner has created it. Steps (docs/deploy/cloudflare.md):
+  //   1. npx wrangler hyperdrive create histact-db --connection-string="<Supabase URL>"
+  //   2. paste the printed id below and uncomment
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "1d3ad44774634ff5837cb3c0e204a0d3" }],
+  // Production domain. The OAuth redirect URI registered at GakuNin RDM is ${APP_URL}/api/auth/callback/gakunin.
+  "routes": [{ "pattern": "histact.ldas.jp", "custom_domain": true }],
+  "vars": {
+    "APP_URL": "https://histact.ldas.jp",
+    "OSF_SCOPE": "osf.full_read osf.full_write"
+  },
+  "observability": { "enabled": true }
+}

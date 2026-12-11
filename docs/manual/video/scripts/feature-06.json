@@ -1,0 +1,318 @@
+{
+ "title": "直す・履歴・元に戻す",
+ "output": "features/06-直す・履歴・元に戻す.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{sourcePath}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　06",
+     "title": "直す・履歴・元に戻す",
+     "subtitle": "間違えても、前の版や削除した記録から戻せます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "直したい記録で「編集」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "編集"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "内容を直して「保存」（下に「未保存の変更」が出ます）",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "B村 五人組帳（天保8年）",
+     "wait": 1200,
+     "delay": 110,
+     "clear": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "保存"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "「その他の操作」→「変更履歴」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "その他の操作"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link",
+       "button"
+      ],
+      "nameRe": "変更履歴"
+     },
+     "wait": 2200
+    }
+   ]
+  },
+  {
+   "caption": "版ごとに、いつ・誰が・何を変えたか。赤が前の内容、緑が新しい内容",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "text": "第 2 版",
+      "exact": true
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "直す前の版の「この版に戻す」→「元に戻す」。戻したことも新しい版として残ります",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "この版に戻す"
+     },
+     "wait": 1500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "元に戻す"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "削除は「その他の操作」→「削除…」→「削除する」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{sourcePath}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "その他の操作"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "button"
+      ],
+      "nameRe": "^削除"
+     },
+     "wait": 1500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "削除する"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "削除した直後は、画面の下の「元に戻す」ですぐ戻せます",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": "button",
+      "nameRe": "^元に戻す"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "あとからでも「記録する」→「削除した記録」→「元に戻す」で戻せます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^記録する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^削除した記録"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^元に戻す"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "同じ記録を、ほかの人と同時に直したときは？\n「編集」で説明とタイトルを直している間に、ほかの人が先に保存したとします",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{sourcePath}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "編集"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "B村 五人組帳（天保7年・表紙欠）",
+     "clear": true,
+     "delay": 90,
+     "wait": 600
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:description"
+     },
+     "text": "五人組ごとの家と構成員を記した帳面。表紙が欠けている。",
+     "clear": true,
+     "delay": 70,
+     "wait": 800
+    },
+    {
+     "do": "apiUpdate",
+     "id": "{source}",
+     "values": {
+      "schema:description": "五人組ごとの家と構成員を記した帳面。全 12 丁。",
+      "schema:identifier": "B-3-7a"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "保存"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "黄色の案内が出ます。保存は止まりますが、あなたの入力は消えていません",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "ほかの人が先に保存しました",
+      "exact": false
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "別々の項目は自動で振り分けます（タイトルはあなたの入力、請求記号は相手の変更）\n同じ項目（説明）を両方が直したときだけ、残すほうを選びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 900,
+     "target": {
+      "css": "[data-merge-field]"
+     },
+     "offset": 260
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-merge-field] label",
+      "hasText": "自分の入力"
+     },
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "caption": "「自分の入力を残したまま最新を取り込む」を押し、内容を確かめて「保存」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "自分の入力を残したまま最新を取り込む"
+     },
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "保存"
+     },
+     "wait": 3000
+    }
+   ]
+  }
+ ]
+}

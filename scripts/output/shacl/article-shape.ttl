@@ -1,0 +1,43 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix hisrepo: <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix shape: <urn:hisrepo-shape:> .
+
+shape:ArticleShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Article ;
+  rdfs:label "記事" ;
+  rdfs:comment "ニュースやプレスリリース、ブログのような時系列が重要なコンテンツには<em>記事</em>を使ってください。" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "本文" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path hisrepo:comment ;
+      sh:name "コメント" ;
+      sh:maxCount 1 ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:image ;
+      sh:name "画像" ;
+      sh:nodeKind sh:IRI ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path hisrepo:tags ;
+      sh:name "タグ" ;
+      sh:description "コンマ区切りのリストを入力してください。例: アムステルダム, メキシコシティ, \"クリーブランド, オハイオ\"" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: tags
+      sh:order 3
+    ] .

@@ -1,0 +1,797 @@
+# SHACL Shapes for HisRepo Content Types
+# Generated: 2026-09-13T16:04:58.202Z
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix hisrepo: <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix shape: <urn:hisrepo-shape:> .
+
+# ============================================================
+# 記事 (article)
+# ============================================================
+
+shape:ArticleShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Article ;
+  rdfs:label "記事" ;
+  rdfs:comment "ニュースやプレスリリース、ブログのような時系列が重要なコンテンツには<em>記事</em>を使ってください。" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "本文" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path hisrepo:comment ;
+      sh:name "コメント" ;
+      sh:maxCount 1 ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:image ;
+      sh:name "画像" ;
+      sh:nodeKind sh:IRI ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path hisrepo:tags ;
+      sh:name "タグ" ;
+      sh:description "コンマ区切りのリストを入力してください。例: アムステルダム, メキシコシティ, \"クリーブランド, オハイオ\"" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: tags
+      sh:order 3
+    ] .
+
+# ============================================================
+# hisrepo:File (file)
+# ============================================================
+
+shape:FileShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:File ;
+  rdfs:label "hisrepo:File" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path hisrepo:content ;
+      sh:name "content" ;
+      sh:nodeKind sh:IRI ;
+      sh:maxCount 1 ;
+      sh:order 1
+    ] .
+
+# ============================================================
+# hisrepo:Colligating (hisrepo_colligating)
+# ============================================================
+
+shape:HisrepoColligatingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Colligating ;
+  rdfs:label "hisrepo:Colligating" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:used ;
+      sh:name "prov:used" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: hisrepo:HistoricalDescription, hisrepo:HistoricalKnowledge
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:citing ;
+      sh:name "hisrepo:citing" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: hisrepo:Colligation, hisrepo:HistoricalDescription
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 5
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 6
+    ] ,
+    [
+      sh:path prov:wasInfluencedBy ;
+      sh:name "prov:wasInfluencedBy" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: hisrepo:Question, hisrepo:Source
+      sh:maxCount 1 ;
+      sh:order 7
+    ] .
+
+# ============================================================
+# hisrepo:Colligation (hisrepo_colligation)
+# ============================================================
+
+shape:HisrepoColligationShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Colligation ;
+  rdfs:label "hisrepo:Colligation" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path hisrepo:Source ;
+      sh:name "hisrepo:source" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: hisrepo:HistoricalDescription, hisrepo:HistoricalKnowledge
+      sh:maxCount 1 ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:target ;
+      sh:name "hisrepo:target" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: hisrepo:HistoricalDescription, hisrepo:HistoricalKnowledge
+      sh:maxCount 1 ;
+      sh:order 2
+    ] .
+
+# ============================================================
+# hisrepo:Extracting (hisrepo_extracting)
+# ============================================================
+
+shape:HisrepoExtractingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Extracting ;
+  rdfs:label "hisrepo:Extracting" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:used ;
+      sh:name "prov:used" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:appliedAlgorithm ;
+      sh:name "hisrepo:appliedAlgorithm" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:File ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path hisrepo:appliedMethod ;
+      sh:name "hisrepo:appliedMethod" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:HistoricalKnowledge ;
+      sh:order 5
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 6
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 7
+    ] ,
+    [
+      sh:path schema:instrument ;
+      sh:name "schema:instrument" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:SoftwareAgent ;
+      sh:maxCount 1 ;
+      sh:order 8
+    ] .
+
+# ============================================================
+# hisrepo:HistoricalDescription (hisrepo_historicaldescription)
+# ============================================================
+
+shape:HisrepoHistoricaldescriptionShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:HistoricalDescription ;
+  rdfs:label "hisrepo:HistoricalDescription" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path hisrepo:satisfies ;
+      sh:name "hisrepo:satisfies" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Question ;
+      sh:maxCount 1 ;
+      sh:order 1
+    ] .
+
+# ============================================================
+# hisrepo:HistoricalKnowledge (hisrepo_historicalknowledge)
+# ============================================================
+
+shape:HisrepoHistoricalknowledgeShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:HistoricalKnowledge ;
+  rdfs:label "hisrepo:HistoricalKnowledge" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# hisrepo:Narrating (hisrepo_narrating)
+# ============================================================
+
+shape:HisrepoNarratingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Narrating ;
+  rdfs:label "hisrepo:Narrating" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:used ;
+      sh:name "prov:used" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:HistoricalDescription ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:hasNarratFormat ;
+      sh:name "hisrepo:NarrativeFormat" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: schema:Book, schema:ScholarlyArticle
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 5
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 6
+    ] ,
+    [
+      sh:path schema:audience ;
+      sh:name "schema:audience" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 7
+    ] ,
+    [
+      sh:path schema:inLanguage ;
+      sh:name "schema:inLanguage" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 8
+    ] ,
+    [
+      sh:path schema:instrument ;
+      sh:name "schema:instrument" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:SoftwareAgent ;
+      sh:maxCount 1 ;
+      sh:order 9
+    ] .
+
+# ============================================================
+# hisrepo:Problematizing (hisrepo_problematizing)
+# ============================================================
+
+shape:HisrepoProblematizingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Problematizing ;
+  rdfs:label "hisrepo:Problematizing" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 1
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Question ;
+      sh:order 2
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:wasInfluencedBy ;
+      sh:name "prov:wasInfluencedBy" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: hisrepo:Question, hisrepo:Source
+      sh:maxCount 1 ;
+      sh:order 5
+    ] .
+
+# ============================================================
+# hisrepo:Question (hisrepo_question)
+# ============================================================
+
+shape:HisrepoQuestionShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Question ;
+  rdfs:label "hisrepo:Question" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# hisrespo:Collecting (hisrespo_collecting)
+# ============================================================
+
+shape:HisrespoCollectingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Collecting ;
+  rdfs:label "hisrespo:Collecting" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:used ;
+      sh:name "prov:used" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Question ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:appliedAlgorithm ;
+      sh:name "hisrepo:appliedAlgorithm" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:File ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path hisrepo:appliedMethod ;
+      sh:name "hisrepo:appliedMethod" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:atLocation ;
+      sh:name "prov:atLocation" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:Location ;
+      sh:maxCount 1 ;
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 5
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:Collection ;
+      sh:order 6
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 7
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 8
+    ] ,
+    [
+      sh:path schema:instrument ;
+      sh:name "schema:instrument" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:SoftwareAgent ;
+      sh:maxCount 1 ;
+      sh:order 9
+    ] .
+
+# ============================================================
+# 基本ページ (page)
+# ============================================================
+
+shape:PageShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Page ;
+  rdfs:label "基本ページ" ;
+  rdfs:comment "「About us」のような、あまり更新されない内容の場合は <em>基本ページ</em> を使ってください。" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "本文" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# prov:Collection (prov_collection)
+# ============================================================
+
+shape:ProvCollectionShape
+  a sh:NodeShape ;
+  sh:targetClass prov:Collection ;
+  rdfs:label "prov:Collection" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:hadMember ;
+      sh:name "prov:had_member" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:maxCount 1 ;
+      sh:order 1
+    ] .
+
+# ============================================================
+# prov:Location (prov_location)
+# ============================================================
+
+shape:ProvLocationShape
+  a sh:NodeShape ;
+  sh:targetClass prov:Location ;
+  rdfs:label "prov:Location" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path schema:url ;
+      sh:name "schema:url" ;
+      sh:datatype xsd:anyURI ;
+      sh:maxCount 1 ;
+      sh:order 1
+    ] .
+
+# ============================================================
+# prov:Organization (prov_organization)
+# ============================================================
+
+shape:ProvOrganizationShape
+  a sh:NodeShape ;
+  sh:targetClass prov:Organization ;
+  rdfs:label "prov:Organization" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# prov:Person (prov_person)
+# ============================================================
+
+shape:ProvPersonShape
+  a sh:NodeShape ;
+  sh:targetClass prov:Person ;
+  rdfs:label "prov:Person" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# prov:SoftwareAgent (prov_softwareagent)
+# ============================================================
+
+shape:ProvSoftwareagentShape
+  a sh:NodeShape ;
+  sh:targetClass prov:SoftwareAgent ;
+  rdfs:label "prov:SoftwareAgent" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# prov:SourceEditing (prov_sourceediting)
+# ============================================================
+
+shape:ProvSourceeditingShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:SourceEditing ;
+  rdfs:label "prov:SourceEditing" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path prov:used ;
+      sh:name "prov:used" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:order 1
+    ] ,
+    [
+      sh:path hisrepo:appliedAlgorithm ;
+      sh:name "hisrepo:appliedAlgorithm" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:File ;
+      sh:maxCount 1 ;
+      sh:order 2
+    ] ,
+    [
+      sh:path hisrepo:appliedMethod ;
+      sh:name "hisrepo:appliedMethod" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 3
+    ] ,
+    [
+      sh:path prov:endedAtTime ;
+      sh:name "prov:endedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 4
+    ] ,
+    [
+      sh:path prov:generated ;
+      sh:name "prov:generated" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:Source ;
+      sh:order 5
+    ] ,
+    [
+      sh:path prov:startedAtTime ;
+      sh:name "prov:startedAtTime" ;
+      sh:datatype xsd:dateTime ;
+      sh:maxCount 1 ;
+      sh:minCount 1 ;
+      sh:order 6
+    ] ,
+    [
+      sh:path prov:wasAssociatedWith ;
+      sh:name "prov:wasAssociatedWith" ;
+      sh:nodeKind sh:IRI ;
+      # Target types: prov:Organization, prov:Person
+      sh:maxCount 1 ;
+      sh:order 7
+    ] ,
+    [
+      sh:path schema:instrument ;
+      sh:name "schema:instrument" ;
+      sh:nodeKind sh:IRI ;
+      sh:class prov:SoftwareAgent ;
+      sh:maxCount 1 ;
+      sh:order 8
+    ] .
+
+# ============================================================
+# schema:Book (schema_book)
+# ============================================================
+
+shape:SchemaBookShape
+  a sh:NodeShape ;
+  sh:targetClass schema:Book ;
+  rdfs:label "schema:Book" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# schema:ScholarlyArticle (schema_scholarlyarticle)
+# ============================================================
+
+shape:SchemaScholarlyarticleShape
+  a sh:NodeShape ;
+  sh:targetClass schema:ScholarlyArticle ;
+  rdfs:label "schema:ScholarlyArticle" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] .
+
+# ============================================================
+# hisrepo:Source (source)
+# ============================================================
+
+shape:SourceShape
+  a sh:NodeShape ;
+  sh:targetClass hisrepo:Source ;
+  rdfs:label "hisrepo:Source" ;
+  sh:property
+    [
+      sh:path schema:description ;
+      sh:name "Body" ;
+      sh:datatype xsd:string ;
+      sh:maxCount 1 ;
+      sh:order 0
+    ] ,
+    [
+      sh:path hisrepo:file ;
+      sh:name "file" ;
+      sh:nodeKind sh:IRI ;
+      sh:class hisrepo:File ;
+      sh:order 1
+    ] .

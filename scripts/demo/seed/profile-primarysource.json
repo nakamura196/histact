@@ -1,0 +1,48 @@
+{
+  "label": "一次史料",
+  "targetClass": "hisrepo:PrimarySource",
+  "properties": [
+    {
+      "path": "rdfs:label",
+      "name": "史料名",
+      "order": 0,
+      "datatype": "xsd:string",
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "path": "schema:alternateName",
+      "name": "よみ",
+      "order": 1,
+      "datatype": "xsd:string",
+      "maxCount": 1
+    },
+    {
+      "path": "schema:description",
+      "name": "概要",
+      "order": 2,
+      "datatype": "xsd:string",
+      "maxCount": 1
+    },
+    {
+      "path": "schema:dateCreated",
+      "name": "作成年（和暦・西暦）",
+      "order": 3,
+      "datatype": "xsd:string",
+      "maxCount": 1
+    },
+    {
+      "path": "schema:holdingArchive",
+      "name": "所蔵機関",
+      "order": 4,
+      "nodeKind": "sh:IRI",
+      "class": "prov:Organization"
+    },
+    {
+      "path": "schema:identifier",
+      "name": "請求記号",
+      "order": 5,
+      "datatype": "xsd:string"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+ "title": "ログインと概要",
+ "output": "features/01-ログインと概要.mp4",
+ "setup": [
+  {
+   "do": "logout"
+  },
+  {
+   "do": "goto",
+   "url": "/ja",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　01",
+     "title": "ログインと概要",
+     "subtitle": "GakuNin RDM のアカウントで入り、プロジェクトの概要を見ます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "HistAct のトップページで「サインイン」を押します",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "サインイン",
+      "within": "main"
+     },
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "caption": "GakuNin RDM のログイン画面に移ります。ふだんと同じ方法でログインします\n（この動画では、ログインした後の画面から続けます）",
+   "actions": []
+  },
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "login"
+    },
+    {
+     "do": "goto",
+     "url": "/ja",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "「参加しているプロジェクト」に、GakuNin RDM のプロジェクトが並びます\n使うプロジェクトの「開く」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "開く"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "概要：「すぐに始める」のボタンから、記録を始められます",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "caption": "「記録の件数」と「種類別の件数」で、何がどれだけ記録されているか分かります",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の件数",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "「最近の操作」には、誰が・いつ・何を作成／更新／削除したかが並びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "最近の操作",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "画面上のメニュー：「記録する」「閲覧する」「設定・入出力」\n添付したファイルの一覧「ファイル（GakuNin RDM）」は「記録する」の中にあります",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 800,
+     "y": 0
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^記録する"
+     },
+     "wait": 1500
+    },
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^ファイル（GakuNin RDM）"
+     },
+     "wait": 1800
+    },
+    {
+     "do": "press",
+     "key": "Escape",
+     "wait": 500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^閲覧する"
+     },
+     "wait": 1500
+    },
+    {
+     "do": "press",
+     "key": "Escape",
+     "wait": 500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 1500
+    },
+    {
+     "do": "press",
+     "key": "Escape",
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "caption": "右上の「詳しい表示」は、ふだんはオフのまま使います",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "text": "詳しい表示",
+      "exact": true
+     },
+     "wait": 1500
+    }
+   ]
+  }
+ ]
+}

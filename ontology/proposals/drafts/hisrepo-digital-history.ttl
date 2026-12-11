@@ -1,0 +1,37 @@
+# DRAFT for discussion with the HisRePOnto maintainer (小川さん). NOT used by HistAct.
+# `npm run ontology:build` reads only ontology/proposals/*.ttl, not this drafts/ folder,
+# so nothing here reaches src/lib/ontology/generated.ts or the data.
+# Background and the standards-based stand-ins HistAct uses meanwhile: ontology/proposals/README.md,
+# docs/design/architecture.md §4「デジタル・ヒストリーの研究過程」.
+
+@prefix : <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# P1. Widen the domain of the method properties (today: rdfs:domain :Collecting).
+#     With the current domain, an RDFS reasoner infers that every hisrepo:Extracting / Interpreting
+#     record with a method is also a hisrepo:Collecting.
+:appliedMethod rdfs:domain prov:Activity .
+:appliedAlgorithm rdfs:domain prov:Activity .
+
+# P2. Parameters of a computational step, separate from the algorithm itself.
+#     Stand-in today: written into :appliedAlgorithm ("Louvain method (resolution=1.0, seed=42)").
+:appliedParameter rdf:type owl:DatatypeProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range xsd:string ;
+    rdfs:label "applied parameter"@en , "条件・パラメータ"@ja ;
+    rdfs:comment "A parameter or setting of the algorithm or software used in a research activity (e.g. random seed, resolution, temperature of a generative model)."@en .
+
+# P3. Prompt given to a generative AI model in a research activity.
+#     Stand-in today: gist in :appliedAlgorithm, full text as an attached file on the activity.
+:prompt rdf:type owl:DatatypeProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range xsd:string ;
+    rdfs:label "prompt"@en , "プロンプト"@ja ;
+    rdfs:comment "The instruction given to a generative AI model (prov:SoftwareAgent associated with the activity)."@en .
+
+# P4 (question, no term proposed yet): should computing / visualizing be its own subclass of
+#     :Interpreting (e.g. :Visualizing), or stay :Extracting as HistAct records it today?

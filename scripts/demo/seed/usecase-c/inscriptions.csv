@@ -1,0 +1,42 @@
+# 架空の碑文データセット（HistAct のデモ用。実在の碑文・人物ではありません）
+inscription_id,findspot,genre,person_a,status_a,relation,person_b,status_b,date_text
+AF-001,Aquae Fictae,墓碑,Fictia Secunda,ingenua,夫婦,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-002,Aquae Fictae,墓碑,M. Fictius Rufus f.,ingenuus,親子,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-003,Aquae Fictae,顕彰碑,M. Fictius Hermes,libertus,保護者と解放奴隷,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-004,Aquae Fictae,墓碑,M. Fictius Eros,libertus,保護者と解放奴隷,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-005,Aquae Fictae,墓碑,Fictia Chloe,liberta,保護者と解放奴隷,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-006,Aquae Fictae,墓碑,Anthus,servus,主人と奴隷,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-007,Aquae Fictae,墓碑,Varia Prima,ingenua,夫婦,L. Varius Probus,ingenuus,後2世紀
+AF-008,Aquae Fictae,墓碑,L. Varius Felix,libertus,保護者と解放奴隷,L. Varius Probus,ingenuus,後2世紀
+AF-009,Aquae Fictae,顕彰碑,L. Varius Probus,ingenuus,顕彰,M. Fictius Rufus,ingenuus,後2世紀前半
+AF-010,Aquae Fictae,墓碑,Umbria Tertia,ingenua,夫婦,Q. Umbrius Severus,ingenuus,後2世紀
+AF-011,Aquae Fictae,墓碑,Q. Umbrius Philetus,libertus,保護者と解放奴隷,Q. Umbrius Severus,ingenuus,後2世紀
+AF-012,Aquae Fictae,奉献碑,Q. Umbrius Severus,ingenuus,同僚,T. Caelius Macer,ingenuus,後2世紀
+AF-013,Aquae Fictae,顕彰碑,T. Caelius Macer,ingenuus,顕彰,L. Varius Probus,ingenuus,後2世紀
+AF-014,Aquae Fictae,墓碑,Fictia Chloe,liberta,同じ組合,L. Varius Felix,libertus,後2世紀
+AF-015,Aquae Fictae,奉献碑,Q. Umbrius Philetus,libertus,同じ組合,L. Varius Felix,libertus,後2世紀
+AF-016,Aquae Fictae,墓碑,M. Fictius Eros,libertus,同じ組合,Fictia Chloe,liberta,後2世紀
+AF-017,Aquae Fictae,顕彰碑,M. Fictius Rufus f.,ingenuus,顕彰,Q. Umbrius Severus,ingenuus,後2世紀中頃
+AF-018,Aquae Fictae,奉献碑,M. Fictius Eros,libertus,同じ組合,M. Fictius Hermes,libertus,後2世紀
+AF-019,Aquae Fictae,墓碑,Imaginia Tyche,liberta,同じ組合,Fictia Chloe,liberta,後2世紀中頃
+VI-001,Vicus Imaginarius,墓碑,Imaginia Maxima,ingenua,夫婦,C. Imaginius Celer,ingenuus,後2世紀前半
+VI-002,Vicus Imaginarius,墓碑,C. Imaginius Celer f.,ingenuus,親子,C. Imaginius Celer,ingenuus,後2世紀前半
+VI-003,Vicus Imaginarius,墓碑,Imaginia Tyche,liberta,保護者と解放奴隷,C. Imaginius Celer,ingenuus,後2世紀前半
+VI-004,Vicus Imaginarius,墓碑,C. Imaginius Pamphilus,libertus,保護者と解放奴隷,C. Imaginius Celer,ingenuus,後2世紀前半
+VI-005,Vicus Imaginarius,墓碑,Nonia Paulla,ingenua,夫婦,P. Nonius Verus,ingenuus,後2世紀
+VI-006,Vicus Imaginarius,墓碑,P. Nonius Syntrophus,libertus,保護者と解放奴隷,P. Nonius Verus,ingenuus,後2世紀
+VI-007,Vicus Imaginarius,墓碑,Donatus,servus,主人と奴隷,P. Nonius Verus,ingenuus,後2世紀
+VI-008,Vicus Imaginarius,墓碑,Pinaria Lucilla,ingenua,夫婦,Sex. Pinarius Gallus,ingenuus,後2世紀
+VI-009,Vicus Imaginarius,墓碑,Sex. Pinarius Epaphra,libertus,保護者と解放奴隷,Sex. Pinarius Gallus,ingenuus,後2世紀
+VI-010,Vicus Imaginarius,顕彰碑,P. Nonius Verus,ingenuus,顕彰,C. Imaginius Celer,ingenuus,後2世紀前半
+VI-011,Vicus Imaginarius,奉献碑,Sex. Pinarius Gallus,ingenuus,同僚,A. Sentius Rufinus,ingenuus,後2世紀
+VI-012,Vicus Imaginarius,顕彰碑,A. Sentius Rufinus,ingenuus,顕彰,P. Nonius Verus,ingenuus,後2世紀
+VI-013,Vicus Imaginarius,奉献碑,C. Imaginius Pamphilus,libertus,同じ組合,P. Nonius Syntrophus,libertus,後2世紀
+VI-014,Vicus Imaginarius,墓碑,Sex. Pinarius Epaphra,libertus,同じ組合,C. Imaginius Pamphilus,libertus,後2世紀
+VI-015,Vicus Imaginarius,顕彰碑,C. Imaginius Celer f.,ingenuus,顕彰,Sex. Pinarius Gallus,ingenuus,後2世紀中頃
+VI-016,Vicus Imaginarius,墓碑,Imaginia Tyche,liberta,夫婦,M. Fictius Hermes,libertus,後2世紀中頃
+VI-017,Vicus Imaginarius,墓碑,M. Fictius Iustus,ingenuus,親子,M. Fictius Hermes,libertus,後2世紀後半
+VI-018,Vicus Imaginarius,墓碑,M. Fictius Iustus,ingenuus,親子,Imaginia Tyche,liberta,後2世紀後半
+VI-019,Vicus Imaginarius,奉献碑,M. Fictius Hermes,libertus,同じ組合,C. Imaginius Pamphilus,libertus,後2世紀中頃
+VI-020,Vicus Imaginarius,奉献碑,M. Fictius Eros,libertus,同じ組合,P. Nonius Syntrophus,libertus,後2世紀中頃
+VI-021,Vicus Imaginarius,顕彰碑,M. Fictius Hermes,libertus,顕彰,C. Imaginius Celer,ingenuus,後2世紀中頃

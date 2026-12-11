@@ -1,0 +1,63 @@
+name: Cloudflare build
+
+# Checks for the Vite SPA (web/) and the Hono Worker (worker/): typecheck, build,
+# and a `wrangler deploy --dry-run` whose gzip size must stay under the Workers
+# Free limit (3 MiB) with some margin. Nothing is deployed from CI.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Typecheck (web)
+        run: npm run web:typecheck
+      - name: Build (web)
+        run: npm run web:build
+
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Typecheck (worker)
+        run: npm run worker:typecheck
+      - name: Build assets (wrangler needs web/dist)
+        run: npm run web:build
+      - name: Dry-run deploy and bundle size check
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --dry-run --outdir .wrangler/dry-run | tee dry-run.log
+          # "Total Upload: 9183.40 KiB / gzip: 2300.12 KiB"
+          gz=$(grep -Eo 'gzip: [0-9.]+ KiB' dry-run.log | tail -1 | grep -Eo '[0-9.]+')
+          if [ -z "$gz" ]; then echo "could not read the gzip size from wrangler output" >&2; exit 1; fi
+          echo "gzip size: ${gz} KiB (limit 2560 KiB = 2.5 MiB)"
+          awk -v g="$gz" 'BEGIN { exit !(g > 2560) }' && { echo "Worker bundle is above 2.5 MiB gzip" >&2; exit 1; } || true

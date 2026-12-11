@@ -1,0 +1,127 @@
+{
+ "title": "API キーと CLI",
+ "output": "features/12-APIキーとCLI.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "/ja/profile",
+   "wait": 3000
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　12",
+     "title": "API キーと CLI",
+     "subtitle": "研究代表者・開発担当の方へ：スクリプトやコマンドラインから使います",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "右上のアイコン →「プロフィール」→「開発者向け（API キーなど）」を開きます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "text": "開発者向け（API キーなど）",
+      "exact": false
+     },
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "caption": "用途を入れて「キーを発行」。表示されるキーは 1 回だけなので、1Password などに保存します",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 900,
+     "target": {
+      "role": "heading",
+      "nameRe": "API キー"
+     },
+     "offset": 200
+    },
+    {
+     "do": "hover",
+     "target": {
+      "role": "button",
+      "nameRe": "キーを発行"
+     },
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "caption": "7 日ルール：API キーで書き込めるのは、ブラウザでプロジェクトを開いてから 7 日間\n期限が切れたら、ブラウザでプロジェクトを開き直します",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1800,
+     "target": {
+      "text": "API キーで書き込めるプロジェクト",
+      "exact": false
+     },
+     "offset": 250
+    }
+   ]
+  },
+  {
+   "caption": "コマンドライン（hisrepo）の例：認証の確認、作業の記録の一覧、バックアップの書き出し",
+   "actions": [
+    {
+     "do": "terminal",
+     "each": 3500,
+     "commands": [
+      {
+       "show": "npm run -s hisrepo -- me",
+       "args": [
+        "me"
+       ],
+       "lines": 4
+      },
+      {
+       "show": "npm run -s hisrepo -- resources list demo1 --kind activity",
+       "args": [
+        "resources",
+        "list",
+        "demo1",
+        "--kind",
+        "activity"
+       ],
+       "lines": 5
+      },
+      {
+       "show": "npm run -s hisrepo -- rdf export demo1 -o backup.ttl",
+       "args": [
+        "rdf",
+        "export",
+        "demo1",
+        "-o",
+        "scripts/manual/.video-work/backup.ttl"
+       ],
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "caption": "API キーは環境変数か 1Password（HISREPO_API_KEY_OP）で渡します。詳しくは docs/api/README.md",
+   "actions": [
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ]
+  }
+ ]
+}

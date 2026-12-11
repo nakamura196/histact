@@ -1,0 +1,133 @@
+# DEMO DATA — fictional research records used for the manual, videos and E2E.
+# Loaded into project "demo1" by scripts/demo/reset-demo.ts. Not real research data.
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix hisrepo: <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@base <https://api.rdm.nii.ac.jp/v2/nodes/demo1/> .
+
+# --- Classes (subset of HisRePO) ------------------------------------------------
+hisrepo:Collecting a rdfs:Class ; rdfs:subClassOf prov:Activity ;
+  rdfs:label "Collecting"@en, "史料収集"@ja ;
+  rdfs:comment "歴史研究の過程で、史料とその文脈を集める行為。"@ja .
+hisrepo:Extracting a rdfs:Class ; rdfs:subClassOf hisrepo:Interpreting ;
+  rdfs:label "Extracting"@en, "情報抽出"@ja .
+hisrepo:Interpreting a rdfs:Class ; rdfs:subClassOf prov:Activity ;
+  rdfs:label "Interpreting"@en, "解釈"@ja .
+hisrepo:PrimarySource a rdfs:Class ; rdfs:subClassOf prov:Entity ;
+  rdfs:label "PrimarySource"@en, "一次史料"@ja .
+hisrepo:HistoricalKnowledge a rdfs:Class ; rdfs:subClassOf prov:Entity ;
+  rdfs:label "HistoricalKnowledge"@en, "歴史知識"@ja .
+
+# --- Profile: form definition for Collecting ------------------------------------
+<profiles/collecting> a sh:NodeShape ;
+  rdfs:label "史料の調査・収集" ;
+  sh:targetClass hisrepo:Collecting ;
+  sh:property <profiles/collecting/properties/label>,
+              <profiles/collecting/properties/description>,
+              <profiles/collecting/properties/started>,
+              <profiles/collecting/properties/ended>,
+              <profiles/collecting/properties/location>,
+              <profiles/collecting/properties/used>,
+              <profiles/collecting/properties/agent> .
+
+<profiles/collecting/properties/label> a sh:PropertyShape ;
+  sh:path rdfs:label ; sh:name "タイトル" ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:order 0 .
+<profiles/collecting/properties/description> a sh:PropertyShape ;
+  sh:path schema:description ; sh:name "説明" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 1 .
+<profiles/collecting/properties/started> a sh:PropertyShape ;
+  sh:path prov:startedAtTime ; sh:name "開始日" ; sh:datatype xsd:dateTime ; sh:maxCount 1 ; sh:order 2 .
+<profiles/collecting/properties/ended> a sh:PropertyShape ;
+  sh:path prov:endedAtTime ; sh:name "終了日" ; sh:datatype xsd:dateTime ; sh:maxCount 1 ; sh:order 3 .
+<profiles/collecting/properties/location> a sh:PropertyShape ;
+  sh:path prov:atLocation ; sh:name "場所・所蔵機関" ; sh:nodeKind sh:IRI ; sh:class prov:Location ; sh:order 4 .
+<profiles/collecting/properties/used> a sh:PropertyShape ;
+  sh:path prov:used ; sh:name "使った史料" ; sh:nodeKind sh:IRI ; sh:class hisrepo:PrimarySource ; sh:order 5 .
+<profiles/collecting/properties/agent> a sh:PropertyShape ;
+  sh:path prov:wasAssociatedWith ; sh:name "関わった人" ; sh:nodeKind sh:IRI ; sh:class prov:Person ; sh:order 6 .
+
+# --- Profiles: primary source / person / place (kept small so the PI can add fields, e.g. 所蔵機関) ---
+<profiles/primary-source> a sh:NodeShape ;
+  rdfs:label "一次史料" ;
+  sh:targetClass hisrepo:PrimarySource ;
+  sh:property <profiles/primary-source/properties/label>,
+              <profiles/primary-source/properties/reading>,
+              <profiles/primary-source/properties/date>,
+              <profiles/primary-source/properties/identifier>,
+              <profiles/primary-source/properties/description> .
+<profiles/primary-source/properties/label> a sh:PropertyShape ;
+  sh:path rdfs:label ; sh:name "タイトル" ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:order 0 .
+# よみ (schema:alternateName): lets researchers find the record by its reading (しゅうもん → 宗門人別改帳).
+<profiles/primary-source/properties/reading> a sh:PropertyShape ;
+  sh:path schema:alternateName ; sh:name "よみ" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 1 .
+<profiles/primary-source/properties/date> a sh:PropertyShape ;
+  sh:path schema:dateCreated ; sh:name "成立年代" ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:order 2 .
+<profiles/primary-source/properties/identifier> a sh:PropertyShape ;
+  sh:path schema:identifier ; sh:name "請求記号" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 3 .
+<profiles/primary-source/properties/description> a sh:PropertyShape ;
+  sh:path schema:description ; sh:name "説明" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 4 .
+
+<profiles/person> a sh:NodeShape ;
+  rdfs:label "人" ;
+  sh:targetClass prov:Person ;
+  sh:property <profiles/person/properties/label>, <profiles/person/properties/reading>, <profiles/person/properties/affiliation> .
+<profiles/person/properties/label> a sh:PropertyShape ;
+  sh:path rdfs:label ; sh:name "名前" ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:order 0 .
+<profiles/person/properties/reading> a sh:PropertyShape ;
+  sh:path schema:alternateName ; sh:name "よみ" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 1 .
+<profiles/person/properties/affiliation> a sh:PropertyShape ;
+  sh:path schema:affiliation ; sh:name "所属" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 2 .
+
+<profiles/place> a sh:NodeShape ;
+  rdfs:label "場所・所蔵機関" ;
+  sh:targetClass prov:Location ;
+  sh:property <profiles/place/properties/label>, <profiles/place/properties/reading>, <profiles/place/properties/address> .
+<profiles/place/properties/label> a sh:PropertyShape ;
+  sh:path rdfs:label ; sh:name "名前" ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:order 0 .
+<profiles/place/properties/reading> a sh:PropertyShape ;
+  sh:path schema:alternateName ; sh:name "よみ" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 1 .
+<profiles/place/properties/address> a sh:PropertyShape ;
+  sh:path schema:address ; sh:name "所在地" ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 2 .
+
+# --- Places -----------------------------------------------------------------------
+<places/archive> a prov:Location ;
+  rdfs:label "架空市立歴史資料館" ; schema:alternateName "かくうしりつれきししりょうかん" ; schema:address "架空県架空市本町1-1" .
+
+# --- Agents -------------------------------------------------------------------------
+<agents/hanako> a prov:Person ;
+  rdfs:label "史料 花子" ; schema:alternateName "しりょう はなこ" ; schema:affiliation "架空大学 文学部" .
+<agents/taro> a prov:Person ;
+  rdfs:label "文書 太郎" ; schema:alternateName "もんじょ たろう" ; schema:affiliation "架空市立歴史資料館" .
+
+# --- Entities -------------------------------------------------------------------------
+<entities/src-001> a hisrepo:PrimarySource ;
+  rdfs:label "A村 宗門人別改帳（天保5年）" ; schema:alternateName "えーむら しゅうもんにんべつあらためちょう" ;
+  # Storage rule for historical dates: normalized value + the text as written.
+  schema:dateCreated "1834"^^xsd:gYear ; hisrepo:dateCreatedText "天保5年" ; schema:identifier "A-12-3" ;
+  schema:description "架空の村の戸口を記した帳面。デモ用。" .
+<entities/src-002> a hisrepo:PrimarySource ;
+  rdfs:label "A村 年貢割付状（天保6年）" ; schema:alternateName "えーむら ねんぐわりつけじょう" ;
+  schema:description "年貢の割り付けを記した文書。デモ用。" .
+<entities/k-001> a hisrepo:HistoricalKnowledge ;
+  rdfs:label "天保期のA村では戸数が減少していた" ;
+  prov:wasGeneratedBy <activities/0b6c2f4e-6a0e-4a8e-9a39-1f2b3c4d5e01> .
+
+# --- Activities -----------------------------------------------------------------------
+<activities/7d2a1c10-1111-4c3b-8d8e-0a1b2c3d4e5f> a hisrepo:Collecting ;
+  rdfs:label "架空市立歴史資料館での文書調査" ;
+  schema:description "A村関係文書の所在確認と撮影。" ;
+  prov:startedAtTime "2026-05-12T10:00:00+09:00"^^xsd:dateTime ;
+  prov:endedAtTime "2026-05-12T16:30:00+09:00"^^xsd:dateTime ;
+  prov:atLocation <places/archive> ;
+  prov:used <entities/src-001>, <entities/src-002> ;
+  prov:wasAssociatedWith <agents/hanako>, <agents/taro> .
+
+<activities/0b6c2f4e-6a0e-4a8e-9a39-1f2b3c4d5e01> a hisrepo:Extracting ;
+  rdfs:label "宗門人別改帳からの戸数の抽出" ;
+  prov:startedAtTime "2026-06-02T13:00:00+09:00"^^xsd:dateTime ;
+  prov:used <entities/src-001> ;
+  prov:wasAssociatedWith <agents/hanako> .

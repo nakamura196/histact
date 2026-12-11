@@ -1,0 +1,42 @@
+{
+  "SiteHeader": {
+    "menu": "メニュー",
+    "close": "閉じる",
+    "siteMenu": "サイトのメニュー",
+    "closeMenu": "サイトのメニューを閉じる",
+    "advanced": "詳しい表示",
+    "advancedHint": "データの識別子や内部名も表示します",
+    "displaySettings": "表示の設定",
+    "toDarkMode": "ダークモードに切り替え",
+    "toLightMode": "ライトモードに切り替え",
+    "language": {
+      "en": "English",
+      "ja": "日本語"
+    }
+  },
+  "ProjectNav": {
+    "backToProjects": "参加しているプロジェクトの一覧に戻る",
+    "project": "プロジェクト",
+    "projectMenu": "プロジェクトのメニュー",
+    "menu": "メニュー",
+    "close": "閉じる",
+    "searchPlaceholder": "このプロジェクトを検索",
+    "searchShortcut": "「/」キーで検索",
+    "overview": "概要",
+    "groups": {
+      "record": "記録する",
+      "browse": "閲覧する",
+      "data": "設定・入出力",
+      "developer": "開発者向け"
+    },
+    "developerHint": "プログラムや RDF を扱う方向けの機能です",
+    "items": {
+      "apiDocs": "API ドキュメント"
+    }
+  },
+  "Footer": {
+    "linksLabel": "サイト内のリンク",
+    "about": "HistAct について",
+    "copyright": "© 2025 Jun Ogawa, Satoru Nakamura. All rights reserved."
+  }
+}

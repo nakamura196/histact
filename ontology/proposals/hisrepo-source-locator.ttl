@@ -1,0 +1,33 @@
+# Proposal: a property for "where in the source" the content of a record was taken from.
+# To be added to HisRePO.ttl after discussion with the HisRePOnto maintainers.
+# Used by HistAct since 2026-12-09. `npm run ontology:build` reads this file.
+# Once HisRePO.ttl contains this term, delete this file (see docs/ontology/README.md).
+#
+# Pattern (a record reconstructed from a published article):
+#   <activity> dcterms:source <article> ;
+#              :sourceLocator "notebook cells 104-111; Figure 2" .
+# dcterms:source names the publication (a record, so it can be linked and cited);
+# :sourceLocator says where in it: section, page, notebook cell, figure or table number.
+#
+# Why a new term (existing terms considered):
+# - bibo:locator ("locates an item within a containing document") has rdfs:domain bibo:Document,
+#   so on an activity record it would make the activity a document under RDFS inference.
+# - schema:pagination is the page range of a creative work itself, not of the part a record cites.
+# - CiTO / PROV-O have no locator property; PROV qualified influence (prov:hadPrimarySource via
+#   prov:PrimarySource) has no slot for a part of the source, and prov:hadPrimarySource has
+#   rdfs:domain prov:Entity, so it cannot be put on activity records either.
+# The new property has no domain, so it can sit on activities, entities and agents alike.
+
+@prefix : <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:sourceLocator rdf:type owl:DatatypeProperty ;
+    rdfs:label "location in the source"@en , "出典の箇所"@ja ;
+    rdfs:comment "Where in the source named by dcterms:source the content of this record is found: a section, page, notebook cell, figure or table number. Free text, as the source's own divisions differ."@en ,
+                 "dcterms:source で示した出典の中で、この記録の内容が書かれている箇所（節、ページ、ノートブックのセル、図・表の番号など）。出典ごとに区切り方が違うので自由な文で書く。"@ja ;
+    skos:related dcterms:source ;
+    rdfs:range rdfs:Literal .

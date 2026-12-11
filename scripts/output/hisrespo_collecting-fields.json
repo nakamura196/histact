@@ -1,0 +1,252 @@
+{
+  "exportDate": "2025-10-15T06:37:09.966Z",
+  "source": "https://histact.aws.ldas.jp/jsonapi",
+  "contentType": {
+    "contentTypeId": "hisrespo_collecting",
+    "contentTypeName": "hisrespo:Collecting",
+    "description": "",
+    "fieldCount": 10,
+    "fields": [
+      {
+        "fieldName": "body",
+        "label": "Body",
+        "fieldType": "text_with_summary",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": false,
+        "description": "",
+        "settings": {
+          "display_summary": true,
+          "required_summary": false,
+          "allowed_formats": []
+        }
+      },
+      {
+        "fieldName": "field_field_prov_used",
+        "label": "prov:used",
+        "fieldType": "entity_reference",
+        "cardinality": "unlimited",
+        "isMultiple": true,
+        "required": false,
+        "description": "",
+        "isEntityReference": true,
+        "targetEntityType": "node",
+        "targetBundles": {
+          "hisrepo_question": "hisrepo_question"
+        },
+        "settings": {
+          "handler": "default:node",
+          "handler_settings": {
+            "target_bundles": {
+              "hisrepo_question": "hisrepo_question"
+            },
+            "sort": {
+              "field": "_none",
+              "direction": "ASC"
+            },
+            "auto_create": false,
+            "auto_create_bundle": ""
+          }
+        },
+        "storageSettings": {
+          "target_type": "node"
+        }
+      },
+      {
+        "fieldName": "field_hisrepo_appliedalgorithm",
+        "label": "hisrepo:appliedAlgorithm",
+        "fieldType": "entity_reference",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": false,
+        "description": "",
+        "isEntityReference": true,
+        "targetEntityType": "node",
+        "targetBundles": {
+          "file": "file"
+        },
+        "settings": {
+          "handler": "default:node",
+          "handler_settings": {
+            "target_bundles": {
+              "file": "file"
+            },
+            "sort": {
+              "field": "_none",
+              "direction": "ASC"
+            },
+            "auto_create": false,
+            "auto_create_bundle": ""
+          }
+        },
+        "storageSettings": {
+          "target_type": "node"
+        }
+      },
+      {
+        "fieldName": "field_hisrepo_appliedmethod",
+        "label": "hisrepo:appliedMethod",
+        "fieldType": "string",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": false,
+        "description": "",
+        "storageSettings": {
+          "max_length": 255,
+          "case_sensitive": false,
+          "is_ascii": false
+        }
+      },
+      {
+        "fieldName": "field_prov_atlocation",
+        "label": "prov:atLocation",
+        "fieldType": "entity_reference",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": false,
+        "description": "",
+        "isEntityReference": true,
+        "targetEntityType": "node",
+        "targetBundles": {
+          "prov_location": "prov_location"
+        },
+        "settings": {
+          "handler": "default:node",
+          "handler_settings": {
+            "target_bundles": {
+              "prov_location": "prov_location"
+            },
+            "sort": {
+              "field": "_none",
+              "direction": "ASC"
+            },
+            "auto_create": false,
+            "auto_create_bundle": ""
+          }
+        },
+        "storageSettings": {
+          "target_type": "node"
+        }
+      },
+      {
+        "fieldName": "field_prov_endedattime",
+        "label": "prov:endedAtTime",
+        "fieldType": "datetime",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": true,
+        "description": "",
+        "storageSettings": {
+          "datetime_type": "datetime"
+        }
+      },
+      {
+        "fieldName": "field_prov_generated",
+        "label": "prov:generated",
+        "fieldType": "entity_reference",
+        "cardinality": "unlimited",
+        "isMultiple": true,
+        "required": false,
+        "description": "",
+        "isEntityReference": true,
+        "targetEntityType": "node",
+        "targetBundles": {
+          "prov_collection": "prov_collection"
+        },
+        "settings": {
+          "handler": "default:node",
+          "handler_settings": {
+            "target_bundles": {
+              "prov_collection": "prov_collection"
+            },
+            "sort": {
+              "field": "_none",
+              "direction": "ASC"
+            },
+            "auto_create": false,
+            "auto_create_bundle": ""
+          }
+        },
+        "storageSettings": {
+          "target_type": "node"
+        }
+      },
+      {
+        "fieldName": "field_prov_startedattime",
+        "label": "prov:startedAtTime",
+        "fieldType": "datetime",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": true,
+        "description": "",
+        "storageSettings": {
+          "datetime_type": "datetime"
+        }
+      },
+      {
+        "fieldName": "field_prov_wasassociatedwith",
+        "label": "prov:wasAssociatedWith",
+        "fieldType": "entity_reference",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": false,
+        "description": "",
+        "isEntityReference": true,
+        "targetEntityType": "node",
+        "targetBundles": {
+          "prov_organization": "prov_organization",
+          "prov_person": "prov_person"
+        },
+        "settings": {
+          "handler": "default:node",
+          "handler_settings": {
+            "target_bundles": {
+              "prov_organization": "prov_organization",
+              "prov_person": "prov_person"
+            },
+            "sort": {
+              "field": "_none",
+              "direction": "ASC"
+            },
+            "auto_create": false,
+            "auto_create_bundle": "prov_organization"
+          }
+        },
+        "storageSettings": {
+          "target_type": "node"
+        }
+      },
+      {
+        "fieldName": "field_schema_instrument",
+        "label": "schema:instrument",
+        "fieldType": "entity_reference",
+        "cardinality": 1,
+        "isMultiple": false,
+        "required": false,
+        "description": "",
+        "isEntityReference": true,
+        "targetEntityType": "node",
+        "targetBundles": {
+          "prov_softwareagent": "prov_softwareagent"
+        },
+        "settings": {
+          "handler": "default:node",
+          "handler_settings": {
+            "target_bundles": {
+              "prov_softwareagent": "prov_softwareagent"
+            },
+            "sort": {
+              "field": "_none",
+              "direction": "ASC"
+            },
+            "auto_create": false,
+            "auto_create_bundle": ""
+          }
+        },
+        "storageSettings": {
+          "target_type": "node"
+        }
+      }
+    ]
+  }
+}

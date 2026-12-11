@@ -1,0 +1,57 @@
+{
+  "label": "関係づけ（解釈）の記録",
+  "targetClass": "hisrepo:Colligating",
+  "properties": [
+    {
+      "path": "rdfs:label",
+      "name": "タイトル",
+      "order": 0,
+      "datatype": "xsd:string",
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "path": "schema:description",
+      "name": "説明",
+      "order": 1,
+      "datatype": "xsd:string",
+      "maxCount": 1
+    },
+    {
+      "path": "prov:startedAtTime",
+      "name": "開始日",
+      "order": 2,
+      "datatype": "xsd:dateTime",
+      "maxCount": 1
+    },
+    {
+      "path": "prov:endedAtTime",
+      "name": "終了日",
+      "order": 3,
+      "datatype": "xsd:dateTime",
+      "maxCount": 1
+    },
+    {
+      "path": "prov:wasAssociatedWith",
+      "name": "関わった人",
+      "order": 20,
+      "nodeKind": "sh:IRI",
+      "class": "prov:Person",
+      "minCount": 1
+    },
+    {
+      "path": "prov:used",
+      "name": "関係づけた知識",
+      "order": 10,
+      "nodeKind": "sh:IRI",
+      "class": "hisrepo:HistoricalKnowledge",
+      "minCount": 2
+    },
+    {
+      "path": "prov:generated",
+      "name": "導いた記述",
+      "order": 11,
+      "nodeKind": "sh:IRI"
+    }
+  ]
+}

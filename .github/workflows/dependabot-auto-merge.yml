@@ -1,0 +1,45 @@
+name: Dependabot auto-merge
+
+# Auto-merges Dependabot PRs that fix a security advisory (ghsa-id present) and
+# nothing else. Ordinary version bumps stay open for human review.
+#
+# ghsa-id is only filled in when alert-lookup is on, and alert-lookup cannot use
+# GITHUB_TOKEN: it needs a fine-grained PAT (this repo only, "Dependabot alerts:
+# Read-only") stored as a *Dependabot* secret named DEPENDABOT_ALERTS_TOKEN.
+# Without that secret the job does nothing (fails closed).
+# See docs/deploy/github-security.md.
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_ALERTS_TOKEN: ${{ secrets.DEPENDABOT_ALERTS_TOKEN != '' }}
+    steps:
+      - name: DEPENDABOT_ALERTS_TOKEN not set; skipping
+        if: env.HAS_ALERTS_TOKEN != 'true'
+        run: echo "::notice::DEPENDABOT_ALERTS_TOKEN is not set as a Dependabot secret; security auto-merge is disabled."
+
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: meta
+        if: env.HAS_ALERTS_TOKEN == 'true'
+        with:
+          alert-lookup: true
+          github-token: ${{ secrets.DEPENDABOT_ALERTS_TOKEN }}
+
+      - name: Approve and enable auto-merge (security updates only)
+        if: steps.meta.outputs.ghsa-id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GHSA_ID: ${{ steps.meta.outputs.ghsa-id }}
+        run: |
+          gh pr review --approve "$PR_URL" -b "Auto-approving security update ($GHSA_ID)." || echo "::warning::approve failed (enable 'Allow GitHub Actions to create and approve pull requests' if reviews are required)"
+          gh pr merge --auto --squash "$PR_URL"

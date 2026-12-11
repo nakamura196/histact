@@ -1,0 +1,570 @@
+{
+ "title": "2. 史料を集める",
+ "output": "usecases/A-天保期A村の人口変動/2-史料を集める.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "2. 史料を集める",
+     "subtitle": "資料館と寺で、人別改帳・年貢割付状・過去帳・名主日記を調べます",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "問い: 天保飢饉の前後で、A村の人口はどう変わったのか\n資料館で見た史料を、一次史料として登録します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "史料・成果物を登録"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^一次史料"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "史料名と、成立年代・請求記号を入れます\n成立年代は「天保3年」と和暦で書けます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "A村 宗門人別改帳（天保3年）",
+     "wait": 700,
+     "delay": 90
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:dateCreated"
+     },
+     "text": "天保3年",
+     "wait": 1500,
+     "delay": 150
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:identifier"
+     },
+     "text": "A-1-3",
+     "wait": 700,
+     "delay": 120
+    }
+   ]
+  },
+  {
+   "caption": "所蔵機関：資料館をその場で登録します",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "schema:holdingArchive"
+     },
+     "text": "架空市立歴史資料館",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^場所・所蔵機関(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します。成立年代は「天保3年（1832年）」と表示されます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/entities/[0-9a-f-]+$",
+     "wait": 2400
+    },
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ]
+  },
+  {
+   "caption": "同じ手順で、残りの史料（5 件）も登録しておきます",
+   "actions": []
+  },
+  {
+   "cut": true,
+   "actions": [
+    {
+     "do": "apiFind",
+     "as": "ARCH",
+     "label": "架空市立歴史資料館"
+    },
+    {
+     "do": "apiCreate",
+     "as": "TEMPLE",
+     "kind": "entity",
+     "type": "prov:Location",
+     "values": {
+      "rdfs:label": "架空寺（A村）"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "S5",
+     "kind": "entity",
+     "type": "hisrepo:PrimarySource",
+     "values": {
+      "rdfs:label": "A村 宗門人別改帳（天保5年）",
+      "schema:dateCreated": "天保5年",
+      "schema:identifier": "A-1-5",
+      "schema:holdingArchive": "{ARCH}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "S9",
+     "kind": "entity",
+     "type": "hisrepo:PrimarySource",
+     "values": {
+      "rdfs:label": "A村 宗門人別改帳（天保9年）",
+      "schema:dateCreated": "天保9年",
+      "schema:identifier": "A-1-9",
+      "schema:holdingArchive": "{ARCH}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "NENGU",
+     "kind": "entity",
+     "type": "hisrepo:PrimarySource",
+     "values": {
+      "rdfs:label": "A村 年貢割付状（天保4年）",
+      "schema:dateCreated": "天保4年",
+      "schema:identifier": "A-2-4",
+      "schema:holdingArchive": "{ARCH}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "NIKKI",
+     "kind": "entity",
+     "type": "hisrepo:PrimarySource",
+     "values": {
+      "rdfs:label": "A村 名主日記（天保4〜8年）",
+      "schema:dateCreated": "天保4年〜8年",
+      "schema:identifier": "A-3-1",
+      "schema:holdingArchive": "{ARCH}"
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "KAKO",
+     "kind": "entity",
+     "type": "hisrepo:PrimarySource",
+     "values": {
+      "rdfs:label": "架空寺 過去帳（天保年間）",
+      "schema:dateCreated": "天保年間",
+      "schema:identifier": "T-1",
+      "schema:holdingArchive": "{TEMPLE}"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^記録する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^史料・成果物"
+     },
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "一次史料が 6 件そろいました",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "text": "架空寺 過去帳（天保年間）",
+      "exact": true
+     },
+     "wait": 1200
+    },
+    {
+     "do": "snap",
+     "name": "story-2-sources"
+    }
+   ]
+  },
+  {
+   "caption": "調査そのものを記録します：「作業を記録する」→「史料の調査・収集」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^史料の調査・収集"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルと、調査の日付（3 日間）を入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "架空市立歴史資料館での人別改帳・年貢関係文書の調査",
+     "wait": 700,
+     "delay": 60
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年5月12日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "2026年5月14日",
+     "wait": 900,
+     "delay": 110
+    }
+   ]
+  },
+  {
+   "caption": "場所は、さきほど登録した資料館を候補から選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:atLocation"
+     },
+     "text": "歴史資料館",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "架空市立歴史資料館"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "関わった人：自分は候補から、同行した人はその場で登録します",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "史料",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "史料 花子"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#wasAssociatedWith\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith",
+      "i": 1
+     },
+     "text": "文書 太郎",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^人(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "使った史料：「宗門」と入れて、人別改帳を 3 冊選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "宗門",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村 宗門人別改帳（天保3年）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 1
+     },
+     "text": "宗門",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村 宗門人別改帳（天保5年）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 2
+     },
+     "text": "宗門",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村 宗門人別改帳（天保9年）"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "残りの史料と、架空寺での過去帳の調査も同じように記録しておきます",
+   "actions": []
+  },
+  {
+   "cut": true,
+   "actions": [
+    {
+     "do": "saveUrl",
+     "as": "COL1"
+    },
+    {
+     "do": "apiFind",
+     "as": "HANAKO",
+     "label": "史料 花子"
+    },
+    {
+     "do": "apiFind",
+     "as": "S3",
+     "label": "A村 宗門人別改帳（天保3年）"
+    },
+    {
+     "do": "apiUpdate",
+     "id": "{COL1}",
+     "values": {
+      "prov:used": [
+       "{S3}",
+       "{S5}",
+       "{S9}",
+       "{NENGU}",
+       "{NIKKI}"
+      ]
+     }
+    },
+    {
+     "do": "apiCreate",
+     "as": "COL2",
+     "kind": "activity",
+     "type": "hisrepo:Collecting",
+     "values": {
+      "rdfs:label": "架空寺での過去帳の調査",
+      "prov:startedAtTime": "2026-06-03",
+      "prov:atLocation": "{TEMPLE}",
+      "prov:used": "{KAKO}",
+      "prov:wasAssociatedWith": "{HANAKO}"
+     }
+    },
+    {
+     "do": "reload",
+     "wait": 2500
+    }
+   ]
+  },
+  {
+   "caption": "調査の記録ができました。場所・関わった人・使った史料が名前で並びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-2-collecting",
+     "scrollText": "記録の内容"
+    }
+   ]
+  }
+ ]
+}

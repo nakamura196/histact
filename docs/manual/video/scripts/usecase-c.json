@@ -1,0 +1,670 @@
+{
+ "title": "データから図を作り、解釈する（デジタル・ヒストリー）",
+ "output": "usecases/C-碑文データから図を作り解釈する/データから図を作り解釈する.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct 利用例 C",
+     "title": "データから図を作り、解釈する",
+     "subtitle": "碑文のデータにスクリプトをかけてネットワーク図を作り、\nその図から知見を得るまでを記録します（架空の事例）",
+     "seconds": 5
+    }
+   ],
+   "narration": "ヒストアクトの利用例シー。データから図を作り、解釈するまでを記録します。"
+  },
+  {
+   "caption": "架空の研究「ローマ期碑文の人的ネットワーク」 ／ 碑文のデータセットと、分析スクリプトは登録済みです。まずデータセットを開きます",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}/search?q=inscriptions",
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^架空の碑文データセット"
+     },
+     "wait": 2800
+    }
+   ],
+   "narration": "題材は、架空の研究、ローマ期碑文の人的ネットワークです。碑文のデータセットと、分析に使うスクリプトは、すでに登録してあります。まず、データセットを開きます。"
+  },
+  {
+   "caption": "版は 1.2。生成 AI の下書きを、人が碑文の翻刻と照合して作ったことも記録されています",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 2500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ],
+   "narration": "版は1.2です。生成AIが出した下書きを、人が碑文の翻刻と照らし合わせて作った、という経緯も記録されています。"
+  },
+  {
+   "caption": "スクリプトでネットワーク図を作った作業を記録します：「作業を記録する」→「情報の取り出し」",
+   "actions": [
+    {
+     "do": "goto",
+     "url": "{P}",
+     "wait": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^情報の取り出し"
+     },
+     "wait": 1400
+    }
+   ],
+   "narration": "次に、スクリプトでネットワーク図を作った作業を記録します。作業を記録する、から、情報の取り出し、を選びます。"
+  },
+  {
+   "caption": "タイトルと日付、分析の方法を入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "碑文データからネットワーク図を作る",
+     "wait": 700,
+     "delay": 70
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年6月15日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "hisrepo:appliedMethod"
+     },
+     "text": "社会ネットワーク分析（人物を点、碑文に記された関係を線とする）",
+     "wait": 700,
+     "delay": 50
+    }
+   ],
+   "narration": "タイトルと日付、分析の方法を入れます。"
+  },
+  {
+   "caption": "「条件・パラメータ」には、同じ図を描き直すのに必要な設定を書きます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "hisrepo:appliedAlgorithm"
+     },
+     "text": "媒介中心性（正規化）。配置は spring layout（seed=42）",
+     "wait": 900,
+     "delay": 50
+    }
+   ],
+   "narration": "条件・パラメータの欄には、同じ図をもう一度描くのに必要な設定を書いておきます。"
+  },
+  {
+   "caption": "関わった人：自分と、使ったソフトウェア（NetworkX）を選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "碑文",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "碑文 葵（架空）"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#wasAssociatedWith\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith",
+      "i": 1
+     },
+     "text": "Network",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "NetworkX"
+     },
+     "wait": 900
+    }
+   ],
+   "narration": "関わった人には、自分と、使ったソフトウェアのネットワークエックスを選びます。"
+  },
+  {
+   "caption": "使った史料・データ：データセットと、スクリプト build_network.py を選びます ／ 候補の下に種類が出るので区別できます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "inscriptions",
+     "wait": 1600,
+     "delay": 120
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "架空の碑文データセット"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#used\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used",
+      "i": 1
+     },
+     "text": "build_network",
+     "wait": 1600,
+     "delay": 120
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "build_network.py"
+     },
+     "wait": 900
+    }
+   ],
+   "narration": "使った史料・データには、データセットと、分析スクリプトを選びます。候補の下に種類が出るので、取り違えません。"
+  },
+  {
+   "caption": "できた成果：図をその場で登録します。種類は「図・可視化」",
+   "captionTop": true,
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated"
+     },
+     "text": "碑文に見える人的関係のネットワーク図",
+     "wait": 1400,
+     "delay": 70
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^図・可視化(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ],
+   "narration": "できた成果には、図をその場で登録します。種類は、図・可視化です。"
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ],
+   "narration": "登録する、を押します。"
+  },
+  {
+   "caption": "記録ができました。データとスクリプトの版、ソフトウェア、条件、できた図が 1 つの記録にまとまります",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 3500,
+     "target": {
+      "text": "この作業で使った",
+      "exact": false
+     },
+     "offset": 330
+    },
+    {
+     "do": "snap",
+     "name": "usecase-c-analysis",
+     "scrollText": "記録の内容"
+    }
+   ],
+   "captionTop": true,
+   "narration": "記録ができました。使ったデータとスクリプト、ソフトウェア、条件、そしてできた図が、一つの記録にまとまっています。"
+  },
+  {
+   "caption": "図の画像を添付します。できた図を開き、「ファイルを添付」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^碑文に見える人的関係のネットワーク図"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 900,
+     "target": {
+      "role": "heading",
+      "nameRe": "添付ファイル"
+     },
+     "offset": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "ファイルを添付"
+     },
+     "wait": 1500
+    }
+   ],
+   "narration": "図の画像を添付します。できた図を開いて、ファイルを添付、を押します。"
+  },
+  {
+   "caption": "スクリプトが書き出した network.png を選び、「1 件を添付する」",
+   "actions": [
+    {
+     "do": "upload",
+     "target": {
+      "css": "input[type=file]"
+     },
+     "file": "scripts/demo/seed/usecase-c/network.png",
+     "wait": 1500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "件を添付する$"
+     },
+     "wait": 3000
+    },
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "role": "heading",
+      "nameRe": "添付ファイル"
+     },
+     "offset": 160
+    }
+   ],
+   "narration": "スクリプトが書き出した画像ファイルを選んで、添付します。"
+  },
+  {
+   "caption": "図が添付されました。押すと大きく表示されます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "を大きく表示$"
+     },
+     "wait": 3500
+    },
+    {
+     "do": "press",
+     "key": "Escape",
+     "wait": 1000
+    }
+   ],
+   "narration": "図が添付されました。押すと、大きく表示されます。"
+  },
+  {
+   "caption": "図を読んだ作業を記録します：図の画面の「この記録を使った作業を記録する」→「解釈」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "この記録を使った作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^解釈"
+     },
+     "wait": 1400
+    }
+   ],
+   "narration": "続いて、この図を読み解いた作業を記録します。図の画面から、この記録を使った作業を記録する、を押し、解釈、を選びます。"
+  },
+  {
+   "caption": "使った史料・データには、はじめから図が入っています。タイトル・日付・方法を入れます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "dataField": "prov:used"
+     },
+     "offset": 250
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "ネットワーク図の解釈",
+     "wait": 700,
+     "delay": 90
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年6月20日",
+     "wait": 900,
+     "delay": 110
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "hisrepo:appliedMethod"
+     },
+     "text": "中心性の高い人物について、元の碑文を読み直す",
+     "wait": 700,
+     "delay": 60
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "碑文",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "碑文 葵（架空）"
+     },
+     "wait": 900
+    }
+   ],
+   "narration": "使った史料・データには、はじめから図が入っています。タイトルと日付、方法を入れます。"
+  },
+  {
+   "caption": "できた成果：図から読み取ったことを「歴史的知見」として登録します",
+   "captionTop": true,
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated"
+     },
+     "text": "二つの共同体を結ぶ経路は、解放奴隷 Hermes と Eros を通る",
+     "wait": 1400,
+     "delay": 60
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^歴史的知見(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ],
+   "narration": "できた成果には、図から読み取ったことを、歴史的知見として登録します。"
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ],
+   "narration": "登録する、を押します。"
+  },
+  {
+   "caption": "では逆に、この知見がどのデータとスクリプトの版から出てきたのかを確かめます。知見を開きます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1200,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^二つの共同体を結ぶ経路は"
+     },
+     "wait": 2800
+    }
+   ],
+   "narration": "では逆に、この知見が、どのデータと、どの版のスクリプトから出てきたのかを確かめてみます。知見を開きます。"
+  },
+  {
+   "caption": "「つながり」の「たどる範囲」を「5 段先まで」にして、「表」を押します",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1000,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 140
+    },
+    {
+     "do": "select",
+     "target": {
+      "role": "combobox",
+      "hasText": "段先まで"
+     },
+     "label": "5 段先まで",
+     "wait": 2500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 2200
+    }
+   ],
+   "narration": "つながりの、たどる範囲を、5段先まで、にして、表を押します。"
+  },
+  {
+   "caption": "知見 → 解釈 → 図 → 図を作った作業 → データセット・スクリプト、そして AI の下書きまで、1 つの表でたどれます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 3000,
+     "target": {
+      "text": "つながり",
+      "exact": true
+     },
+     "offset": 40
+    },
+    {
+     "do": "snap",
+     "name": "usecase-c-trace",
+     "select": {
+      "hasText": "段先まで",
+      "label": "5 段先まで"
+     },
+     "clickButtons": [
+      "表"
+     ],
+     "scrollText": "つながり"
+    }
+   ],
+   "narration": "知見から、解釈、図、図を作った作業、データセットとスクリプト、そして生成AIの下書きまで、一つの表でたどることができます。"
+  },
+  {
+   "caption": "スクリプトを開くと、図を描いた版（v0.3、commit 4f2a9c1）と置き場所が分かります",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^build_network\\.py"
+     },
+     "wait": 2800
+    },
+    {
+     "do": "scroll",
+     "wait": 3000,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    }
+   ],
+   "narration": "スクリプトを開くと、図を描いたときの版と、置き場所が分かります。"
+  },
+  {
+   "caption": "最後に「設定・入出力」→「データの書き出し」 ／ Turtle で書き出すと、PROV-O と schema.org の語で、同じ鎖を機械でもたどれます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^設定・入出力"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^データの書き出し"
+     },
+     "wait": 3500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "Turtle"
+     },
+     "wait": 2500
+    }
+   ],
+   "narration": "最後に、データの書き出しです。タートル形式で書き出すと、プロブ・オーとスキーマ・ドット・オーグの語彙で出力されるので、同じつながりを機械でもたどれます。"
+  }
+ ]
+}

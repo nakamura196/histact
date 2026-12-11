@@ -1,0 +1,147 @@
+{
+ "title": "種類別の一覧と年表",
+ "output": "features/08-種類別の一覧と年表.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　08",
+     "title": "種類別の一覧と年表",
+     "subtitle": "記録を種類ごとに数え、年代順に眺めます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "「閲覧する」→「種類別の一覧」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^閲覧する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^種類別の一覧"
+     },
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "「史料・成果物」に切り替え、種類を押すと、その記録の一覧が開きます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button",
+       "tab"
+      ],
+      "name": "史料・成果物"
+     },
+     "wait": 1800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "nameRe": "^一次史料"
+     },
+     "wait": 2800
+    }
+   ]
+  },
+  {
+   "caption": "一次史料の一覧。成立年代は「天保5年（1834）」のように並びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "y": 250
+    }
+   ]
+  },
+  {
+   "caption": "「閲覧する」→「年表」：作業の記録が年代順に帯で並びます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^閲覧する"
+     },
+     "wait": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "menuitem",
+       "link"
+      ],
+      "nameRe": "^年表"
+     },
+     "wait": 3500
+    }
+   ]
+  },
+  {
+   "caption": "「表示する時代」の「江戸時代」を押すと、天保年間の記録が並びます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^江戸時代"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "「現代」に戻すと、今年の調査の記録。帯を押すとその記録が開きます",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "nameRe": "^現代"
+     },
+     "wait": 3000
+    }
+   ]
+  },
+  {
+   "caption": "期間の短い記録は、帯の代わりに丸い印と名前で並びます\n一覧で読みたいときは「表」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "表"
+     },
+     "wait": 2500
+    }
+   ]
+  }
+ ]
+}

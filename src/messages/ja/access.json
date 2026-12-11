@@ -1,0 +1,19 @@
+{
+  "ProjectAccess": {
+    "checking": "閲覧できるか確認しています…",
+    "signinTitle": "このプロジェクトを見るにはサインインが必要です",
+    "signinBody": "このプロジェクトは GakuNin RDM で非公開になっています。プロジェクトのメンバーとしてサインインすると見られます。",
+    "signinExpired": "ログインの有効期限が切れました。このプロジェクトは非公開のため、サインインし直すと見られます。",
+    "signin": "GakuNin RDM でサインイン",
+    "forbiddenTitle": "このプロジェクトを見る権限がありません",
+    "forbiddenBody": "GakuNin RDM で、このプロジェクトのメンバーになっていないようです。見る必要があるときは、プロジェクトの管理者にメンバーへの追加を頼んでください。",
+    "notFoundTitle": "プロジェクトが見つかりません",
+    "notFoundBody": "GakuNin RDM にこのプロジェクトがありません。URL を確かめてください。",
+    "unavailableTitle": "いまはプロジェクトを開けません",
+    "unavailableBody": "GakuNin RDM に閲覧権限を確認できませんでした。少し時間をおいて、もう一度お試しください。",
+    "retry": "もう一度試す",
+    "backToProjects": "プロジェクト一覧へ",
+    "readOnlyTitle": "このプロジェクトは閲覧のみです",
+    "readOnlyBody": "GakuNin RDM でこのプロジェクトへの書き込み権限がないため、記録の追加や編集はできません。必要な場合は、プロジェクトの管理者に権限の付与を依頼してください。"
+  }
+}

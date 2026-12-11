@@ -1,0 +1,68 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/out
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files (can opt-in for committing if needed)
+.env.local
+.env.development.local
+.env.production.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.env
+
+out.zip
+
+tmp
+
+# Blog post PDFs are derivative artifacts; source of truth is the markdown.
+docs/blog/*.pdf
+
+# IDE
+.vscode/
+.idea/
+# Cloudflare (wrangler) and the Vite SPA build
+.wrangler/
+.dev.vars*
+web/dist/
+
+# Videos made for meetings (shared on Google Drive, not in the manual)
+docs/manual/video/cases/
+
+# Manual PDF and videos are built by scripts/manual/ and are not kept in the repository
+docs/manual/*.pdf
+docs/manual/video/**/*.mp4
+docs/notes/**/*.pdf

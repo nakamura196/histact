@@ -1,0 +1,83 @@
+# Proposal: properties for keeping a date "as written" next to its normalized value.
+# To be added to HisRePO.ttl after discussion with the HisRePOnto maintainers.
+# Used by HistAct since 2026-09. `npm run ontology:build` reads this file: each property below
+# pairs with the date property named by skos:related (src/lib/dates, HISREPO_DATE_TEXT_PROPERTIES).
+# Once HisRePO.ttl contains these terms, delete this file (see docs/ontology/README.md).
+#
+# Pattern:
+#   <activity> prov:startedAtTime "1834"^^xsd:gYear ;
+#              :startedAtTimeText "天保5年"@ja .
+#   <activity> prov:startedAtTime "1830/1844"^^edtf:EDTF ;
+#              :startedAtTimeText "天保年間"@ja .
+# The date property keeps a machine-sortable value (xsd:date / gYearMonth / gYear
+# for exact dates, EDTF for approximate or ranged ones); the *Text property keeps
+# the historian's original expression (Japanese era, 頃, 年間, 年代, 不明).
+
+@prefix : <https://github.com/HisRePOnto/HisRePOnto/blob/main/HisRePO.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:dateAsWritten rdf:type owl:DatatypeProperty ;
+    rdfs:label "date as written"@en , "書かれたとおりの日付"@ja ;
+    rdfs:comment "The original expression of a date in a historical source or in a researcher's record (e.g. a Japanese era year, an approximate or period expression), kept alongside the normalized date value."@en ,
+                 "史料や研究記録に書かれたとおりの日付表現（和暦、「頃」「年間」など）。正規化した日付の値と並べて保持する。"@ja ;
+    rdfs:range rdf:langString .
+
+:startedAtTimeText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "start date as written"@en , "開始日（書かれたとおり）"@ja ;
+    skos:related prov:startedAtTime ;
+    rdfs:domain prov:Activity .
+
+:endedAtTimeText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "end date as written"@en , "終了日（書かれたとおり）"@ja ;
+    skos:related prov:endedAtTime ;
+    rdfs:domain prov:Activity .
+
+:generatedAtTimeText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "generation date as written"@en , "できた日（書かれたとおり）"@ja ;
+    skos:related prov:generatedAtTime ;
+    rdfs:domain prov:Entity .
+
+:invalidatedAtTimeText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "invalidation date as written"@en , "失われた日（書かれたとおり）"@ja ;
+    skos:related prov:invalidatedAtTime ;
+    rdfs:domain prov:Entity .
+
+:atTimeText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "time as written"@en , "日時（書かれたとおり）"@ja ;
+    skos:related prov:atTime .
+
+:startDateText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "start date as written (schema.org)"@en , "開始日（書かれたとおり）"@ja ;
+    skos:related <http://schema.org/startDate> .
+
+:endDateText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "end date as written (schema.org)"@en , "終了日（書かれたとおり）"@ja ;
+    skos:related <http://schema.org/endDate> .
+
+:dateCreatedText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "date of the source as written"@en , "成立年代（書かれたとおり）"@ja ;
+    skos:related <http://schema.org/dateCreated> .
+
+:dateText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "date as written (Dublin Core)"@en , "日付（書かれたとおり）"@ja ;
+    skos:related dcterms:date .
+
+# 2026-11-01: 二次文献の発行年（「昭和41年」「1966.5」など、奥付・目録のとおり）。
+:datePublishedText rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf :dateAsWritten ;
+    rdfs:label "date published as written"@en , "発行年（書かれたとおり）"@ja ;
+    skos:related <http://schema.org/datePublished> .

@@ -1,0 +1,265 @@
+{
+ "title": "作業を記録する",
+ "output": "features/03-作業を記録する.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "HistAct の機能　03",
+     "title": "作業を記録する",
+     "subtitle": "種類を選び、日付・場所・人・使った史料を入れます",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "caption": "概要で「作業を記録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "記録の種類を選びます。資料館での調査なら「史料の調査・収集」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^史料の調査・収集"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルを入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "架空県立文書館での名主家文書の調査",
+     "wait": 700,
+     "delay": 90
+    }
+   ]
+  },
+  {
+   "caption": "日付はふだんの書き方で。下に読み取った結果が出ます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026年9月10日",
+     "wait": 1200,
+     "delay": 120
+    }
+   ]
+  },
+  {
+   "caption": "「天保5年」「1834年頃」とも書けます。書いたとおりに残り、年表では西暦の位置に並びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "天保5年",
+     "wait": 2000,
+     "delay": 150
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "1834年頃",
+     "wait": 1800,
+     "delay": 150,
+     "clear": true
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "2026/9/11",
+     "wait": 900,
+     "delay": 120,
+     "clear": true
+    }
+   ]
+  },
+  {
+   "caption": "場所：まだ登録していない名前なら「新しく登録」→「登録して選ぶ」",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:atLocation"
+     },
+     "text": "架空県立文書館",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "使った史料：名前の一部を入れて候補から選びます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "宗門",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "A村 宗門人別改帳（天保5年）"
+     },
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "caption": "関わった人：登録済みの人は候補から、初めての人はその場で登録",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "史料",
+     "wait": 1400,
+     "delay": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "史料 花子"
+     },
+     "wait": 900
+    },
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#wasAssociatedWith\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith",
+      "i": 1
+     },
+     "text": "古文書 三郎",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^人(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "記録ができました。場所・関わった人・使った史料が名前で並びます",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "saveUrl",
+     "as": "activity"
+    }
+   ]
+  }
+ ]
+}

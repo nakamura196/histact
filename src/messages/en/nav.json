@@ -1,0 +1,42 @@
+{
+  "SiteHeader": {
+    "menu": "Menu",
+    "close": "Close",
+    "siteMenu": "Site menu",
+    "closeMenu": "Close the site menu",
+    "advanced": "Detailed view",
+    "advancedHint": "Also shows data identifiers and internal names",
+    "displaySettings": "Display settings",
+    "toDarkMode": "Switch to dark mode",
+    "toLightMode": "Switch to light mode",
+    "language": {
+      "en": "English",
+      "ja": "日本語"
+    }
+  },
+  "ProjectNav": {
+    "backToProjects": "Back to your projects",
+    "project": "Project",
+    "projectMenu": "Project menu",
+    "menu": "Menu",
+    "close": "Close",
+    "searchPlaceholder": "Search this project",
+    "searchShortcut": "Press \"/\" to search",
+    "overview": "Overview",
+    "groups": {
+      "record": "Record",
+      "browse": "Browse",
+      "data": "Settings & data",
+      "developer": "For developers"
+    },
+    "developerHint": "Tools for programs and RDF",
+    "items": {
+      "apiDocs": "API docs"
+    }
+  },
+  "Footer": {
+    "linksLabel": "Site links",
+    "about": "About HistAct",
+    "copyright": "© 2025 Jun Ogawa, Satoru Nakamura. All rights reserved."
+  }
+}

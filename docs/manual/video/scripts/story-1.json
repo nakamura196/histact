@@ -1,0 +1,298 @@
+{
+ "title": "1. 問いを立てる",
+ "output": "usecases/A-天保期A村の人口変動/1-問いを立てる.mp4",
+ "setup": [
+  {
+   "do": "goto",
+   "url": "{P}",
+   "wait": 2500
+  }
+ ],
+ "steps": [
+  {
+   "caption": "",
+   "actions": [
+    {
+     "do": "title",
+     "series": "例でたどる　天保期A村の人口変動",
+     "title": "1. 問いを立てる",
+     "subtitle": "先行研究を読み、研究の問いを決めた作業を記録します",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "caption": "架空の研究「天保期A村の人口変動」を、HistAct に記録していきます\nまず、先行研究を読んで問いを立てた作業を記録します",
+   "actions": [
+    {
+     "do": "hover",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "caption": "「作業を記録する」→ 種類は「問いを立てる」",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": [
+       "link",
+       "button"
+      ],
+      "name": "作業を記録する"
+     },
+     "wait": 2400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^問いを立てる"
+     },
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "caption": "タイトルと、作業をした期間を入れます",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "rdfs:label"
+     },
+     "text": "先行研究の検討と問いの設定",
+     "wait": 700,
+     "delay": 90
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:startedAtTime"
+     },
+     "text": "2026/4/1",
+     "wait": 900,
+     "delay": 120
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:endedAtTime"
+     },
+     "text": "2026/4/20",
+     "wait": 900,
+     "delay": 120
+    }
+   ]
+  },
+  {
+   "caption": "関わった人：自分をその場で登録します（種類は「人」）",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:wasAssociatedWith"
+     },
+     "text": "史料 花子",
+     "wait": 1400,
+     "delay": 110
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^人(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "使った史料：読んだ先行研究を、その場で「二次文献」として登録します",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:used"
+     },
+     "text": "架空一郎『近世村落人口史』（1990）",
+     "wait": 1400,
+     "delay": 70
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^二次文献(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "できた成果：立てた問いを「問い」として登録します",
+   "actions": [
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated"
+     },
+     "text": "A村の人口は天保飢饉の前後でどう変化したか",
+     "wait": 1400,
+     "delay": 70
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^問い(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "問いは 2 つ。「もう1つ入れる」で 2 つ目も登録します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "css": "[data-field=\"http://www.w3.org/ns/prov#generated\"] button:has-text(\"もう1つ入れる\")"
+     },
+     "wait": 700
+    },
+    {
+     "do": "type",
+     "target": {
+      "field": "prov:generated",
+      "i": 1
+     },
+     "text": "人口減少の主因は死亡か、村外への流出か",
+     "wait": 1400,
+     "delay": 70
+    },
+    {
+     "do": "click",
+     "target": {
+      "option": "新しく登録"
+     },
+     "wait": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "nameRe": "^問い(\\s|$)",
+      "within": "dialog"
+     },
+     "wait": 700,
+     "optional": true
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録して選ぶ"
+     },
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "caption": "「登録する」を押します",
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "登録する"
+     },
+     "wait": 400
+    },
+    {
+     "do": "waitUrl",
+     "re": "/activities/[0-9a-f-]+$",
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "caption": "記録ができました。読んだ文献と、立てた問いがつながっています",
+   "actions": [
+    {
+     "do": "scroll",
+     "wait": 1500,
+     "target": {
+      "text": "記録の内容",
+      "exact": true
+     },
+     "offset": 150
+    },
+    {
+     "do": "snap",
+     "name": "story-1-problematizing",
+     "scrollText": "記録の内容"
+    }
+   ]
+  }
+ ]
+}

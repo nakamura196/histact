@@ -1,0 +1,17 @@
+# Local Postgres for development only. Production uses Supabase.
+# Start: docker compose up -d db
+# The app picks it up via `npm run dev:localdb` (overrides DATABASE_URL/DIRECT_URL).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hisrepo-next-db
+    environment:
+      POSTGRES_USER: hisrepo
+      POSTGRES_PASSWORD: hisrepo
+      POSTGRES_DB: hisrepo
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - hisrepo-next-db:/var/lib/postgresql/data
+volumes:
+  hisrepo-next-db:
