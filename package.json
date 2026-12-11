@@ -43,7 +43,7 @@
     "ontology:update": "tsx scripts/ontology/update.ts"
   },
   "dependencies": {
-    "@asteasolutions/zod-to-openapi": "^8.1.0",
+    "@asteasolutions/zod-to-openapi": "^9.1.0",
     "@prisma/adapter-pg": "6.19.3",
     "@prisma/client": "^6.19.3",
     "@tailwindcss/postcss": "^4.3.5",
