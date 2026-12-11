@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^8.1.0",
-    "@prisma/adapter-pg": "6.19.3",
+    "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "^6.19.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.16",
