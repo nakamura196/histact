@@ -1,0 +1,495 @@
+[
+ {
+  "key": "7306679/X6CT5F9A",
+  "cells": [
+   7
+  ],
+  "sections": [
+   "Introduction"
+  ],
+  "type": "book",
+  "title": "The Plum in the Golden Vase",
+  "authors": [
+   "Roy, David"
+  ],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": "1",
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/JIV3M8QJ",
+  "cells": [
+   7
+  ],
+  "sections": [
+   "Introduction"
+  ],
+  "type": "article-journal",
+  "title": "Sources of the Chin P’ing Mei",
+  "authors": [
+   "Hanan, Patrick"
+  ],
+  "authorsAreEditors": false,
+  "year": "1963",
+  "container": "Asia Major",
+  "volume": "10",
+  "issue": "2",
+  "page": "23-67",
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/Q5RWL8KK",
+  "cells": [
+   7
+  ],
+  "sections": [
+   "Introduction"
+  ],
+  "type": "article-journal",
+  "title": "A BLAST-based, Language-agnostic Text Reuse Algorithm with a MARKUS Implementation and Sequence Alignment Optimized for Large Chinese Corpora",
+  "authors": [
+   "Vierthaler, Paul",
+   "Gelein, Mees"
+  ],
+  "authorsAreEditors": false,
+  "year": "2019",
+  "container": "Journal of Cultural Analytics",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/DQWSWW9F",
+  "cells": [
+   9
+  ],
+  "sections": [
+   "Acquiring and prepping the corpus"
+  ],
+  "type": "webpage",
+  "title": "Kanseki Repository",
+  "authors": [
+   "Wittern, Christian"
+  ],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "www.kanripo.org"
+ },
+ {
+  "key": "7306679/FKPTBEI3",
+  "cells": [
+   9
+  ],
+  "sections": [
+   "Acquiring and prepping the corpus"
+  ],
+  "type": "webpage",
+  "title": "Daizhige",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Daizhige Repository",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://github.com/garychowcmu/daizhigev20"
+ },
+ {
+  "key": "7306679/W6A6XI55",
+  "cells": [
+   9
+  ],
+  "sections": [
+   "Acquiring and prepping the corpus"
+  ],
+  "type": "webpage",
+  "title": "Chinese Wikisource",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Chinese Wikisource",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://zh.wikisource.org/wiki/Wikisource:%E9%A6%96%E9%A1%B5"
+ },
+ {
+  "key": "7306679/BH5CH376",
+  "cells": [
+   9
+  ],
+  "sections": [
+   "Acquiring and prepping the corpus"
+  ],
+  "type": "webpage",
+  "title": "Project Gutenberg",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Project Gutenberg",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://gutenberg.org/"
+ },
+ {
+  "key": "7306679/F35QNXA6",
+  "cells": [
+   9
+  ],
+  "sections": [
+   "Acquiring and prepping the corpus"
+  ],
+  "type": "webpage",
+  "title": "Open Lit",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Open Lit",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "http://open-lit.com/"
+ },
+ {
+  "key": "7306679/MB79B7AA",
+  "cells": [
+   9
+  ],
+  "sections": [
+   "Acquiring and prepping the corpus"
+  ],
+  "type": "article-journal",
+  "title": "A New Candidate for Authorship of the Jin Ping Mei: Bai Yue 白悅 (1499-1551)",
+  "authors": [
+   "Xu, Yongming"
+  ],
+  "authorsAreEditors": false,
+  "year": "2011",
+  "container": "Chinese Literature: Essays, Articles, Reviews",
+  "volume": "33",
+  "issue": null,
+  "page": "55-74",
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://www.jstor.org/stable/41412920"
+ },
+ {
+  "key": "7306679/P52MDVIJ",
+  "cells": [
+   13
+  ],
+  "sections": [
+   "Identifying Intertexuality"
+  ],
+  "type": null,
+  "title": null,
+  "citeText": "Sturgeon, 2018",
+  "missingMetadata": true,
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/ENPVXQXJ",
+  "cells": [
+   13
+  ],
+  "sections": [
+   "Identifying Intertexuality"
+  ],
+  "type": null,
+  "title": null,
+  "citeText": "Tharsen & Gladstone, 2020",
+  "missingMetadata": true,
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/M38FG44C",
+  "cells": [
+   27
+  ],
+  "sections": [
+   "Textual Representation"
+  ],
+  "type": "post-weblog",
+  "title": "Wordcounts are amzaing",
+  "authors": [
+   "Underwood, Ted"
+  ],
+  "authorsAreEditors": false,
+  "year": "2013",
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://tedunderwood.com/2013/02/20/wordcounts-are-amazing/"
+ },
+ {
+  "key": "7306679/I2V6GAHU",
+  "cells": [
+   27
+  ],
+  "sections": [
+   "Textual Representation"
+  ],
+  "type": "webpage",
+  "title": "sklearn.feature_extraction.text.TfidfVectorizer",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Scikit learn",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html#sklearn.feature_extraction.text.TfidfVectorizer"
+ },
+ {
+  "key": "7306679/SWBKE8AB",
+  "cells": [
+   36
+  ],
+  "sections": [
+   "Building the text classifiers"
+  ],
+  "type": "webpage",
+  "title": "Cross-validation: evaluating estimator performance",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Scikit learn",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+ },
+ {
+  "key": "7306679/5RMNF759",
+  "cells": [
+   36
+  ],
+  "sections": [
+   "Building the text classifiers"
+  ],
+  "type": "webpage",
+  "title": "sklearn.linear_model.SGDClassifier",
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Sci-kit learn",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.SGDClassifier.html"
+ },
+ {
+  "key": "7306679/KZER2VQN",
+  "cells": [
+   40
+  ],
+  "sections": [
+   "A proof of concept"
+  ],
+  "type": "article-journal",
+  "title": "Fiction and History: Polarity and Stylistic Gradience in Late Imperial Chinese Literature",
+  "authors": [
+   "Vierthaler, Paul"
+  ],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": "Journal of Cultural Analytics",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": "10.7910/DVN/4ZVSKA",
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/GGDJFCUZ",
+  "cells": [
+   67,
+   81
+  ],
+  "sections": [
+   "_Jinpingmei_ vs. Li Kaixian’s _Cixue_",
+   "_Jinpingmei_ vs. the World"
+  ],
+  "type": "book",
+  "title": "The Plum in the Golden Vase: The Climax",
+  "authors": [
+   "Roy, David"
+  ],
+  "authorsAreEditors": false,
+  "year": "2011",
+  "container": null,
+  "volume": "4",
+  "issue": null,
+  "page": null,
+  "publisher": "Princeton University Press",
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/4A3T8BHX",
+  "cells": [
+   81
+  ],
+  "sections": [
+   "_Jinpingmei_ vs. the World"
+  ],
+  "type": null,
+  "title": null,
+  "citeText": "Atwood, 2017",
+  "missingMetadata": true,
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/QC8JBD8E",
+  "cells": [
+   87
+  ],
+  "sections": [
+   "_Jinpingmei_ vs. the World"
+  ],
+  "type": null,
+  "title": null,
+  "citeText": "Roy, 2013",
+  "missingMetadata": true,
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/PZUHDBXR",
+  "cells": [
+   87
+  ],
+  "sections": [
+   "_Jinpingmei_ vs. the World"
+  ],
+  "type": null,
+  "title": null,
+  "citeText": "Liu, 2011",
+  "missingMetadata": true,
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ },
+ {
+  "key": "7306679/W5882J7M",
+  "cells": [
+   87
+  ],
+  "sections": [
+   "_Jinpingmei_ vs. the World"
+  ],
+  "type": null,
+  "title": null,
+  "citeText": "Zhongguo Tongsu Xiaoshuo Zongmu, 1990",
+  "missingMetadata": true,
+  "authors": [],
+  "authorsAreEditors": false,
+  "year": null,
+  "container": null,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": null,
+  "doi": null,
+  "isbn": null,
+  "url": null
+ }
+]

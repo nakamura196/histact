@@ -821,7 +821,22 @@ const EDGE_PREDICATES: Record<string, { canonical: string; reverse: boolean }> =
   [`${P}invalidated`, { canonical: `${P}wasInvalidatedBy`, reverse: true }],
 ]);
 
-export type NetworkNode = { id: string; resourceId: string; kind: ResourceKind; types: string[]; typeLabel: string; label: string };
+/** Optional citation/CiTO predicates included only when `includeCitations` is requested (e.g. project-wide process graph). */
+const CITATION_EDGE_PREDICATES: Record<string, { canonical: string; reverse: boolean }> = Object.fromEntries([
+  [`${NS.hisrepo}citing`, { canonical: `${NS.hisrepo}citing`, reverse: false }],
+  ...['supports', 'qualifies', 'disputes'].map((n) => [`http://purl.org/spar/cito/${n}`, { canonical: `http://purl.org/spar/cito/${n}`, reverse: false }]),
+]);
+
+export type NetworkNode = {
+  id: string;
+  resourceId: string;
+  kind: ResourceKind;
+  types: string[];
+  typeLabel: string;
+  label: string;
+  urls?: string[];
+  version?: string | null;
+};
 /**
  * `predicate` is the canonical direction (prov:wasGeneratedBy); `stated` lists how the records actually
  * store it (prov:generated on the activity, prov:wasGeneratedBy on the entity, or both).
@@ -830,7 +845,7 @@ export type NetworkEdge = { id: string; source: string; target: string; predicat
 
 export async function getProvNetwork(
   projectId: string,
-  opts: { center?: string | null; depth: number; maxNodes: number }
+  opts: { center?: string | null; depth: number; maxNodes: number; includeCitations?: boolean }
 ): Promise<{ nodes: NetworkNode[]; edges: NetworkEdge[]; truncated: boolean; center: string | null }> {
   const rows = await prisma.resource.findMany({
     where: { projectId, deletedAt: null, kind: { in: ['activity', 'entity', 'agent'] } },
@@ -842,7 +857,7 @@ export async function getProvNetwork(
   const adj = new Map<string, Set<string>>();
   for (const r of byUri.values()) {
     for (const [p, terms] of Object.entries(r.props)) {
-      const spec = EDGE_PREDICATES[p];
+      const spec = EDGE_PREDICATES[p] ?? (opts.includeCitations ? CITATION_EDGE_PREDICATES[p] : undefined);
       if (!spec) continue;
       for (const t of terms) {
         if (t.type !== 'uri' || !byUri.has(t.value) || t.value === r.uri) continue;
@@ -893,6 +908,14 @@ export async function getProvNetwork(
   const nodes: NetworkNode[] = [...keep].map((uri) => {
     const r = byUri.get(uri)!;
     const t = primaryType(r.types, TREE_ROOTS[r.kind as TreeKind] ?? '');
+    const urls = [
+      ...(r.props[`${S}codeRepository`] ?? []),
+      ...(r.props[`${S}url`] ?? []),
+      ...(r.props[`${S}sameAs`] ?? []),
+    ]
+      .map((term) => term.value?.trim())
+      .filter((v): v is string => Boolean(v && /^https?:\/\//i.test(v)));
+    const version = r.props[`${S}version`]?.[0]?.value ?? null;
     return {
       id: uri,
       resourceId: r.id,
@@ -900,6 +923,8 @@ export async function getProvNetwork(
       types: r.types,
       typeLabel: t ? (CLASS_LABELS[t] ?? localName(t)) : r.kind,
       label: displayLabel(r),
+      ...(urls.length > 0 ? { urls } : {}),
+      ...(version ? { version } : {}),
     };
   });
   return {

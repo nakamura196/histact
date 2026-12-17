@@ -129,6 +129,77 @@ export function registerSearchPaths(registry: OpenAPIRegistry) {
     },
   });
 
+  const LinkedRecordSummary = z.object({
+    id: z.string(),
+    uri: z.string(),
+    kind: ResourceKind,
+    label: z.string(),
+    type: z.string(),
+  });
+
+  registry.registerPath({
+    method: 'get',
+    path: '/api/cross-project/compare',
+    tags: [TAG],
+    summary: '複数プロジェクト横断の共通要素・知見比較 / Cross-project shared elements & findings comparison',
+    description:
+      '閲覧権限のある複数プロジェクトを横断し、DOI・外部 URL・正規化名称で共通するソフトウェア・史料/データ・引用文献・場所・人物・作業をまとめて返します。' +
+      '各プロジェクトでの利用作業と、そこから導かれた知見・叙述（HistoricalKnowledge / HistoricalDescription）も Postgres のみで追跡します（トリプルストア不使用）。',
+    security: AUTH,
+    request: {
+      query: z.object({
+        q: z.string().optional().openapi({ description: '名称・URL で絞り込む検索語（200 文字まで）' }),
+        category: z
+          .enum(['software', 'source', 'cited', 'place', 'agent', 'activity', 'other'])
+          .optional()
+          .openapi({ description: '共通要素の区分で絞り込み' }),
+        minProjects: z.number().int().min(1).max(50).optional().openapi({ description: '最低プロジェクト数（既定 2）' }),
+        project: z.string().optional().openapi({ description: '対象プロジェクト ID（繰り返し指定可）' }),
+        limit: z.number().int().min(1).max(200).optional().openapi({ description: '返すグループ数の上限（既定 100）' }),
+      }),
+    },
+    responses: {
+      200: json(
+        '複数プロジェクト比較結果',
+        z.object({
+          query: z.object({ q: z.string(), category: z.string().nullable(), minProjects: z.number().int() }),
+          tookMs: z.number().int(),
+          projects: z.array(z.object({ id: z.string(), title: z.string().nullable() })),
+          totalGroups: z.number().int(),
+          countsByCategory: z.record(z.string(), z.number().int()),
+          groups: z.array(
+            z.object({
+              key: z.string(),
+              label: z.string(),
+              category: z.enum(['software', 'source', 'cited', 'place', 'agent', 'activity', 'other']),
+              matchBasis: z.enum(['doi', 'url', 'label']),
+              canonicalUrl: z.string().nullable(),
+              projectCount: z.number().int(),
+              occurrenceCount: z.number().int(),
+              occurrences: z.array(
+                z.object({
+                  projectId: z.string(),
+                  projectTitle: z.string().nullable(),
+                  resourceId: z.string(),
+                  uri: z.string(),
+                  kind: ResourceKind,
+                  types: z.array(z.string()),
+                  label: z.string(),
+                  externalUrl: z.string().nullable(),
+                  activities: z.array(LinkedRecordSummary),
+                  activityTotal: z.number().int(),
+                  findings: z.array(LinkedRecordSummary),
+                  findingTotal: z.number().int(),
+                })
+              ),
+            })
+          ),
+        })
+      ),
+      ...errors(400, 401),
+    },
+  });
+
   registry.registerPath({
     method: 'get',
     path: '/api/projects/{id}/stats',
