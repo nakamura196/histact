@@ -13,7 +13,8 @@
 | `core.json` | `Common` `Auth` `ProfilePage` `ResourceKinds` | 共通、サインイン、プロフィール |
 | `nav.json` | `SiteHeader` `ProjectNav` `Footer` | 上部のバー、プロジェクトのメニュー、フッター |
 | `browse.json` | `Browse` `Timeline` `SearchPage` | 種類別の一覧、年表、検索 |
-| `structure.json` | `Structure` | 研究の構造（段階・論証） |
+| `structure.json` | `Structure` | 研究の構造（段階・論証・プロセス図） |
+| `explore.json` | `Explore` | 複数プロジェクトの横断検索・比較 |
 | `home.json` | `HomePage` `ProjectList` | トップ、参加しているプロジェクト |
 | `developer.json` | `Files` `ApiDocsPage` | ファイル（ストレージ）、API ドキュメント |
 | `bibliography.json` | `FormsBibliography` | 記録の入力欄の上の「DOI・ISBN から入力」 |

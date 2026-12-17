@@ -1,6 +1,6 @@
 import { authorizeProjectRead } from '@/lib/auth-helper';
 import { jsonError } from '@/lib/store/http';
-import { getProvNetwork } from '@/lib/store/queries';
+import { getProvNetwork, isTruthyParam } from '@/lib/store/queries';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,8 +26,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!Number.isInteger(maxNodes) || maxNodes < 1 || maxNodes > 2000) {
     return jsonError(400, 'maxNodes は 1〜2000 の整数で指定してください');
   }
+  const includeCitations = isTruthyParam(sp.get('includeCitations'));
   try {
-    const network = await getProvNetwork(projectId, { center: sp.get('uri'), depth, maxNodes });
+    const network = await getProvNetwork(projectId, { center: sp.get('uri'), depth, maxNodes, includeCitations });
     return Response.json({ projectId, depth, ...network });
   } catch (error) {
     console.error('Network API error:', error);

@@ -44,7 +44,11 @@
     "count": "{count} 件",
     "systemCreated": "作成",
     "systemModified": "更新",
-    "backToFiles": "添付ファイルの一覧に戻る"
+    "backToFiles": "添付ファイルの一覧に戻る",
+    "notebookLaunchTitle": "ノートブック実行リンク",
+    "notebookLaunchHint": "外部サービス（mybinder.org / Google Colab）でリポジトリやノートブックを開きます。",
+    "openInBinder": "Binder で開く",
+    "openInColab": "Colab で開く"
   },
   "DetailDelete": {
     "button": "削除",

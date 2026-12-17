@@ -44,7 +44,11 @@
     "count": "{count, plural, one {# record} other {# records}}",
     "systemCreated": "Created",
     "systemModified": "Updated",
-    "backToFiles": "Back to attached files"
+    "backToFiles": "Back to attached files",
+    "notebookLaunchTitle": "Notebook execution links",
+    "notebookLaunchHint": "Opens the repository or notebook in an external service (mybinder.org / Google Colab).",
+    "openInBinder": "Open in Binder",
+    "openInColab": "Open in Colab"
   },
   "DetailDelete": {
     "button": "Delete",

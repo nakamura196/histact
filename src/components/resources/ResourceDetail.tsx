@@ -4,7 +4,7 @@ import { useCanWrite } from '@/components/layout/ProjectAccess';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from '@/lib/navigation';
 import { useLocale, useTranslations } from 'use-intl';
-import { FaChevronDown, FaCopy, FaEdit, FaEllipsisH, FaExternalLinkAlt, FaHistory, FaLink, FaTrash } from 'react-icons/fa';
+import { FaChevronDown, FaCopy, FaEdit, FaEllipsisH, FaExternalLinkAlt, FaHistory, FaLink, FaPlay, FaTrash } from 'react-icons/fa';
 import { Link, useRouter } from '@/i18n/routing';
 import { ActivityNetworkGraph } from '@/components/projects/ActivityNetworkGraph';
 import { SkeletonList, ValueLink, isUuid } from '@/components/projects/browse/shared';
@@ -22,6 +22,7 @@ import AttachedFiles from './attachments/AttachedFiles';
 import DeleteResourceButton from './DeleteResourceButton';
 import UsedInWork, { PROV_USED } from './UsedInWork';
 import { entityGroup } from '@/lib/store/classify';
+import { deriveNotebookLinks } from '@/lib/notebook/binder';
 import { ApiError, fetchProfile, loadResource } from './lib/api';
 import { RDFS_LABEL, SCHEMA_DESCRIPTION, buildFields } from './lib/fields';
 import {
@@ -132,6 +133,14 @@ export default function ResourceDetail({ projectId, resourceId, kind: routeKind 
   );
 
   const sections = useMemo(() => (data ? buildSections(data) : null), [data]);
+
+  const notebookLinks = useMemo(() => {
+    if (!detail) return [];
+    const urlPreds = new Set([`${NS.schema}codeRepository`, `${NS.schema}url`, `${NS.schema}sameAs`, 'https://schema.org/codeRepository', 'https://schema.org/url', 'https://schema.org/sameAs']);
+    const urls = detail.properties.filter((p) => urlPreds.has(p.predicate)).map((p) => p.value);
+    const version = detail.properties.find((p) => p.predicate === `${NS.schema}version` || p.predicate === 'https://schema.org/version')?.value ?? null;
+    return deriveNotebookLinks({ urls, types: detail.types, version, label: detail.label });
+  }, [detail]);
 
   if (current?.error) {
     const { status, message } = current.error;
@@ -296,6 +305,27 @@ export default function ResourceDetail({ projectId, resourceId, kind: routeKind 
             updatedBy={updatedName}
           />
         </Card>
+
+        {notebookLinks.length > 0 && (
+          <Card>
+            <SectionTitle hint={t('notebookLaunchHint')}>{t('notebookLaunchTitle')}</SectionTitle>
+            <div className="flex flex-wrap gap-2">
+              {notebookLinks.map((nb) => (
+                <a
+                  key={`${nb.provider}-${nb.url}`}
+                  href={nb.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-11 px-4 rounded-lg border border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 dark:border-emerald-500 text-sm font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/40"
+                >
+                  <FaPlay className="text-xs" aria-hidden />
+                  <span>{nb.provider === 'binder' ? t('openInBinder') : t('openInColab')}</span>
+                  <FaExternalLinkAlt className="text-xs" aria-hidden />
+                </a>
+              ))}
+            </div>
+          </Card>
+        )}
 
         {isSource && <UsedInWork projectId={projectId} source={{ uri: detail.uri, label: detail.label }} usedBy={usedBy} onChanged={refresh} />}
 

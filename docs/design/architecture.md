@@ -503,6 +503,7 @@ Vercel をやめ、Cloudflare に移す。画面は Vite + React の SPA（静�
 
 ## 変更記録
 
+- 2026-12-17 全体プロセス図（「研究の構造」の「プロセス図」タブ、`src/lib/graph/process-graph.ts`）、複数プロジェクト横断の共通要素・知見比較 API・画面（`GET /api/cross-project/compare`、`/explore`、`src/lib/cross-project/match.ts`）、ノートブック実行リンク（`src/lib/notebook/binder.ts`）、JDH 4 論文の一括検証・投入スクリプト（`scripts/cases/import-jdh.ts`）を追加。複数プロジェクト比較は Postgres のみで完結させ（トリプルストアは再導入しない）、DOI・外部 URL・正規化名称で名寄せしつつ各プロジェクト内の知見・叙述を追跡する。`GET /api/projects/{id}/activities/network` には任意の `includeCitations=1` を追加し、単一記録の「つながり」図の既定動作（2026-12-10 決定）は変えない。Binder / Colab への導線は `schema:codeRepository` と `schema:version` から安全に URL を組み立てて外部サービスを開く形とし、HistAct 側でコードを実行しない方針（2026-09-28 決定）を維持する。
 - 2026-12-10 「つながり」の図を reagraph（WebGL の力学配置）から自前の SVG に替えた。開いている記録を中心に、段数ごとの同心の楕円に並べ、線の名前は水平に書く。reagraph では線の名前が線に沿って斜めに重なり、3 件の図でも箱の中央に小さく固まって読めなかった。12 件を超えるときは線の名前を隠し、マウスを載せた記録の線だけを強調する。依存から reagraph（three.js を含む）を外した。力学配置の別ライブラリ（d3-force など）は、配置が毎回変わり動画・写真で同じ図にならないため採らない。
 - 2026-12-10 「つながり」の図に HisRePO の論証の線（関係の `hisrepo:source` / `target`、叙述の `hisrepo:satisfies`）を足した（それまで関係の記録は図で孤立していた）。`hisrepo:citing` は引用文献が数十件になり図が埋まるので入れない。
 - 2026-12-10 Next を撤去（[react-hono-migration.md](react-hono-migration.md) §9）。API の処理は `worker/src/api/`、画面は `web/src/pages/` に移し、Next 用の代役（shims）をやめて本物の部品（React Router・use-intl・自前のセッション）を直接使う。ログインの Cookie は `histact_session` だけ（next-auth の Cookie と `NEXTAUTH_*` の読み替えは廃止）。Vercel への配備はできなくなった。

@@ -33,6 +33,12 @@ const Header = () => {
 
       {/* Desktop */}
       <div className="hidden md:flex items-center gap-1 lg:gap-2">
+        <Link
+          href="/explore"
+          className="inline-flex items-center min-h-11 px-3 rounded-md text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+        >
+          {t('explore')}
+        </Link>
         <AdvancedToggle compact />
         <ToggleTheme />
         <ToggleLanguage />
@@ -60,8 +66,14 @@ const Header = () => {
       {ownMenu && menuOpen && (
         <div
           id="site-menu"
-          className="absolute top-full left-0 right-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-lg md:hidden z-50 p-3"
+          className="absolute top-full left-0 right-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-lg md:hidden z-50 p-3 space-y-2"
         >
+          <Link
+            href="/explore"
+            className="flex items-center min-h-11 px-3 rounded-md text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            {t('explore')}
+          </Link>
           <SiteSettings />
         </div>
       )}

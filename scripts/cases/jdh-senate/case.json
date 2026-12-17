@@ -1,0 +1,1631 @@
+{
+ "$comment": "Hand-curated HistAct records for one JDH article (notebook article.ipynb in jdh-observer/SWcXGfZdavDc, commit 4a6535d). Every record carries `source`: the notebook cell(s) or repository file it was taken from. Descriptions are summaries unless quoted. References come from references.json (extract_references.py). Values are '@<id>' for links to other records here, '@ref:<key>' for a cited work, {\"date\": <text>} for dates, {\"uri\": ...} for IRIs, otherwise plain text.",
+ "project": {
+  "id": "zzjdhsenate",
+  "title": "JDH case: Senatorial Worlds Between Absolutism and Democracy (Adinolfi)"
+ },
+ "article": {
+  "doi": null,
+  "landingPage": "https://journalofdigitalhistory.org/en/article/SWcXGfZdavDc",
+  "notebookRepository": "https://github.com/jdh-observer/SWcXGfZdavDc",
+  "notebookPath": "article.ipynb",
+  "commit": "4a6535d71d28a2b32f261476ae780aaa57d84496"
+ },
+ "records": [
+  {
+   "id": "person-adinolfi",
+   "kind": "agent",
+   "type": "prov:Person",
+   "label": "Goffredo Adinolfi",
+   "description": "Sole author (affiliation given in the article: CIES/IUL).",
+   "props": {
+    "schema:sameAs": "https://orcid.org/0000-0002-8510-5076"
+   },
+   "source": "cell 1 (contributor)"
+  },
+  {
+   "id": "sw-gpt52",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "GPT-5.2 (ChatGPT)",
+   "description": "Large language model used as a programming aide: the author writes prompts in natural language and the model produces the Python scripts for scraping, variable construction and figures (the article calls this 'vibe coding'). The prompts and the model's raw replies are not published; only the final scripts are in the notebook. Exact model version and date of use are not given.",
+   "source": "cells 34-35, 48 (Methodology; 'Code development will be conducted with the assistance of ChatGPT (GPT-5.2)')"
+  },
+  {
+   "id": "sw-requests",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Requests",
+   "props": {
+    "schema:softwareVersion": "2.33.1",
+    "schema:url": "https://pypi.org/project/requests/"
+   },
+   "source": "requirements.txt (version); imports in code cells 53-143"
+  },
+  {
+   "id": "sw-bs4",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Beautiful Soup (beautifulsoup4)",
+   "props": {
+    "schema:softwareVersion": "4.14.3",
+    "schema:url": "https://pypi.org/project/beautifulsoup4/"
+   },
+   "source": "requirements.txt (version); imports in code cells 53-143"
+  },
+  {
+   "id": "sw-pandas",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "pandas",
+   "props": {
+    "schema:softwareVersion": "3.0.2",
+    "schema:url": "https://pandas.pydata.org/"
+   },
+   "source": "requirements.txt (version); imports in code cells 53-143"
+  },
+  {
+   "id": "sw-numpy",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "NumPy",
+   "props": {
+    "schema:softwareVersion": "2.4.4",
+    "schema:url": "https://numpy.org/"
+   },
+   "source": "requirements.txt (version); imports in code cells 53-143"
+  },
+  {
+   "id": "sw-matplotlib",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Matplotlib",
+   "props": {
+    "schema:softwareVersion": "3.10.9",
+    "schema:url": "https://matplotlib.org/"
+   },
+   "source": "requirements.txt (version); imports in code cells 53-143"
+  },
+  {
+   "id": "sw-openpyxl",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "openpyxl",
+   "props": {
+    "schema:softwareVersion": "3.1.5",
+    "schema:url": "https://pypi.org/project/openpyxl/"
+   },
+   "source": "requirements.txt (version); imports in code cells 53-143"
+  },
+  {
+   "id": "src-biographies",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Biographical records of the Senators of the Kingdom of Italy, 1848-1943 (as published by the Senate)",
+   "description": "Collective record for what the article calls the 'primary source corpus': the digitised biographies of the senators of the Kingdom on the official senato.it platform (social origins, education, careers, offices, honours, nomination). About 2,300 senators; no single biography is discussed as a record. Whether these pages are a primary source or a compilation by the Senate's historians is not discussed in the article.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1848 - 1943"
+    }
+   },
+   "source": "cells 34, 48 ('primary source corpus'), 53 output (2362 records, years 1848-1943)"
+  },
+  {
+   "id": "src-statuto",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Statuto Albertino (4 March 1848), esp. Articles 3, 5, 7, 10 and 33",
+   "description": "The constitutional text the argument is built on. Article 33 (appointment by the King for life in 21 categories) is the basis of the variable 'nomination category'. The article paraphrases the articles; the text itself is not reproduced or cited as a source edition.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1848-03-04"
+    }
+   },
+   "source": "cells 6, 17-19, 22-25 (Article 33 categories); cat_01-cat_21 codebook in cell 87"
+  },
+  {
+   "id": "ds-senato-site",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senato.it historical database of Senators of the Kingdom ('Nomine per anno' index + biography pages)",
+   "description": "The web database from which the data were scraped: one index page per nomination year and one biography page per senator. The site has since added a bot / human-verification step, so the retrieval can no longer be re-run automatically (README, 'Reproducibility note').",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-biographies"
+    ],
+    "schema:url": "https://www.senato.it/"
+   },
+   "source": "cells 48, 50-51; README.md"
+  },
+  {
+   "id": "ds-stage1",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943.xlsx (Stage 1: index-only register, 2,362 rows)",
+   "description": "One row per nomination: anno_nomina, nome_completo, categoria, luogo_nascita, provincia, link_biografia. Deduplicated on (year, name, category, birthplace).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-senato-site"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943.xlsx"
+    }
+   },
+   "source": "cells 50, 52, 53 (output 'Stage 1 saved ... records: 2362')"
+  },
+  {
+   "id": "ds-bio",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_bio.xlsx (Stage 2: biography-enriched table, 2,362 rows)",
+   "description": "Stage 1 plus fields parsed from each biography page (civil status, kinship, nobility markers, profession and career, nomination metadata such as proponente/relatore/nomina/convalida/giuramento, longer narrative fields). This file is the one deposited in the repository as the reproducible starting point.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-stage1"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_bio.xlsx"
+    }
+   },
+   "source": "cells 51-53; README.md ('Reproducibility note')"
+  },
+  {
+   "id": "ds-geo-codebook",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "geographical_codebook_step_10.xlsx (province to region / macro-region lookup)",
+   "description": "Controlled vocabulary linking provincial strings to regione and macroregione. Who made it and from which source is not stated in the article.",
+   "props": {
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/geographical_codebook_step_10.xlsx"
+    }
+   },
+   "source": "cell 66; file in script/"
+  },
+  {
+   "id": "ds-background",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Senatori_Deputati_Background.xlsx (Chamber of Deputies careers of the senators, by legislature)",
+   "description": "Table of prior Chamber-of-Deputies legislatures for each senator (leg_* columns), merged on normalised name + nomination year. Its origin (who compiled it, from which source) is not stated in the article.",
+   "props": {
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/Senatori_Deputati_Background.xlsx"
+    }
+   },
+   "source": "cells 101-105 (input of the V7 to V8 step)"
+  },
+  {
+   "id": "m-v1",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset.xlsx",
+   "description": "Step 1 of 11 in the chain of working tables. New in this version: bio to master: nobility flags, titles, date parsing, age variables.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-bio"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset.xlsx"
+    }
+   },
+   "source": "cell 57 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v2",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_v2.xlsx",
+   "description": "Step 2 of 11 in the chain of working tables. New in this version: death-date parsing, profession normalisation and English macro-categories, state-employment flag, profession dummies, birthplace cleaning.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v1"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_v2.xlsx"
+    }
+   },
+   "source": "cell 64 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-geo",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final.xlsx",
+   "description": "Step 3 of 11 in the chain of working tables. New in this version: adds regione / macroregione from the geographical codebook.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v2",
+     "@ds-geo-codebook"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final.xlsx"
+    }
+   },
+   "source": "cell 68 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-macro",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v2.xlsx",
+   "description": "Step 4 of 11 in the chain of working tables. New in this version: adds macro_area_v2, a five-class origin variable (Regno di Sardegna, Nord-Est, Centro, Sud, Estero).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-geo"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v2.xlsx"
+    }
+   },
+   "source": "cell 71 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v3",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v3.xlsx",
+   "description": "Step 5 of 11 in the chain of working tables. New in this version: adds five period-presence flags P_1848_1859 ... P_1925_1946.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-macro"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v3.xlsx"
+    }
+   },
+   "source": "cell 78 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v4",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v4.xlsx",
+   "description": "Step 6 of 11 in the chain of working tables. New in this version: adds noble_flag_new / noble_title_new / noble_detail_new and a single period per row.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v3"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v4.xlsx"
+    }
+   },
+   "source": "cell 83 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v5",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v5.xlsx",
+   "description": "Step 7 of 11 in the chain of working tables. New in this version: adds dummies cat_01 ... cat_21 for the Article 33 nomination categories.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v4"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v5.xlsx"
+    }
+   },
+   "source": "cell 88 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v6",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v6.xlsx",
+   "description": "Step 8 of 11 in the chain of working tables. New in this version: adds professione_20cat and professione_macro.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v5"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v6.xlsx"
+    }
+   },
+   "source": "cell 94 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v7",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v7.xlsx",
+   "description": "Step 9 of 11 in the chain of working tables. New in this version: adds the aristocratic profile (noble_profile: deputy / landowner / military / state elite / other).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v6"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v7.xlsx"
+    }
+   },
+   "source": "cell 99 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v8",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v8.xlsx",
+   "description": "Step 10 of 11 in the chain of working tables. New in this version: adds Chamber-of-Deputies background (cam_I ... cam_*) and cam_legs_n, cam_years_n_distinct, cam_years_list.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v7",
+     "@ds-background"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v8.xlsx"
+    }
+   },
+   "source": "cell 105 (script and printed output); file in script/"
+  },
+  {
+   "id": "m-v9",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "senatori_regno_1848_1943_master_dataset_final_v9.xlsx",
+   "description": "Step 11 of 11 in the chain of working tables. New in this version: rebuilds professione_macro with a targeted override list (13 macro categories); final analysis file. The input of this step already has 2,364 rows (all earlier steps print 2,362); the two extra rows are not explained in the notebook. All figures and tables are computed from this file.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@m-v8"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/senatori_regno_1848_1943_master_dataset_final_v9.xlsx"
+    }
+   },
+   "source": "cell 109 (script and printed output); file in script/"
+  },
+  {
+   "id": "q-profile",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "How did the prosopographical profile of the Senate (origin, nobility, recruitment channels, professions, tenure) evolve across successive political phases between 1848 and 1946, given that recruitment rules (Article 33) never changed?",
+   "source": "cells 29, 31 ('The Aim')"
+  },
+  {
+   "id": "q-art33",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "How did Article 33 help preserve monarchical predominance across successive transitions?",
+   "source": "cell 15"
+  },
+  {
+   "id": "q-1939",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "How did the 1939 corporative turn affect the Senate?",
+   "source": "cell 15"
+  },
+  {
+   "id": "q-tenure",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "What role did senatorial life tenure play in avoiding constituent solutions?",
+   "source": "cell 15"
+  },
+  {
+   "id": "q-hypothesis",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "Did the Senate function as an apparatus of controlled elite reproduction, recalibrated through nomination waves (infornate), absorbing new social material while preserving older hierarchies of wealth, office and distinction?",
+   "description": "Stated in the article as a working hypothesis, not as a question; recorded here as a question because HisRePO has no hypothesis class (see note). The hypothesis uses a Marxist / structural-anthropological vocabulary ('contradictory reproduction of the social formation', 'cold' and 'warming' societies).",
+   "source": "cells 4 (abstract), 36"
+  },
+  {
+   "id": "k-periodisation",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Five analytical periods for the Senate: 1848-1859 (Sardinian), 1860-1882, 1883-1913, 1914-1924, 1925-1946",
+   "description": "Built from regime ruptures and franchise expansions. The author gives reasons and rejected alternatives: ending the first period in 1859 rather than 1861 (a 1859-61 interval would be distorted), a Crispi / Giolitti split of the liberal period (would privilege cabinet cycles over institutional thresholds), and ending the last period in 1946 rather than 1943 (the Senate is dissolved only then).",
+   "props": {
+    "prov:wasGeneratedBy": "@act-problematizing"
+   },
+   "source": "cells 9-15, 74"
+  },
+  {
+   "id": "act-problematizing",
+   "kind": "activity",
+   "type": "hisrepo:Problematizing",
+   "label": "Framing the problem: the Senate under the Statuto Albertino between absolutism and democracy",
+   "description": "Summarises the origin of the Statuto, the debate on representative systems, the legislative process and the Senate's constitutional position, and sets out the periodisation and the aim (shifting from elections and parties to the Article 33 channels of access).",
+   "props": {
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:used": [
+     "@src-statuto"
+    ],
+    "prov:generated": [
+     "@q-profile",
+     "@q-art33",
+     "@q-1939",
+     "@q-tenure",
+     "@k-periodisation"
+    ]
+   },
+   "citingFromCells": [
+    5,
+    31
+   ],
+   "source": "cells 5-31 (Introduction; Periodization; The legislative process; The Senate; The Aim)"
+  },
+  {
+   "id": "act-hypothesis",
+   "kind": "activity",
+   "type": "hisrepo:Problematizing",
+   "label": "Formulating the working hypothesis and the five dimensions of analysis",
+   "description": "Sets the hypothesis (see question) and chooses five dimensions: geography of origin, aristocracy, recruitment channels, professional structure, and dynamic indicators (age, political survival).",
+   "props": {
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@q-hypothesis"
+    ]
+   },
+   "citingFromCells": [
+    36,
+    42
+   ],
+   "source": "cells 36-42 (Methodology; Prosopographical dimensions of analysis)"
+  },
+  {
+   "id": "code-notebook",
+   "kind": "entity",
+   "type": "schema:SoftwareSourceCode",
+   "label": "article.ipynb (the article as a Jupyter notebook)",
+   "description": "The article itself: 210 cells of narrative, 'hermeneutics' cells (documentation of each step) and code cells. The 11 pipeline scripts and the figure scripts are embedded in it; the figures are PNG files in media/ shown by tagged cells.",
+   "props": {
+    "schema:codeRepository": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc"
+    },
+    "schema:version": "commit 4a6535d (2026-06-05), repository created 2026-04-16",
+    "schema:programmingLanguage": "Python (runtime.txt: python-3.11; notebook metadata: 3.12.7; JDH report: 3.7.10 - inconsistent)",
+    "schema:runtimePlatform": "JupyterLab (Binder link in README)",
+    "prov:wasAttributedTo": [
+     "@person-adinolfi"
+    ]
+   },
+   "source": "README.md, requirements.txt, runtime.txt, report.md; notebook metadata"
+  },
+  {
+   "id": "act-codegen",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Writing the pipeline scripts with GPT-5.2 ('vibe coding') and checking them against the source pages",
+   "description": "A four-step loop: heuristic reading of the corpus, a strategy for turning the biographies into a database, prompts to GPT-5.2 that return Python scripts, then constant checking of the computed output against the original records (row counts, missingness audits, range controls, spot validation against web pages). Filed under Extracting only because no HisRePO class covers writing or supervising code (see note).",
+   "props": {
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52"
+    ],
+    "prov:generated": [
+     "@code-notebook"
+    ]
+   },
+   "citingFromCells": [
+    33,
+    35
+   ],
+   "source": "cells 34-35, 48, 107"
+  },
+  {
+   "id": "act-scrape-1",
+   "kind": "activity",
+   "type": "hisrepo:Collecting",
+   "label": "Collecting the nomination index from senato.it (Stage 1 of the scraper)",
+   "description": "Iterates over the site's yearly 'Nomine per anno' pages (the progress bar shows 80 yearly pages), keeps links to biography pages and the index fields (name, category, birthplace), deduplicates, and infers a province from the birthplace string. Result: 2,362 rows. Date of the run is not given in the article.",
+   "props": {
+    "prov:used": [
+     "@ds-senato-site",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-requests",
+     "@sw-bs4"
+    ],
+    "prov:generated": [
+     "@ds-stage1"
+    ]
+   },
+   "source": "cells 50, 52, 53 (Stage 1 progress bar and output)"
+  },
+  {
+   "id": "act-scrape-2",
+   "kind": "activity",
+   "type": "hisrepo:Collecting",
+   "label": "Collecting each senator's biography page (Stage 2 of the scraper)",
+   "description": "Revisits every biography URL, splits the page into labelled sections, and turns 'label: value' lines into columns (kinship, nobility markers, profession, nomination metadata, narrative text). The printed progress bar shows 2,362 biographies in 54 min 24 s (1.38 s each).",
+   "props": {
+    "prov:used": [
+     "@ds-stage1",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-requests",
+     "@sw-bs4",
+     "@sw-openpyxl"
+    ],
+    "prov:generated": [
+     "@ds-bio"
+    ]
+   },
+   "source": "cells 51, 52, 53 (Stage 2 output)"
+  },
+  {
+   "id": "act-master",
+   "kind": "activity",
+   "type": "hisrepo:SourceEditing",
+   "label": "From raw biographies to structured variables (bio to master)",
+   "description": "Standardises nobility fields, nomination categories and dates, and derives nobility flags (nobile_nomina, nobilitato_bin, nobile_qualsiasi), a main noble title, parsed dates and age variables.",
+   "props": {
+    "prov:used": [
+     "@ds-bio",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v1"
+    ],
+    "hisrepo:appliedMethod": "Normalisation and controlled derivation of variables with explicit checks (row counts, missingness) after each step."
+   },
+   "source": "cells 54-57 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-master-v2",
+   "kind": "activity",
+   "type": "hisrepo:SourceEditing",
+   "label": "From raw professions to structured variables (master to v2)",
+   "description": "Parses death dates (7 missing), normalises profession strings through a normalisation map, maps them to English macro-categories (rest = Other), flags state employment, builds profession dummies, and separates and cleans birthplace, province and city.",
+   "props": {
+    "prov:used": [
+     "@m-v1",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v2"
+    ],
+    "hisrepo:appliedMethod": "Normalisation and controlled derivation of variables with explicit checks (row counts, missingness) after each step."
+   },
+   "source": "cells 58-64 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-geo",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Linking birth provinces to macro-regions",
+   "description": "Merges the geographical codebook onto the table by province key; no missing macroregione afterwards.",
+   "props": {
+    "prov:used": [
+     "@m-v2",
+     "@ds-geo-codebook",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-geo"
+    ]
+   },
+   "source": "cells 65-68 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-macroarea",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Five-area geographical recode (macro_area_v2)",
+   "description": "Collapses regione and macroregione into five classes tailored to the argument. Rules: Piemonte, Liguria, Sardegna and Nizza/Savoia = Regno di Sardegna; Sicilia is forced into Sud; everything else follows the macro-region; born abroad = Estero. Output distribution: Nord-Est 661, Sud 653, Regno di Sardegna 599, Centro 396, Estero 53.",
+   "props": {
+    "prov:used": [
+     "@m-geo",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-macro"
+    ],
+    "hisrepo:appliedAlgorithm": "Rule-based recode (accent-free uppercase string matching); a diagnostic column sardinia_state_lands marks the Sardinian-state births (388 Piemonte, 136 Liguria, 41 Nizza/Savoia, 34 Sardegna)."
+   },
+   "source": "cells 69-71 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-periods",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Marking senators 'in office' in each of the five periods",
+   "description": "A senator is in a period if nomination <= period end and (rule-adjusted) death >= period start. Missing death date: nominated 1929 or later = present to 1946-12-31; nominated before 1929 = excluded from all periods. Counts printed: 144, 686, 1,161, 710, 940 (2,362 rows; 4 late and 4 early missing deaths).",
+   "props": {
+    "prov:used": [
+     "@m-macro",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v3"
+    ],
+    "hisrepo:appliedAlgorithm": "Two-pass date parsing (ISO first, day-first only for residuals); overlap test between life-in-office bounds and period windows."
+   },
+   "source": "cells 72-78 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-nobility",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Extracting nobility (noble_flag_new, title, detail)",
+   "description": "Conservative text classification of the free-text field 'nobile_al_momento_nomina' into a Yes/No flag, a normalised title (principe, duca, marchese, conte, barone, visconte, patrizio, nobile, don, sir) and the matched snippet; assigns each row to one period. Result: 1,616 Yes, 746 No (2,362 rows).",
+   "props": {
+    "prov:used": [
+     "@m-v3",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v4"
+    ],
+    "hisrepo:appliedAlgorithm": "Pattern matching on the text; row assigned to the first period flag whose value is truthy."
+   },
+   "source": "cells 79-83 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-categories",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Extracting the Article 33 nomination categories as dummies",
+   "description": "Reads category numbers 01-21 out of 'categoria_nomina_testo' with a regular expression and writes cat_01 ... cat_21 ('x' = present) plus a frequency table. 2,649 category mentions in 2,362 rows; every row has at least one category.",
+   "props": {
+    "prov:used": [
+     "@m-v4",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v5"
+    ],
+    "hisrepo:appliedAlgorithm": "Regular expression over varied typographic forms; counts are row-level presence, not repeats."
+   },
+   "source": "cells 84-88 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-professions",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Recoding professions into 20 types and macro categories",
+   "description": "Exports the 56 distinct raw profession labels, then maps them with a rule-based regular-expression system to professione_20cat (magistrates kept separate from lawyers) and professione_macro.",
+   "props": {
+    "prov:used": [
+     "@m-v5",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v6"
+    ],
+    "hisrepo:appliedAlgorithm": "Rule-based regular expressions on lower-cased labels (magistrat-, giudic-, pretore, procurat-, cassaz-, avvocat-, etc.)."
+   },
+   "source": "cells 89-94 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-noble-profile",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Building aristocratic profiles by period",
+   "description": "For each noble, assigns one profile (deputy via cat_03, landowner, military, state elite, other) and aggregates by period. Checks printed: 1,616 nobles; 546 deputies, 339 landowners, 227 military, 545 state elites, 213 other. The five printed counts add up to 1,870, more than 1,616; the notebook does not say how the profiles overlap (not verified).",
+   "props": {
+    "prov:used": [
+     "@m-v6",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v7"
+    ],
+    "hisrepo:appliedAlgorithm": "Row-level rule combining noble_flag_new, profession_main_en and cat_03; period shares computed on all appointments of the period, not on nobles only."
+   },
+   "source": "cells 95-99 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-chamber",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Merging Chamber-of-Deputies careers into the senator table",
+   "description": "Strict record linkage on normalised full name + nomination year; the run stops if any key is missing on either side (0 missing). Imports 30 leg_* columns as cam_* (year of each legislature), adds cam_legs_n, cam_years_n_distinct (start years <= nomination year) and cam_years_list. 1,075 rows have at least one cam_* value.",
+   "props": {
+    "prov:used": [
+     "@m-v7",
+     "@ds-background",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v8"
+    ],
+    "hisrepo:appliedAlgorithm": "Join key = lower-cased, de-accented, punctuation-stripped name + '|' + anno_nomina."
+   },
+   "source": "cells 100-105 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "act-prof-override",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Targeted recoding of professione_macro (V8 to V9)",
+   "description": "Rebuilds professione_macro from the biographical profession text and overwrites it only where the text matches a short explicit list of tokens; writes a macro-to-bio mapping table for visual validation. 13 macro categories result (Economic elites 530, University professor 351, Military elite 345, Legal profession 283, Judiciary 276, State elite 235, ...).",
+   "props": {
+    "prov:used": [
+     "@m-v8",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@m-v9"
+    ],
+    "hisrepo:appliedAlgorithm": "Override layer on top of the previous category; mapping table exported as professione_macro_to_professione_bio_mapping_v9.csv."
+   },
+   "source": "cells 106-109 (hermeneutics cells and the code cell)"
+  },
+  {
+   "id": "fig1",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 1: Senate origin by macro-area (100% stacked), by historical period (1848-1946)",
+   "description": "Caption (jdh metadata): \"Senate origin by macro-area (100% stacked), by historical period (1848-1946)\". Black-and-white hatched stacked bars, one per period; percentages of senators in office. The same image is shown once earlier in the notebook as 'Graph 1' (cell 116).",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig1",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/graph1_senate_origin_by_periods_100pct_barh.png"
+    }
+   },
+   "source": "cells 147 (tag figure-senate-origin) and 116"
+  },
+  {
+   "id": "fig2",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 2: Senators in office per year (1848-1946)",
+   "description": "Caption (jdh metadata): \"Senators in office per year (1848 - 1946)\". Line chart of the Senate's yearly size.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig2-4",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/senate_in_office_by_year_line_bw.png"
+    }
+   },
+   "source": "cell 163 (tag figure-senate-office)"
+  },
+  {
+   "id": "fig3",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 3: Average seniority among senators in office (end-of-year, 1848-1946)",
+   "description": "Caption (jdh metadata): \"Average seniority among senators in office (end-of-year, 1848-1946)\". For each year, the mean number of years since nomination up to 31 December among senators in office.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig2-4",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/senate_avg_seniority_years_by_year_line_bw.png"
+    }
+   },
+   "source": "cell 165 (tag figure-senate-seniority)"
+  },
+  {
+   "id": "fig4",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 4: Senators in office by period, split by nomination cohort",
+   "description": "Caption (jdh metadata): \"Senators in office by period, split by nomination cohort\". Absolute counts, hatched bars.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig2-4",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/senate_in_office_by_nomination_cohort_bw_hatched_barh.png"
+    }
+   },
+   "source": "cell 168 (tag figure-senate-office-nomination)"
+  },
+  {
+   "id": "fig5",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 5: Nobles by period: deputies, landowners, military, state elites, and other (percent of total appointments)",
+   "description": "Caption (jdh metadata): \"Nobles by period: deputies, landowners, military, state elites, and other (percent of total appointments)\". Each bar is split into the five noble profiles; the label at the bar end gives the overall share of nobles.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig5",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/v09_nobles_profile_by_period_bw_hatched_horizontal.png"
+    }
+   },
+   "source": "cell 178 (tag figure-nobles-profile)"
+  },
+  {
+   "id": "fig6",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 6: Chamber background and years of pre-Senate Chamber experience, by period",
+   "description": "Caption (jdh metadata): \"Chamber background and years of pre-Senate Chamber experince, by period.\" (typo in the original). Percentage of senators in office with prior Chamber service, next to the mean years of Chamber experience before the Senate.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig6",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/deputy_background_pct_with_avg_years_bw_single_chart_v9.png"
+    }
+   },
+   "source": "cell 186 (tag figure-deputy-background-pct)"
+  },
+  {
+   "id": "fig7",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 7: Profession among in-office senators, by period (all senators vs. ex-deputies)",
+   "description": "Caption (jdh metadata): \"Profession among in-office senators, by period\". Two stacked bars per period: all senators in office and the subset with a Chamber background.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-fig7",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/media/professione_macro_by_period_compare_deputy_vs_all_hbar_bw_pct_v9.png"
+    }
+   },
+   "source": "cell 199 (tag figure-prof-macro)"
+  },
+  {
+   "id": "tbl1",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Table 1: Article 33 categories by period (cat_03 deputies, cat_21 top taxpayers, grouped others; % of senators in office)",
+   "description": "Shown in the article as an HTML table read from table_art33_2cats_by_period_pct_v9.csv (a PNG version exists in media/). Categories are multi-choice flags: shares are incidence, not a partition of the chamber. Recorded as a Dataset because the profile has no table class.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-table1",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/table_art33_2cats_by_period_pct_v9.csv"
+    }
+   },
+   "source": "cell 155 (tag table-art33-2cats-period); script in cells 121-123"
+  },
+  {
+   "id": "tbl2",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Table 2: Macro-professions, top five by period (% of senators in office)",
+   "description": "Shown as an HTML table read from table_prof_macro_top5_by_period_pct_v9.csv. The code that writes this CSV is not in the notebook (only the figure script in cell 139 is); macro-professions are treated as mutually exclusive.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-table2",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/SWcXGfZdavDc/blob/4a6535d71d28a2b32f261476ae780aaa57d84496/script/table_prof_macro_top5_by_period_pct_v9.csv"
+    }
+   },
+   "source": "cell 159 (tag table-prof-macro); related script cell 139"
+  },
+  {
+   "id": "ds-art33-overall",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Frequency of all 21 Article 33 categories among senators in office at least once (union of the five periods) and the selection at >= 5 per cent",
+   "description": "Preliminary check used to choose which categories deserve a period-by-period table: only categories at or above 5 per cent of the union base are kept. Files: art33_all21_overall_counts_pct_v9.csv, art33_selected_ge5pct_v9.csv, art33_all21_overall_bw_v9.png.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-art33-select",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ]
+   },
+   "source": "cells 118-120"
+  },
+  {
+   "id": "ds-crosstabs",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Three cross-tabulations in absolute numbers: nobility x Article 33 categories, nobility x profession, categories x profession",
+   "description": "Files cross_nobility_x_categories_art33_abs_v9.csv, cross_nobility_x_professione_bio_abs_v9.csv, cross_categories_art33_x_professione_bio_abs_long_v9.csv. Printed check: 1,617 nobles, 747 non-nobles; cat_03 has 774 rows (546 noble, 228 not). Not shown in the article as figures; used in the reading of Figure 5.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-crosstabs",
+    "prov:wasDerivedFrom": [
+     "@m-v9"
+    ]
+   },
+   "source": "cells 124-127"
+  },
+  {
+   "id": "act-fig1",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 1 (origin by macro-area and period)",
+   "description": "Counts senators in office per period by macro_area_v2 and converts to percentages. Missing deaths: (A) nominated by 1859, treated as ended 1859-12-31 (2 cases); (B) nominated 1929 or later, kept alive (4); (C) otherwise excluded (1). Writes a summary CSV and a diagnostics CSV. Printed: 2,364 rows; Nord-Est 661, Sud 655, Regno di Sardegna 599, Centro 396, Estero 53.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig1"
+    ],
+    "hisrepo:appliedMethod": "Percentage of senators in office by origin class, per period.",
+    "hisrepo:appliedAlgorithm": "In-office rule with the A/B/C missing-death procedure; 100 % stacked horizontal bars."
+   },
+   "source": "cells 113-116"
+  },
+  {
+   "id": "act-art33-select",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Frequency check of the 21 Article 33 categories and the 5 per cent threshold",
+   "description": "Counts, for each category, the senators who satisfy it among all senators in office at least once, as a share of that union base, and keeps categories at or above 5 per cent.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@ds-art33-overall"
+    ],
+    "hisrepo:appliedAlgorithm": "Share of union in-office base per category; threshold 5 %."
+   },
+   "source": "cells 118-120"
+  },
+  {
+   "id": "act-table1",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Table 1 (grouped Article 33 categories by period)",
+   "description": "Keeps deputies (cat. 3), top taxpayers (cat. 21) and general officers (cat. 14) as separate rows and gathers the other categories under broader headings (high state and judicial offices, learned and educational elites, etc.), then tabulates percentages by period.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@ds-art33-overall",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@tbl1"
+    ],
+    "hisrepo:appliedAlgorithm": "Grouping of categories; percentages of senators in office per period."
+   },
+   "source": "cells 121-123, 154-155"
+  },
+  {
+   "id": "act-crosstabs",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Cross-tabulating nobility, Article 33 categories and professions",
+   "description": "Builds three matrices in absolute numbers so that nobility can be read through the legal gateway (category) and the profession through which a noble entered.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@ds-crosstabs"
+    ],
+    "hisrepo:appliedAlgorithm": "Cross-tabulation on dummies; truthy values x/X/1/True/yes/si."
+   },
+   "source": "cells 124-127"
+  },
+  {
+   "id": "act-fig2-4",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figures 2-4 (size, seniority and nomination cohorts)",
+   "description": "One script produces three charts and their CSVs: senators in office per year (Fig. 2), mean years of seniority per year (Fig. 3), and for each period the count of senators in office split by the period in which they were nominated (Fig. 4). Missing-death rule A/B/C as above (2 / 4 / 1).",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig2",
+     "@fig3",
+     "@fig4"
+    ],
+    "hisrepo:appliedMethod": "Cohort x period cross-tabulation (long and wide CSVs) plus two yearly series.",
+    "hisrepo:appliedAlgorithm": "Yearly in-office rule (nomination <= end of year, death missing or >= start of year); seniority = years from nomination to 31 December."
+   },
+   "source": "cells 140-143"
+  },
+  {
+   "id": "act-fig5",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 5 (aristocratic profiles by period)",
+   "description": "Stacked percentages of the five noble profiles as shares of all appointments in each period, with the overall share of nobles at the bar end.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig5"
+    ],
+    "hisrepo:appliedAlgorithm": "Each row assigned to the first truthy period flag; shares of the period total."
+   },
+   "source": "cells 128-131"
+  },
+  {
+   "id": "act-fig6",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 6 (Chamber background and years of Chamber experience)",
+   "description": "Per period, the percentage of senators in office with at least one prior Chamber legislature, and the mean years of Chamber experience before nomination (all senators, and ex-deputies only). Printed: 1,062 rows with deputy background in the whole table; 33 cam_* columns found.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig6"
+    ],
+    "hisrepo:appliedAlgorithm": "deputy_background, first_cam_year, years_before_senate derived in-script."
+   },
+   "source": "cells 132-135"
+  },
+  {
+   "id": "act-fig7",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 7 and the profession counts (all senators vs. ex-deputies)",
+   "description": "Periodised distributions of professione_macro for all senators in office and for the subset with Chamber background; two stacked percentage bars per period; also writes counts and the macro-to-bio mapping. The script prints 178 rows flagged as deputy background, against 1,062 in the Figure 6 script; the difference is not explained in the article.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig7"
+    ],
+    "hisrepo:appliedAlgorithm": "Same in-office rule; separate counts for ALL and DEPUTY."
+   },
+   "source": "cells 136-139"
+  },
+  {
+   "id": "act-table2",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Table 2 (top five macro-professions by period)",
+   "description": "Table of the five most frequent macro-professions per period (percent). The generating code is not in the notebook.",
+   "props": {
+    "prov:used": [
+     "@m-v9",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi",
+     "@sw-gpt52",
+     "@sw-pandas",
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@tbl2"
+    ]
+   },
+   "source": "cells 159-160; no matching script found in the notebook"
+  },
+  {
+   "id": "k-geo-sardinia",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The Kingdom of Sardinia's share of the Senate falls from about 85 per cent (1848-59) to about 30 per cent in 1860-82 and about 20 per cent by 1925-46",
+   "description": "Summary of the percentages in the text: Regno di Sardegna 85.4, 30.4, 23.5, 22.1, 19.6 across the five periods; Nord-Est 13.2 in the first period, then 26-32.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig1"
+    ]
+   },
+   "source": "cells 148-151"
+  },
+  {
+   "id": "k-geo-national",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "After 1860 the Senate's geography is national: North-East, Centre and South circulate in one chamber with stable proportions; unification appears as incorporation rather than occupation",
+   "description": "Interpretive claim; 'Estero' (born abroad) grows slightly (0.7 to 3.7 per cent) and is read as a wider horizon of the state, not a social opening.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig1"
+    ]
+   },
+   "source": "cells 149-152"
+  },
+  {
+   "id": "k-routes",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Two routes dominate recruitment: former deputies (7.6 per cent in 1848-59, a peak of about 39-40 per cent in 1883-1924, 31.7 in 1925-46) and top taxpayers (32.6, 35.4, 22.0, 19.3, 25.5); general officers rise again to 14.2 per cent after 1925",
+   "description": "Article 33 category shares from Table 1; union totals 32.8 per cent (deputies), 25.6 (taxpayers), 11.5 (general officers). Reading: parliamentary careers did not displace property-based authority, they coexisted.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tbl1"
+    ]
+   },
+   "source": "cells 156-158"
+  },
+  {
+   "id": "k-prof",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Professions shift towards credentials: economic elites decline from 31.7 per cent (1860-82) to 16.6 (1925-46); university professors rise from 4.9 to a peak of 19.3 (1914-24); lawyers from 3.5 to 16.3; military elites fall from 20.8 to about 11, then rise to 16.7 after 1925",
+   "description": "Macro-profession shares from Table 2.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tbl2"
+    ]
+   },
+   "source": "cell 160"
+  },
+  {
+   "id": "k-size",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The Senate grows from about 100 members to about 300 on the move from Sardinia to Italy, to roughly 500 on average, and peaks above 500 in 1938",
+   "description": "Reading of Figure 2. The author links the 1938 peak plausibly (not tested) to Mussolini's need for a dependable majority.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig2"
+    ]
+   },
+   "source": "cell 164"
+  },
+  {
+   "id": "k-tenure",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Senators served about twenty to thirty years on average, long enough to settle habits but not to carry a regime's recruitment over to the next",
+   "description": "Reading of Figures 3 and 4 together.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig3",
+     "@fig4"
+    ]
+   },
+   "source": "cells 166, 169"
+  },
+  {
+   "id": "k-cohorts",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Each period is composed mostly of senators nominated within it; by the third period the Sardinian nominees are no longer a meaningful component; waves of nomination (infornate) renew the chamber without changing its form",
+   "description": "Includes the claim that under fascism the chamber was at first mostly non-fascist and was progressively fascistised through nominations (cells 171-172, 207).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig4"
+    ]
+   },
+   "source": "cells 169-172"
+  },
+  {
+   "id": "k-nobles-mass",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Nobles are 68.8, 84.3 and 85.7 per cent of appointments in the first three periods, 71.2 in 1914-24, and only 21.9 in 1925-46",
+   "description": "Reading of Figure 5: the post-1925 fall is read as a rupture in what counts as authority, driven by mass politics and fascist recruitment.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig5"
+    ]
+   },
+   "source": "cells 179, 183"
+  },
+  {
+   "id": "k-nobles-state",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The aristocracy of the Senate is largely state-formed: landowners fall from 23.1 per cent of appointments (1860-82) to 1.9 (1925-46), while noble state elites, military and deputies carry the weight",
+   "description": "Landowners 14.6, 23.1, 6.5, 3.3, 1.9; military nobles 18.8, 9.6, 10.8, 10.7, 4.6 (percent of all appointments per period).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig5",
+     "@ds-crosstabs"
+    ]
+   },
+   "source": "cells 175, 180-181"
+  },
+  {
+   "id": "k-nobles-deputy",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Noble ex-deputies rise from 4.2 per cent of appointments (1848-59) to 23.1, a peak of 35.3 (1883-1913), 30.4, then 5.4 after 1925",
+   "description": "The Senate absorbs a political class formed in the Chamber while remaining selection from above.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig5"
+    ]
+   },
+   "source": "cell 182"
+  },
+  {
+   "id": "k-ex-deputies",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The share of senators with Chamber experience grows from 23.6 per cent (34 of 144) to 46.4, a majority of 53.9 in 1883-1913, then 48.0 and 37.6; prior Chamber service lengthens (mean among ex-deputies 4.1, 11.2, 18.5, 20.9 and 18.9 years)",
+   "description": "Counts as printed in the text: periods of 144, 687, 1,163, 711 and 941 senators (the earlier in-office counts, cell 78, are 144, 686, 1,161, 710 and 940: the difference matches the two extra rows in V9).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig6"
+    ]
+   },
+   "source": "cells 187-191"
+  },
+  {
+   "id": "k-mismatch",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "At the moment of democratisation (1914-24) almost half the Senate was trained under pre-mass-party conditions, a mismatch with the changing lower house",
+   "description": "Interpretive claim connecting Figure 6 to the political context.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig6"
+    ]
+   },
+   "source": "cell 192"
+  },
+  {
+   "id": "k-prof-continuity",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The deputy channel is not socially levelling: ex-deputies show the same elite occupational composition as the chamber at large, so the Senate stays an elite space across all periods",
+   "description": "Reading of Figure 7 across the five periods; includes the fascist-period shift toward legal and academic profiles among ex-deputies.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig7"
+    ]
+   },
+   "source": "cells 200-206"
+  },
+  {
+   "id": "act-interp-fig1",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figure 1: geography of origin",
+   "props": {
+    "prov:used": [
+     "@fig1"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@k-geo-sardinia",
+     "@k-geo-national"
+    ]
+   },
+   "citingFromCells": [
+    145,
+    152
+   ],
+   "source": "cells 145-152"
+  },
+  {
+   "id": "act-interp-tables",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Tables 1 and 2: recruitment routes and professions",
+   "props": {
+    "prov:used": [
+     "@tbl1",
+     "@tbl2"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@k-routes",
+     "@k-prof"
+    ]
+   },
+   "citingFromCells": [
+    153,
+    160
+   ],
+   "source": "cells 153-160"
+  },
+  {
+   "id": "act-interp-fig2-4",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figures 2-4: size, tenure and cohorts",
+   "props": {
+    "prov:used": [
+     "@fig2",
+     "@fig3",
+     "@fig4"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@k-size",
+     "@k-tenure",
+     "@k-cohorts"
+    ]
+   },
+   "citingFromCells": [
+    161,
+    172
+   ],
+   "source": "cells 161-172"
+  },
+  {
+   "id": "act-interp-fig5",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figure 5 and the cross-tabulations: aristocracy",
+   "props": {
+    "prov:used": [
+     "@fig5",
+     "@ds-crosstabs"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@k-nobles-mass",
+     "@k-nobles-state",
+     "@k-nobles-deputy"
+    ]
+   },
+   "citingFromCells": [
+    173,
+    183
+   ],
+   "source": "cells 173-183"
+  },
+  {
+   "id": "act-interp-fig6",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figure 6: former deputies",
+   "props": {
+    "prov:used": [
+     "@fig6"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@k-ex-deputies",
+     "@k-mismatch"
+    ]
+   },
+   "citingFromCells": [
+    184,
+    192
+   ],
+   "source": "cells 184-192"
+  },
+  {
+   "id": "act-interp-fig7",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figure 7: professions, all senators vs. ex-deputies",
+   "props": {
+    "prov:used": [
+     "@fig7"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@k-prof-continuity"
+    ]
+   },
+   "citingFromCells": [
+    193,
+    206
+   ],
+   "source": "cells 193-206"
+  },
+  {
+   "id": "act-colligating",
+   "kind": "activity",
+   "type": "hisrepo:Colligating",
+   "label": "Drawing the conclusions: managed inertia",
+   "props": {
+    "prov:used": [
+     "@k-geo-sardinia",
+     "@k-geo-national",
+     "@k-routes",
+     "@k-prof",
+     "@k-size",
+     "@k-tenure",
+     "@k-cohorts",
+     "@k-nobles-mass",
+     "@k-nobles-state",
+     "@k-nobles-deputy",
+     "@k-ex-deputies",
+     "@k-mismatch",
+     "@k-prof-continuity",
+     "@k-periodisation"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@desc-conclusion"
+    ]
+   },
+   "source": "cell 207 (Conclusions)"
+  },
+  {
+   "id": "desc-conclusion",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalDescription",
+   "label": "The Albertine Senate was a life-appointed, never-reformed chamber whose composition registered a century of change through unchanged recruitment channels: it absorbed new territorial elites, parliamentary professionals and credentialled experts while preserving selection from above ('managed inertia')",
+   "description": "Summary of the Conclusions: territorial rebalancing after 1859; a state-formed aristocracy until the 1925 rupture; plural recruitment channels (deputies, top taxpayers, high offices); rising ex-deputies with long careers; cohort layers giving the Senate its own time; fascism acting through nominations. Presented as confirming the working hypothesis. Methodological claim: JupyterLab as one verifiable space for documentation, data and interpretation.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@k-geo-sardinia",
+     "@k-geo-national",
+     "@k-routes",
+     "@k-prof",
+     "@k-size",
+     "@k-tenure",
+     "@k-cohorts",
+     "@k-nobles-mass",
+     "@k-nobles-state",
+     "@k-nobles-deputy",
+     "@k-ex-deputies",
+     "@k-mismatch",
+     "@k-prof-continuity",
+     "@k-periodisation"
+    ],
+    "hisrepo:satisfies": [
+     "@q-profile",
+     "@q-hypothesis"
+    ],
+    "prov:wasGeneratedBy": "@act-colligating"
+   },
+   "source": "cell 207 (summary written for this import, not quoted)"
+  },
+  {
+   "id": "act-narrating",
+   "kind": "activity",
+   "type": "hisrepo:Narrating",
+   "label": "Writing the article as a Jupyter notebook for the Journal of Digital History",
+   "description": "The article is the notebook: prose, hermeneutics notes, code and figures in one document (three layers: hermeneutic, computational, narrative).",
+   "props": {
+    "prov:used": [
+     "@desc-conclusion",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-adinolfi"
+    ],
+    "prov:generated": [
+     "@article"
+    ]
+   },
+   "source": "cells 0-4, 34-35; README.md"
+  },
+  {
+   "id": "article",
+   "kind": "entity",
+   "type": "hisrepo:SecondarySource",
+   "label": "Senatorial Worlds Between Absolutism and Democracy, 1848-1946",
+   "description": "CC BY 4.0 (cell 2). Publication status not verified: no DOI is registered in Crossref as of 2026-12-09, the notebook repository (jdh-observer organisation) was created on 2026-04-16 and its last commit is 2026-06-05, and the JDH article page is a JavaScript app that shows no metadata without scripts. The copyright line already names De Gruyter. Keywords: Liberalism; Democratisation; Digital history; Risorgimento; Italian Senate.",
+   "props": {
+    "schema:author": [
+     "Adinolfi, Goffredo"
+    ],
+    "schema:isPartOf": "Journal of Digital History",
+    "schema:publisher": "De Gruyter / C2DH, University of Luxembourg",
+    "schema:url": {
+     "uri": "https://journalofdigitalhistory.org/en/article/SWcXGfZdavDc"
+    },
+    "prov:wasDerivedFrom": [
+     "@desc-conclusion"
+    ],
+    "prov:wasGeneratedBy": "@act-narrating"
+   },
+   "source": "cells 0-4; repository metadata; article URL derived from the repository name (not confirmed)"
+  }
+ ]
+}

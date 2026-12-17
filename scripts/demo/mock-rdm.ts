@@ -48,6 +48,33 @@ const API = `${ORIGIN}/v2`;
 const WB = `${ORIGIN}/wb/v1/resources/${DEMO_PROJECT_ID}/providers/osfstorage`;
 
 const now = '2026-09-01T09:00:00.000000Z';
+if (process.env.MOCK_JDH_CASES === '1') {
+  const jdhSeed = [
+    { id: 'zzjdh001', title: 'JDH: Inscriptions as data (Latin epigraphy)' },
+    { id: 'zzjdhjpm', title: 'JDH: Jin Ping Mei (Textual & network analysis)' },
+    { id: 'zzjdhlux', title: 'JDH: Shell companies in Luxembourg' },
+    { id: 'zzjdhsenate', title: 'JDH: Senatorial Worlds (Roman Senate)' },
+  ];
+  for (const item of jdhSeed) {
+    createdNodes.set(item.id, {
+      id: item.id,
+      type: 'nodes',
+      attributes: {
+        title: item.title,
+        description: 'Journal of Digital History case study (local demo).',
+        category: 'project',
+        date_created: now,
+        date_modified: now,
+        public: false,
+        tags: ['JDH', 'デモ'],
+        current_user_can_comment: true,
+        current_user_permissions: ['read', 'write', 'admin'],
+      },
+      relationships: {},
+      links: { self: `${API}/nodes/${item.id}/`, html: `${ORIGIN}/${item.id}/` },
+    });
+  }
+}
 const DEMO_PUBLIC = process.env.MOCK_PUBLIC === '1';
 const PUBLIC_PROJECT_ID = process.env.MOCK_PUBLIC_PROJECT_ID || null;
 const OUTSIDER_TOKEN = 'outsider-token';
@@ -357,7 +384,10 @@ createServer(async (req, res) => {
     const hits = MOCK_USERS.filter((u) => u.full_name.includes(q));
     return json(res, 200, { data: hits.map((u) => ({ id: u.id, type: 'users', attributes: { full_name: u.full_name, date_registered: u.date_registered, employment: u.employment } })), links: { next: null }, meta: { total: hits.length, per_page: 10 } });
   }
-  if (path === '/v2/users/me/nodes/') return json(res, 200, { data: [node], links: { next: null }, meta: { total: 1, per_page: 10 } });
+  if (path === '/v2/users/me/nodes/') {
+    const all = [node, ...(process.env.MOCK_JDH_CASES === '1' ? [...createdNodes.values()] : [])];
+    return json(res, 200, { data: all, links: { next: null }, meta: { total: all.length, per_page: 10 } });
+  }
   if (path === `/v2/nodes/${DEMO_PROJECT_ID}/`) return json(res, 200, { data: node });
   if (path === `/v2/nodes/${DEMO_PROJECT_ID}/contributors/`) return json(res, 200, contributors);
   if (publicNode && path.startsWith(`/v2/nodes/${publicNode.id}/`)) return forbidden();

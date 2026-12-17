@@ -8,8 +8,9 @@ import { resourceHref } from '@/lib/store/links';
 import { CLASS_TERMS, asLocale, type Locale } from '@/lib/ui/glossary';
 import { NS, localName } from '@/lib/rdf/terms';
 import type { StructureItem, StructureResult } from '@/lib/store/structure';
+import ProcessOverviewGraph from '@/components/projects/ProcessOverviewGraph';
 
-type Tab = 'stage' | 'argument';
+type Tab = 'stage' | 'argument' | 'process';
 
 /** Name of a class or a kind of relation: the glossary's word, else the local name. */
 const termLabel = (iri: string, locale: Locale) => CLASS_TERMS[iri]?.[locale] ?? localName(iri);
@@ -36,6 +37,7 @@ export default function StructureView({ projectId }: { projectId: string }) {
   const tabs: Array<{ key: Tab; label: string }> = [
     { key: 'stage', label: t('tabStage') },
     { key: 'argument', label: t('tabArgument') },
+    { key: 'process', label: t('tabProcess') },
   ];
 
   return (
@@ -61,7 +63,13 @@ export default function StructureView({ projectId }: { projectId: string }) {
         ))}
       </div>
       <div role="tabpanel" id={`structure-panel-${tab}`} aria-labelledby={`structure-tab-${tab}`}>
-        {tab === 'stage' ? <StageView projectId={projectId} data={data} locale={locale} /> : <ArgumentView projectId={projectId} data={data} locale={locale} />}
+        {tab === 'stage' ? (
+          <StageView projectId={projectId} data={data} locale={locale} />
+        ) : tab === 'argument' ? (
+          <ArgumentView projectId={projectId} data={data} locale={locale} />
+        ) : (
+          <ProcessOverviewGraph projectId={projectId} />
+        )}
       </div>
     </div>
   );

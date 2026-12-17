@@ -1,0 +1,1346 @@
+{
+ "project": {
+  "id": "zzjdhjpm",
+  "title": "JDH case: Machine-aided detection of sources in Jinpingmei (Vierthaler 2024)"
+ },
+ "records": [
+  {
+   "id": "person-vierthaler",
+   "kind": "agent",
+   "type": "prov:Person",
+   "label": "Paul Vierthaler",
+   "description": "Sole author. Affiliation given in the notebook: Princeton University (Crossref lists William & Mary / Princeton; not reconciled).",
+   "props": {
+    "schema:sameAs": "https://orcid.org/0000-0002-2135-9499"
+   },
+   "source": "cell 1 (contributor)"
+  },
+  {
+   "id": "sw-sklearn",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "scikit-learn (TfidfVectorizer, SGDClassifier, cross_val_score, train_test_split)",
+   "description": "Python machine-learning library. Text vectorisation (TfidfVectorizer) and support-vector classifiers trained by stochastic gradient descent (SGDClassifier). requirements.txt lists it without a version.",
+   "props": {
+    "schema:url": "https://scikit-learn.org/"
+   },
+   "source": "cells 27, 34, 36, 37; requirements.txt"
+  },
+  {
+   "id": "sw-pandas",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "pandas",
+   "description": "Data tables for the figure scripts and the PCA visualisation. No version pinned.",
+   "props": {
+    "schema:url": "https://pandas.pydata.org/"
+   },
+   "source": "requirements.txt; cell 41; script/viz_freq.py"
+  },
+  {
+   "id": "sw-plotly",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Plotly",
+   "description": "Interactive figures (PCA, heatmaps, prediction plots). No version pinned.",
+   "props": {
+    "schema:url": "https://plotly.com/python/"
+   },
+   "source": "requirements.txt; cell 41; script/viz_freq.py"
+  },
+  {
+   "id": "sw-blast-reuse",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "BLAST-based text reuse algorithm (Vierthaler and Gelein 2019, MARKUS implementation)",
+   "description": "Sequence-alignment method adapted from bioinformatics BLAST; finds shared passages that are not identical (edit distance). The author later modified it to run from config files.",
+   "props": {
+    "schema:url": "https://github.com/vierth/intertextualityjpm"
+   },
+   "source": "cells 13, 91"
+  },
+  {
+   "id": "code-intertext",
+   "kind": "entity",
+   "type": "schema:SoftwareSourceCode",
+   "label": "intertextualityjpm (code that produced the alignment files)",
+   "description": "Modified version of the Vierthaler and Gelein 2019 code, driven by config files. Not included in the article repository; the article gives only this link. The link was not fetched or checked here.",
+   "props": {
+    "schema:codeRepository": {
+     "uri": "https://github.com/vierth/intertextualityjpm"
+    },
+    "prov:wasAttributedTo": [
+     "@person-vierthaler"
+    ]
+   },
+   "source": "cell 91 (note on the intertextuality data)"
+  },
+  {
+   "id": "code-notebook",
+   "kind": "entity",
+   "type": "schema:SoftwareSourceCode",
+   "label": "article.ipynb (article notebook)",
+   "description": "Notebook with narrative, hermeneutics and figure cells (94 cells; 38 code cells). Training and prediction functions are runnable; the cells that draw the figures are commented out. Parameters set in cell 30: 5,000 random sections per text, section length 10-250 characters, 100 features, no idf, unigrams. Random seed 790183 (cell 31). Python 3.7 per runtime.txt; Binder link in the README.",
+   "props": {
+    "schema:codeRepository": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3"
+    },
+    "schema:version": "commit 1d3d2b2 (2026-11-11) of the jdh-observer repository",
+    "schema:programmingLanguage": "Python 3.7",
+    "schema:runtimePlatform": "Jupyter (Binder)",
+    "prov:wasAttributedTo": [
+     "@person-vierthaler"
+    ]
+   },
+   "source": "repository README.md, requirements.txt, runtime.txt; cell 30; cell 31"
+  },
+  {
+   "id": "code-figures",
+   "kind": "entity",
+   "type": "schema:SoftwareSourceCode",
+   "label": "script/viz_freq*.py (heatmap figure scripts)",
+   "description": "Four scripts (viz_freq.py, viz_freq_before.py, viz_freq_onlyafter.py, viz_freq_unknown.py) that draw the chapter heatmaps. They read char_res_all.txt, which is not in the repository; script/char_res_status.txt (68,008 lines) is the only related file.",
+   "props": {
+    "schema:codeRepository": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/tree/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/script"
+    },
+    "prov:wasAttributedTo": [
+     "@person-vierthaler"
+    ]
+   },
+   "source": "cells 18, 20, 22 ('code to generate figures 1 to 3 can be found in the script folder'); script/"
+  },
+  {
+   "id": "src-corpus",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Pre-modern Chinese texts in the corpus (4,565 texts, 1.11 billion characters)",
+   "description": "Collective record. 1,560 texts predate Jinpingmei (326,606,139 characters), 1,406 are contemporary or of unknown date (292,256,678), 1,599 postdate it (492,891,996).",
+   "source": "cell 10 (table of texts and characters by temporal relation to JPM)"
+  },
+  {
+   "id": "src-jpm",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Jinpingmei 金瓶梅 (cihua / Wanli edition)",
+   "description": "Late Ming novel; the earliest extant edition is the cihua (Wanli) edition. The author of the novel is anonymous. All JPM editions were excluded from the comparison corpus (cell 9). Corpus id 25272.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1570 – 1620"
+    }
+   },
+   "source": "cells 7, 53; corpus id 25272 in cell 53"
+  },
+  {
+   "id": "src-shuihu",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Shuihu zhuan 水滸傳 (Water Margin)",
+   "description": "Novel from which Jinpingmei adapts its opening narrative. The exact version the author used is not in the corpus (cell 61). Corpus id 25124.",
+   "source": "cells 7, 51-63; corpus id 25124 in cell 53"
+  },
+  {
+   "id": "src-cixue",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Li Kaixian, Cixue 詞謔 (Lyrics for Jest)",
+   "description": "Dramatic criticism; shares a song suite with Jinpingmei chapter 71. Li Kaixian died in 1568. Corpus id 21285.",
+   "source": "cells 67-75; corpus id 21285 in cell 68"
+  },
+  {
+   "id": "src-yujing",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Yujing xintan 玉鏡新譚 (A New Discussion of the Jade Mirror), 1628",
+   "description": "Unofficial history of Wei Zhongxian 魏忠賢 (1568-1627); the earliest extant work on him after his death. Known source of the Jingshi yinyang meng.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1628"
+    }
+   },
+   "source": "cells 40-50; corpus id 18077 in cell 32"
+  },
+  {
+   "id": "src-jingshi",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Jingshi yinyang meng 警示陰陽夢 (A Dream of Light and Dark to Admonish the World), 1628",
+   "description": "Novelisation of the Yujing xintan, appeared a few months later. Used as the unambiguous test case.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1628"
+    }
+   },
+   "source": "cells 40-50; corpus id 9785 in cell 32"
+  },
+  {
+   "id": "ds-kanseki",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Kanseki repository (Kanripo)",
+   "description": "One of the online repositories the corpus was assembled from.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-corpus"
+    ],
+    "schema:url": {
+     "uri": "https://www.kanripo.org"
+    }
+   },
+   "source": "cell 9"
+  },
+  {
+   "id": "ds-daizhige",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Daizhige repository",
+   "description": "One of the online repositories the corpus was assembled from.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-corpus"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/garychowcmu/daizhigev20"
+    }
+   },
+   "source": "cell 9"
+  },
+  {
+   "id": "ds-wikisource",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Chinese Wikisource",
+   "description": "One of the online repositories the corpus was assembled from.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-corpus"
+    ],
+    "schema:url": {
+     "uri": "https://zh.wikisource.org/"
+    }
+   },
+   "source": "cell 9"
+  },
+  {
+   "id": "ds-gutenberg",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Project Gutenberg (Chinese texts)",
+   "description": "One of the online repositories the corpus was assembled from.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-corpus"
+    ],
+    "schema:url": {
+     "uri": "https://gutenberg.org/"
+    }
+   },
+   "source": "cell 9"
+  },
+  {
+   "id": "ds-openlit",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Kaifang wenxue (Open Lit)",
+   "description": "One of the online repositories the corpus was assembled from.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-corpus"
+    ],
+    "schema:url": {
+     "uri": "http://open-lit.com/"
+    }
+   },
+   "source": "cell 9"
+  },
+  {
+   "id": "ds-corpus-clean",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Cleaned and dated comparison corpus (4,565 texts; 4,549 after structural phrases are filtered)",
+   "description": "Punctuation and HTML removed, characters converted to simplified, duplicate digital copies removed, JPM editions excluded, a rough date of composition added. Not published in the repository.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-kanseki",
+     "@ds-daizhige",
+     "@ds-wikisource",
+     "@ds-gutenberg",
+     "@ds-openlit"
+    ]
+   },
+   "source": "cells 9-11, 17"
+  },
+  {
+   "id": "ds-meta",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "jpm_intermeta_s.tsv (corpus metadata with temporal relation to JPM)",
+   "description": "Tab-separated table: id, title, classes, author, dynasty, ..., last column before / unknown (blank) / after. Used to choose the comparison texts. Who assigned the dates, and how, is not stated.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-corpus-clean"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/data/jpm_intermeta_s.tsv"
+    }
+   },
+   "source": "data/jpm_intermeta_s.tsv (4,568 lines); cells 78, 84"
+  },
+  {
+   "id": "ds-align-raw",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "jpm_alignment_raw.tsv (all shared passages, JPM against the corpus)",
+   "description": "About 537,000 cases of reuse, 13,300 unique quotes, 4,565 texts (cell 13). Columns include the two text ids, length, similarity, offsets and the two aligned strings.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-corpus-clean"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/data/alignments/jpm_alignment_raw.tsv"
+    }
+   },
+   "source": "data/alignments/jpm_alignment_raw.tsv (537,441 lines); cells 13-14, 91"
+  },
+  {
+   "id": "ds-align",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "jpm_alignment.tsv (shared passages after removing structural matches)",
+   "description": "Alignment file used by the classifier cells. Its line count is much smaller than the 537,000 in the raw file; how exactly it was filtered is not stated in the notebook.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-align-raw",
+     "@ds-meta"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/data/alignments/jpm_alignment.tsv"
+    }
+   },
+   "source": "data/alignments/jpm_alignment.tsv (48,327 lines); cells 17, 25"
+  },
+  {
+   "id": "ds-align-yjjs",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "yujingjingshi.tsv (shared passages, Yujing xintan vs Jingshi yinyang meng)",
+   "description": "Alignment of the two 1628 texts; how it was produced is not described (presumably the same algorithm).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-yujing",
+     "@src-jingshi"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/data/alignments/yujingjingshi.tsv"
+    }
+   },
+   "source": "data/alignments/yujingjingshi.tsv (137 lines); cell 32"
+  },
+  {
+   "id": "ds-train",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Random training substrings (5,000 per text, 10-250 characters, outside shared passages)",
+   "description": "Drawn anew for each text pair with seed 790183; not saved in the repository.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-corpus-clean",
+     "@ds-align"
+    ]
+   },
+   "source": "cells 29, 31-32, 53, 68"
+  },
+  {
+   "id": "ds-nested",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Alignment data without nested quotes",
+   "description": "Alignments contained inside longer quotes already found in earlier works are dropped. Not saved in the repository.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-align",
+     "@ds-meta"
+    ]
+   },
+   "source": "cells 83-85"
+  },
+  {
+   "id": "act-problem",
+   "kind": "activity",
+   "type": "hisrepo:Problematizing",
+   "label": "Framing the problem: where do Jinpingmei's borrowed passages come from, and who quotes whom?",
+   "description": "Starts from the opening ci poem (copied from the Qingpingshantang huaben according to Hanan 1963) and the adaptation from Shuihu zhuan. Argues that earlier work (Vierthaler and Gelein 2019) finds shared text but not the direction of quotation. Proposes: a quote is more similar to the text it comes from than to the text it was inserted into.",
+   "props": {
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@q-direction",
+     "@q-validate",
+     "@q-map"
+    ]
+   },
+   "citing": [
+    "@ref:7306679/JIV3M8QJ",
+    "@ref:7306679/Q5RWL8KK",
+    "@ref:7306679/X6CT5F9A",
+    "@ref:7306679/P52MDVIJ",
+    "@ref:7306679/ENPVXQXJ",
+    "@ref:7306679/KZER2VQN",
+    "@ref:7306679/M38FG44C"
+   ],
+   "source": "cells 5-7, 13-17, 29"
+  },
+  {
+   "id": "q-direction",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "Can stylistic similarity decide the direction of quotation between Jinpingmei and a text that shares passages with it?",
+   "source": "cells 5, 15"
+  },
+  {
+   "id": "q-validate",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "How accurate are such classifiers on cases whose source is already known, and what causes their errors?",
+   "source": "cells 15, 39-75, 89"
+  },
+  {
+   "id": "q-map",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "Can the method give a first source map of Jinpingmei among earlier and contemporary works?",
+   "source": "cells 15, 76-87"
+  },
+  {
+   "id": "act-collect",
+   "kind": "activity",
+   "type": "hisrepo:Collecting",
+   "label": "Assembling the digital corpus from five online repositories",
+   "description": "Texts taken from Kanseki, Daizhige, Chinese Wikisource, Project Gutenberg and Open Lit. When the work was done is not stated (the experiments ran in early 2023 according to cell 27).",
+   "props": {
+    "prov:used": [
+     "@ds-kanseki",
+     "@ds-daizhige",
+     "@ds-wikisource",
+     "@ds-gutenberg",
+     "@ds-openlit"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@ds-corpus-raw"
+    ]
+   },
+   "citing": [
+    "@ref:7306679/DQWSWW9F",
+    "@ref:7306679/FKPTBEI3",
+    "@ref:7306679/W6A6XI55",
+    "@ref:7306679/BH5CH376",
+    "@ref:7306679/F35QNXA6",
+    "@ref:7306679/MB79B7AA"
+   ],
+   "source": "cell 9"
+  },
+  {
+   "id": "ds-corpus-raw",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Texts as collected from the repositories (before cleaning)",
+   "description": "Intermediate state; not published and not separately described.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-kanseki",
+     "@ds-daizhige",
+     "@ds-wikisource",
+     "@ds-gutenberg",
+     "@ds-openlit"
+    ]
+   },
+   "source": "cell 9"
+  },
+  {
+   "id": "act-clean",
+   "kind": "activity",
+   "type": "hisrepo:SourceEditing",
+   "label": "Cleaning the corpus and dating the texts",
+   "description": "Removes punctuation and stray HTML, converts all texts to simplified characters, removes duplicate digital copies (keeps different printed editions), excludes all JPM editions, adds a rough date of composition. Texts of unclear dynasty are searched but left out of most analysis. Cell 11 argues that transcription errors do not matter if not systematically biased.",
+   "props": {
+    "prov:used": [
+     "@ds-corpus-raw"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@ds-corpus-clean",
+     "@ds-meta"
+    ],
+    "hisrepo:appliedMethod": "Normalisation to simplified characters; de-duplication of digital copies; manual or catalogue-based dating (not described).",
+    "hisrepo:appliedAlgorithm": "Not given in the notebook."
+   },
+   "source": "cells 9-11"
+  },
+  {
+   "id": "act-intertext",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Finding shared passages between Jinpingmei and every text in the corpus",
+   "description": "Run outside the notebook; the repository holds only its output. Result: about 537,000 cases involving 13,300 unique quotes and 4,565 texts. Cell 14 splits them by date relation: 49,004 / 99,054 / 389,364 cases for earlier / contemporary-or-unknown / later texts.",
+   "props": {
+    "prov:used": [
+     "@ds-corpus-clean",
+     "@sw-blast-reuse",
+     "@code-intertext"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-blast-reuse"
+    ],
+    "prov:generated": [
+     "@ds-align-raw"
+    ],
+    "hisrepo:appliedMethod": "BLAST-style local alignment over the whole corpus; allows up to 20 percent edit difference (Levenshtein), so 2 edits in 10 characters.",
+    "hisrepo:appliedAlgorithm": "Minimum 10 consecutive characters, at least 80 percent similarity; mismatched trailing characters dropped. The author calls the parameters 'somewhat arbitrary' (a balance of precision and recall)."
+   },
+   "citing": [
+    "@ref:7306679/Q5RWL8KK",
+    "@ref:7306679/P52MDVIJ",
+    "@ref:7306679/ENPVXQXJ"
+   ],
+   "source": "cells 13-15, 91"
+  },
+  {
+   "id": "act-filter",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Removing structural phrases and sorting shared passages by date",
+   "description": "Stock phrases such as 'to learn what happens next, listen to the explanation in the following chapter' (over 480,000 hits) are removed, which reduces the corpus to 4,549 texts. Passages are then sorted into earlier / contemporary-unknown / later; later texts are discarded. Earlier material tests the method, contemporary-or-unknown material is what needs the method.",
+   "props": {
+    "prov:used": [
+     "@ds-align-raw",
+     "@ds-meta"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@ds-align"
+    ],
+    "hisrepo:appliedMethod": "Structural matches identified 'by extreme spikes in intertextuality around chapter borders'; then date filter.",
+    "hisrepo:appliedAlgorithm": "Manual identification of spikes; the exact filter that gives the 48,327-line file is not shown."
+   },
+   "source": "cells 15, 17, 25"
+  },
+  {
+   "id": "act-yjjs",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Training and testing the classifier on Yujing xintan vs Jingshi yinyang meng (proof of concept)",
+   "description": "Then applies the model to each shared quote, and repeats while raising the minimum quote length (figure 5). Cross-validation accuracy 98 percent (sd 2); held-out accuracy 98 percent; confusion matrix 122/4/2/122 (cell 45).",
+   "props": {
+    "prov:used": [
+     "@ds-align-yjjs",
+     "@src-yujing",
+     "@src-jingshi",
+     "@sw-sklearn"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-sklearn"
+    ],
+    "prov:generated": [
+     "@ds-train"
+    ],
+    "hisrepo:appliedMethod": "Random substrings of 10-250 characters taken outside the shared quotes are vectorised; a classifier learns to tell the two texts apart; it is then applied to the shared quotes.",
+    "hisrepo:appliedAlgorithm": "Vectorisation: TfidfVectorizer on character unigrams, 100 most frequent features, no idf. Classifier: SGDClassifier (linear SVM by stochastic gradient descent). 75/25 train/test split, 10-fold cross-validation, random seed 790183. Cell 31-38."
+   },
+   "citing": [
+    "@ref:7306679/I2V6GAHU",
+    "@ref:7306679/SWBKE8AB",
+    "@ref:7306679/5RMNF759"
+   ],
+   "source": "cells 30-38, 40-50"
+  },
+  {
+   "id": "act-jpmsh",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Training and testing the classifier on Jinpingmei vs Shuihu zhuan",
+   "description": "Cross-validation accuracy 91 percent; confusion matrix 1127/122/100/1151 (cell 57). On the shared quotes accuracy is only about 53 percent (cell 58).",
+   "props": {
+    "prov:used": [
+     "@ds-align",
+     "@src-jpm",
+     "@src-shuihu",
+     "@sw-sklearn"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-sklearn"
+    ],
+    "prov:generated": [
+     "@ds-train"
+    ],
+    "hisrepo:appliedMethod": "Same procedure as the proof of concept, on two novels of similar genre.",
+    "hisrepo:appliedAlgorithm": "Vectorisation: TfidfVectorizer on character unigrams, 100 most frequent features, no idf. Classifier: SGDClassifier (linear SVM by stochastic gradient descent). 75/25 train/test split, 10-fold cross-validation, random seed 790183. Cell 53-59."
+   },
+   "source": "cells 51-63"
+  },
+  {
+   "id": "act-jpmsh-nostop",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Re-running Jinpingmei vs Shuihu zhuan without the characters of Ximen Qing, Pan Jinlian and other names",
+   "description": "Removes the characters 西 门 庆 潘 金 莲 吴 月 娘 李 (note: simplified forms) from the vocabulary before training; accuracy rises 'well into the 70s'.",
+   "props": {
+    "prov:used": [
+     "@ds-train",
+     "@sw-sklearn"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-sklearn"
+    ],
+    "prov:generated": [
+     "@ds-train"
+    ],
+    "hisrepo:appliedMethod": "Stop-word list of character-name characters.",
+    "hisrepo:appliedAlgorithm": "Vectorisation: TfidfVectorizer on character unigrams, 100 most frequent features, no idf. Classifier: SGDClassifier (linear SVM by stochastic gradient descent). 75/25 train/test split, 10-fold cross-validation, random seed 790183. jpm_stopwords in cell 64."
+   },
+   "source": "cells 63-65"
+  },
+  {
+   "id": "act-jpmcx",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Training and testing the classifier on Jinpingmei vs Li Kaixian's Cixue",
+   "description": "Cross-validation accuracy 94 percent (sd 3); fully trained model 95 percent; confusion matrix 133/9/2/106 (cell 71). Applied to the shared song suite (Jinpingmei chapter 71), the model assigns the shared quotes to the Cixue.",
+   "props": {
+    "prov:used": [
+     "@ds-align",
+     "@src-jpm",
+     "@src-cixue",
+     "@sw-sklearn"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-sklearn"
+    ],
+    "prov:generated": [
+     "@ds-train"
+    ],
+    "hisrepo:appliedMethod": "Same procedure.",
+    "hisrepo:appliedAlgorithm": "Vectorisation: TfidfVectorizer on character unigrams, 100 most frequent features, no idf. Classifier: SGDClassifier (linear SVM by stochastic gradient descent). 75/25 train/test split, 10-fold cross-validation, random seed 790183. Cell 68-73."
+   },
+   "citing": [
+    "@ref:7306679/GGDJFCUZ"
+   ],
+   "source": "cells 66-75"
+  },
+  {
+   "id": "act-pairwise",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Pair-wise models of Jinpingmei against every earlier text that shares passages",
+   "description": "Trains one classifier per comparison text (114 earlier texts in the evaluation), ten iterations, quotes of at least 25 characters. Each pair takes 0.005-2 seconds on the author's 2024 MacBook Pro. Output per text: average decision (0 = JPM, 1 = other) and average confidence (distance from the decision boundary).",
+   "props": {
+    "prov:used": [
+     "@ds-align",
+     "@ds-meta",
+     "@src-jpm",
+     "@sw-sklearn"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-sklearn"
+    ],
+    "hisrepo:appliedMethod": "One-vs-many: an independent binary classifier per text, no multi-class model.",
+    "hisrepo:appliedAlgorithm": "Vectorisation: TfidfVectorizer on character unigrams, 100 most frequent features, no idf. Classifier: SGDClassifier (linear SVM by stochastic gradient descent). 75/25 train/test split, 10-fold cross-validation, random seed 790183. one_vs_many_models(), num_iterations=10, length_limit=25, cell 78-79."
+   },
+   "source": "cells 76-81"
+  },
+  {
+   "id": "act-nested",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Dropping nested quotes and running the pair-wise models on contemporary / unknown material",
+   "description": "Quotes that lie inside longer quotes already found in earlier works are ignored; the models then run on the remaining contemporary or unknown texts to give a first source map.",
+   "props": {
+    "prov:used": [
+     "@ds-align",
+     "@ds-meta",
+     "@sw-sklearn"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-sklearn"
+    ],
+    "prov:generated": [
+     "@ds-nested"
+    ],
+    "hisrepo:appliedMethod": "Interval nesting test on quote offsets.",
+    "hisrepo:appliedAlgorithm": "filter_nested_quotes() in cell 84; parameters as above, looking_at = unknown, blank (cell 85)."
+   },
+   "source": "cells 82-87"
+  },
+  {
+   "id": "f1",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 1: Heatmaps of shared text in Jinpingmei by chapter, full corpus",
+   "description": "Caption as in the notebook, summarised. Number of other texts a substring appears in, capped at 100, log(value+1).",
+   "props": {
+    "prov:wasGeneratedBy": "@act-heat",
+    "prov:wasDerivedFrom": [
+     "@ds-align-raw"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/heatmapsfull.png"
+    }
+   },
+   "source": "cell 18 (figure cell, image media/heatmapsfull.png)"
+  },
+  {
+   "id": "f2",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 2: Heatmaps of shared text in Jinpingmei by chapter, earlier texts",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-heat",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/heatmapsearlier.png"
+    }
+   },
+   "source": "cell 20 (figure cell, image media/heatmapsearlier.png)"
+  },
+  {
+   "id": "f3",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 3: Heatmaps of shared text in Jinpingmei by chapter, unknown texts",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-heat",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/heatmapsunknown.png"
+    }
+   },
+   "source": "cell 22 (figure cell, image media/heatmapsunknown.png)"
+  },
+  {
+   "id": "f4",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 4: PCA of the style of Jingshi yinyang meng vs Yujing xintan",
+   "description": "Caption as in the notebook, summarised. First two components show about 13 percent of the variance.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-yjjs",
+    "prov:wasDerivedFrom": [
+     "@ds-train"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/pcajingshivsyujing.png"
+    }
+   },
+   "source": "cell 43 (figure cell, image media/pcajingshivsyujing.png)"
+  },
+  {
+   "id": "f5",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 5: Percent of Yujing predictions by shortest length of tested quote",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-yjjs",
+    "prov:wasDerivedFrom": [
+     "@ds-align-yjjs"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/yujingpredbylength.png"
+    }
+   },
+   "source": "cell 49 (figure cell, image media/yujingpredbylength.png)"
+  },
+  {
+   "id": "f6",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 6: PCA of the style of Jinpingmei vs Shuihu zhuan",
+   "description": "Caption as in the notebook, summarised. First two components 4.8 and 3 percent of the variance.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-jpmsh",
+    "prov:wasDerivedFrom": [
+     "@ds-train"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/pcajpmvswatermargin.png"
+    }
+   },
+   "source": "cell 55 (figure cell, image media/pcajpmvswatermargin.png)"
+  },
+  {
+   "id": "f7",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 7: Percent of Shuihu zhuan predictions by shortest length of quote",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-jpmsh",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/watermarginpredbylength.png"
+    }
+   },
+   "source": "cell 60 (figure cell, image media/watermarginpredbylength.png)"
+  },
+  {
+   "id": "f8a",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "PCA loadings, Jinpingmei vs Shuihu zhuan (no figure number in the caption)",
+   "description": "Caption as in the notebook, summarised. Shows which characters pull texts along each component.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-jpmsh",
+    "prov:wasDerivedFrom": [
+     "@ds-train"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/pcajpmvswatermarginloadings.png"
+    }
+   },
+   "source": "cell 62 (figure cell, image media/pcajpmvswatermarginloadings.png)"
+  },
+  {
+   "id": "f8b",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Percent of Shuihu zhuan predictions by shortest length of quote, minus stop words (the text calls it figure 8; the caption has no number)",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-jpmsh-nostop",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/watermarginpredbylengthnostopwords.png"
+    }
+   },
+   "source": "cell 65 (figure cell, image media/watermarginpredbylengthnostopwords.png)"
+  },
+  {
+   "id": "f9a",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "PCA of the style of Jinpingmei vs Cixue (the code comment calls it Figure 8; the caption has no number)",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-jpmcx",
+    "prov:wasDerivedFrom": [
+     "@ds-train"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/pcajpmcn.png"
+    }
+   },
+   "source": "cell 69 (figure cell, image media/pcajpmcn.png)"
+  },
+  {
+   "id": "f9b",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Percent of Cixue predictions by shortest length of tested quote (caption spells 'Cinue'; no figure number)",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-jpmcx",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/cinuepredbylength.png"
+    }
+   },
+   "source": "cell 74 (figure cell, image media/cinuepredbylength.png)"
+  },
+  {
+   "id": "f10",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 10: Predicted origin of quotes of at least 25 characters that predate Jinpingmei",
+   "description": "Caption as in the notebook, summarised. One dot per earlier text; x = average confidence, y = average decision.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-pairwise",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/predoriginpredate.png"
+    }
+   },
+   "source": "cell 80 (figure cell, image media/predoriginpredate.png)"
+  },
+  {
+   "id": "f11",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 11: Layered intertextuality in the first quotation of Jinpingmei",
+   "description": "Caption as in the notebook, summarised. No code for this figure is in the repository.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-nested",
+    "prov:wasDerivedFrom": [
+     "@ds-align"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/layeredintertextuality.png"
+    }
+   },
+   "source": "cell 82 (figure cell, image media/layeredintertextuality.png)"
+  },
+  {
+   "id": "f12",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 12: Predicted origin of quotes of at least 25 characters, unknown origin (the notebook caption repeats 'figure 3: Heatmaps...')",
+   "description": "Caption as in the notebook, summarised.",
+   "props": {
+    "prov:wasGeneratedBy": "@act-nested",
+    "prov:wasDerivedFrom": [
+     "@ds-nested"
+    ],
+    "schema:url": {
+     "uri": "https://github.com/jdh-observer/5QKJH5KQn9r3/blob/1d3d2b23fad5d9c094f1e96ed9d655783e2a0aca/media/predoriginunknown.png"
+    }
+   },
+   "source": "cell 86 (figure cell, image media/predoriginunknown.png)"
+  },
+  {
+   "id": "act-heat",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Drawing the chapter heatmaps of shared text (Figures 1-3)",
+   "description": "Three heatmaps: all shared text, only text shared with earlier works, only text shared with contemporary/unknown works. Substrings in blue appear in 100 or more other texts; black = nowhere else.",
+   "props": {
+    "prov:used": [
+     "@ds-align-raw",
+     "@ds-align",
+     "@code-figures",
+     "@sw-plotly",
+     "@sw-pandas"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler",
+     "@sw-plotly",
+     "@sw-pandas"
+    ],
+    "prov:generated": [
+     "@f1",
+     "@f2",
+     "@f3"
+    ],
+    "hisrepo:appliedAlgorithm": "viz_freq.py, viz_freq_before.py, viz_freq_unknown.py (input char_res_all.txt, not published)."
+   },
+   "source": "cells 18-22; script/viz_freq*.py"
+  },
+  {
+   "id": "i-heat",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading the heatmaps (Figures 1-3)",
+   "props": {
+    "prov:used": [
+     "@f1",
+     "@f2",
+     "@f3"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@k-density",
+     "@k-structural"
+    ]
+   },
+   "source": "cells 7, 17-23"
+  },
+  {
+   "id": "k-density",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Intertextuality is densest in the first chapters (the Shuihu zhuan adaptation); over 5 percent of the novel derives from earlier sources, with a further heavy overlap in chapter 9",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f1",
+     "@f2"
+    ]
+   },
+   "source": "cells 7, 19, 21"
+  },
+  {
+   "id": "k-structural",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Raw counts are dominated by stock phrases of the genre (one phrase over 480,000 hits), which must be removed before reading influence",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f1"
+    ]
+   },
+   "source": "cell 17"
+  },
+  {
+   "id": "i-yjjs",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading the Yujing / Jingshi results (Figures 4-5)",
+   "props": {
+    "prov:used": [
+     "@f4",
+     "@f5"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@k-yjjs",
+     "@k-length"
+    ]
+   },
+   "source": "cells 44-50"
+  },
+  {
+   "id": "k-yjjs",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The classifier separates the two 1628 texts with 98 percent accuracy and attributes the shared material to the Yujing xintan, as expected",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f4",
+     "@f5"
+    ]
+   },
+   "source": "cells 44-50"
+  },
+  {
+   "id": "k-length",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Accuracy rises with the minimum length of the quote; short shared strings (dates, formulae) carry no style, and the models lean towards the text in which a quote sits",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f5"
+    ]
+   },
+   "source": "cells 50, 81"
+  },
+  {
+   "id": "i-jpmsh",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading the Jinpingmei / Shuihu zhuan results (Figures 6-8)",
+   "props": {
+    "prov:used": [
+     "@f6",
+     "@f7",
+     "@f8a",
+     "@f8b"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@k-jpmsh",
+     "@k-names"
+    ]
+   },
+   "source": "cells 52-65"
+  },
+  {
+   "id": "k-jpmsh",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Two novels of similar genre overlap in style: 91 percent accuracy on random passages but only about 53 percent on the shared passages; the overall result still points to Shuihu zhuan as the source",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f6",
+     "@f7"
+    ]
+   },
+   "source": "cells 56-61"
+  },
+  {
+   "id": "k-names",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Much of the error comes from the shared characters Ximen Qing and Pan Jinlian; removing their characters lifts accuracy into the 70s, so the model decision has to be inspected, not just trusted",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f8a",
+     "@f8b"
+    ]
+   },
+   "source": "cells 61-65"
+  },
+  {
+   "id": "i-jpmcx",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading the Jinpingmei / Cixue results (two unnumbered figures)",
+   "props": {
+    "prov:used": [
+     "@f9a",
+     "@f9b"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@k-cixue"
+    ]
+   },
+   "citing": [
+    "@ref:7306679/GGDJFCUZ"
+   ],
+   "source": "cells 66-75"
+  },
+  {
+   "id": "k-cixue",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The shared passages are consistently assigned to the Cixue rather than Jinpingmei, so they give no evidence that Li Kaixian had a copy of the novel (relevant to the authorship hypothesis); genre and deeper layers of quotation may confound the result",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f9a",
+     "@f9b"
+    ]
+   },
+   "source": "cells 67, 70, 75"
+  },
+  {
+   "id": "i-pair",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading the pair-wise results (Figures 10-11)",
+   "props": {
+    "prov:used": [
+     "@f10",
+     "@f11"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@k-pair",
+     "@k-nested"
+    ]
+   },
+   "source": "cells 77-83"
+  },
+  {
+   "id": "k-pair",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Against 114 earlier texts, quotes of at least 25 characters are assigned to the other text in 101 cases, to Jinpingmei in 10, split in 2; mistakes are not random but come from widely shared quotes, genre and doubly derived quotes",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f10"
+    ]
+   },
+   "source": "cell 81"
+  },
+  {
+   "id": "k-nested",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Ignoring quotes nested in longer earlier quotes narrows the contemporary/unknown space to be tested, though the author may have used several versions of one text",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f11"
+    ]
+   },
+   "source": "cells 83, 84"
+  },
+  {
+   "id": "i-map",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading the first source map for contemporary / unknown texts (Figure 12)",
+   "props": {
+    "prov:used": [
+     "@f12",
+     "@f3"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@k-baduanjin",
+     "@k-map"
+    ]
+   },
+   "citing": [
+    "@ref:7306679/QC8JBD8E",
+    "@ref:7306679/PZUHDBXR",
+    "@ref:7306679/W5882J7M",
+    "@ref:7306679/4A3T8BHX"
+   ],
+   "source": "cells 86-87"
+  },
+  {
+   "id": "k-map",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Most contemporary texts that share passages are likely to be sources of the novel; where the model says Jinpingmei is the source it is usually a highly sexual poem",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f12"
+    ]
+   },
+   "source": "cell 87"
+  },
+  {
+   "id": "k-baduanjin",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The Baduanjin collection depends on Jinpingmei (and via Feng Menglong's Yushi mingyan), which moves it from the 'undated' to the 'later than Jinpingmei' pile; catalogues disagree on its date (Ming vs Qing)",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f12"
+    ]
+   },
+   "source": "cell 87"
+  },
+  {
+   "id": "k-limits",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The method works at the level of systems of texts but not for individual relationships; it fails for diverse genres (Yongle dadian canjuan) and for short or name-bearing quotes, and is a way of pointing to passages for close reading",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@f10",
+     "@f12"
+    ]
+   },
+   "source": "cell 89"
+  },
+  {
+   "id": "act-colligate",
+   "kind": "activity",
+   "type": "hisrepo:Colligating",
+   "label": "Drawing the conclusions",
+   "description": "Cautions that results should be read with suspicion; offers the method as a departure point; suggests multi-class classifiers and LLM-based representations as next steps.",
+   "props": {
+    "prov:used": [
+     "@k-density",
+     "@k-structural",
+     "@k-yjjs",
+     "@k-length",
+     "@k-jpmsh",
+     "@k-names",
+     "@k-cixue",
+     "@k-pair",
+     "@k-nested",
+     "@k-map",
+     "@k-baduanjin",
+     "@k-limits"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@desc-conclusion"
+    ]
+   },
+   "source": "cells 88-91"
+  },
+  {
+   "id": "desc-conclusion",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalDescription",
+   "label": "Style-based classifiers can indicate the likely direction of quotation among texts that share passages, well at system level and poorly for single cases; used with filtering by date and nesting they give a first source map of Jinpingmei",
+   "description": "Summary of the conclusion written for this import, not a quotation.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@k-density",
+     "@k-structural",
+     "@k-yjjs",
+     "@k-length",
+     "@k-jpmsh",
+     "@k-names",
+     "@k-cixue",
+     "@k-pair",
+     "@k-nested",
+     "@k-map",
+     "@k-baduanjin",
+     "@k-limits"
+    ],
+    "hisrepo:satisfies": [
+     "@q-direction",
+     "@q-validate",
+     "@q-map"
+    ],
+    "prov:wasGeneratedBy": "@act-colligate"
+   },
+   "source": "cells 88-91"
+  },
+  {
+   "id": "act-narrate",
+   "kind": "activity",
+   "type": "hisrepo:Narrating",
+   "label": "Writing and publishing the article in the Journal of Digital History",
+   "description": "Published 2024-10-21 in JDH vol. 3 no. 3, CC BY-NC-ND 4.0 as stated in the notebook (Crossref lists CC BY 4.0).",
+   "props": {
+    "prov:used": [
+     "@desc-conclusion",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vierthaler"
+    ],
+    "prov:generated": [
+     "@article"
+    ]
+   },
+   "source": "whole notebook; Crossref record 10.1515/jdh-2024-0003"
+  },
+  {
+   "id": "article",
+   "kind": "entity",
+   "type": "hisrepo:SecondarySource",
+   "label": "Machine-aided detection of sources in Jinpingmei: Style, text classification, and the complex textual antecedents of a late sixteenth century Chinese novel",
+   "description": "Licence: the notebook says CC BY-NC-ND 4.0, Crossref says CC BY 4.0. Pagination not given by Crossref. Bibliographic data from Crossref.",
+   "props": {
+    "schema:author": [
+     "Vierthaler, Paul"
+    ],
+    "schema:datePublished": {
+     "date": "2024-10-21"
+    },
+    "schema:isPartOf": "Journal of Digital History",
+    "schema:volumeNumber": "3",
+    "schema:issueNumber": "3",
+    "schema:publisher": "De Gruyter / C2DH, University of Luxembourg",
+    "schema:sameAs": {
+     "uri": "https://doi.org/10.1515/jdh-2024-0003"
+    },
+    "schema:url": {
+     "uri": "https://journalofdigitalhistory.org/en/article/5QKJH5KQn9r3"
+    },
+    "prov:wasDerivedFrom": [
+     "@desc-conclusion"
+    ],
+    "prov:wasGeneratedBy": "@act-narrate"
+   },
+   "source": "Crossref record 10.1515/jdh-2024-0003; cells 0-5"
+  }
+ ]
+}

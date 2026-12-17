@@ -9,6 +9,7 @@
     "displaySettings": "Display settings",
     "toDarkMode": "Switch to dark mode",
     "toLightMode": "Switch to light mode",
+    "explore": "Cross-project",
     "language": {
       "en": "English",
       "ja": "日本語"

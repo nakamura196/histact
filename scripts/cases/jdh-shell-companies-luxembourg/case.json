@@ -1,0 +1,1351 @@
+{
+ "$comment": "Hand-curated HistAct records for one JDH article. Every record carries `source`: the cell index in article.ipynb at commit 643587e88344c1b9eb203fde645a043baa4e6266 of https://github.com/jdh-observer/P8zdchqNKjw3, or a repository file. Descriptions are summaries unless quoted. Values: '@<id>' link to another record, '@ref:<Zotero key>' a cited work, {\"date\":...}, {\"uri\":...}, else text.",
+ "project": {
+  "id": "zzjdhlux",
+  "title": "JDH case: Local and global geographies. Shell companies in Luxembourg (Majerus, Wieneke & Vasques Filho)"
+ },
+ "article": {
+  "landingPage": "https://journalofdigitalhistory.org/en/article/P8zdchqNKjw3",
+  "notebookRepository": "https://github.com/jdh-observer/P8zdchqNKjw3",
+  "notebookPath": "article.ipynb",
+  "commit": "643587e88344c1b9eb203fde645a043baa4e6266"
+ },
+ "records": [
+  {
+   "id": "person-majerus",
+   "kind": "agent",
+   "type": "prov:Person",
+   "label": "Benoît Majerus",
+   "description": "Centre for Contemporary and Digital History (C2DH), University of Luxembourg (as given in the notebook).",
+   "props": {
+    "schema:sameAs": "https://orcid.org/0000-0003-4869-2061"
+   },
+   "source": "cell 1 (contributor)"
+  },
+  {
+   "id": "person-wieneke",
+   "kind": "agent",
+   "type": "prov:Person",
+   "label": "Lars Wieneke",
+   "description": "Centre for Contemporary and Digital History (C2DH), University of Luxembourg (as given in the notebook).",
+   "props": {
+    "schema:sameAs": "https://orcid.org/0000-0001-6248-8644"
+   },
+   "source": "cell 2 (contributor)"
+  },
+  {
+   "id": "person-vasques",
+   "kind": "agent",
+   "type": "prov:Person",
+   "label": "Demival Vasques Filho",
+   "description": "Centre for Contemporary and Digital History (C2DH), University of Luxembourg (as given in the notebook).",
+   "props": {
+    "schema:sameAs": "https://orcid.org/0000-0002-4552-0427"
+   },
+   "source": "cell 3 (contributor)"
+  },
+  {
+   "id": "sw-tesseract",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Tesseract OCR (via pytesseract)",
+   "description": "Optical character recognition engine, configured for French, German, Luxembourgish and English.",
+   "props": {
+    "schema:url": "https://github.com/madmaze/pytesseract",
+    "schema:softwareVersion": "pytesseract 0.3.13"
+   },
+   "source": "cells 29-30; version from requirements.txt (see Not verified)"
+  },
+  {
+   "id": "sw-pdfplumber",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "pdfplumber",
+   "description": "Converts each PDF page to an image.",
+   "props": {
+    "schema:url": "https://github.com/jsvine/pdfplumber",
+    "schema:softwareVersion": "0.11.1"
+   },
+   "source": "cell 29; version from requirements.txt"
+  },
+  {
+   "id": "sw-opencv",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "OpenCV (opencv-python)",
+   "description": "Greyscale conversion, binary thresholding and morphological detection of horizontal lines to cut pages into regions.",
+   "props": {
+    "schema:url": "https://opencv.org/",
+    "schema:softwareVersion": "4.10.0.82"
+   },
+   "source": "cells 29-31; version from requirements.txt"
+  },
+  {
+   "id": "sw-mistral",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Mistral-7B-Instruct (v0.3 for people names; v0.2 also appears in the code)",
+   "description": "Large language model used as a validator: is this string a person name? Low-randomness generation (temperature 0.2).",
+   "props": {
+    "schema:url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
+   },
+   "source": "cells 37-41 (text), cell 41 (model name in code)"
+  },
+  {
+   "id": "sw-orca",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Orca-2-7b",
+   "description": "Large language model used to extract and validate company names from register entries (temperature 0.2).",
+   "props": {
+    "schema:url": "https://huggingface.co/microsoft/Orca-2-7b"
+   },
+   "source": "cells 35-36 (text and code; the text calls it a Mistral model, the code loads microsoft/Orca-2-7b)"
+  },
+  {
+   "id": "sw-gpt2-lora",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "GPT-2 fine-tuned with LoRA (address extractor)",
+   "description": "A GPT-2 model with a custom configuration, fine-tuned with low-rank adaptation on a JSON dataset, then used to extract addresses. The training data is not in the repository.",
+   "props": {
+    "schema:url": "https://huggingface.co/docs/peft",
+    "schema:softwareVersion": "peft 0.12.0, trl 0.10.1, transformers 4.42.0"
+   },
+   "source": "cells 42-45; versions from requirements.txt"
+  },
+  {
+   "id": "sw-pyodbc",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "pyodbc + SQL Server",
+   "description": "Connection layer used to load structured output into a relational database (companies, addresses, persons, countries, messages, junction tables).",
+   "props": {
+    "schema:url": "https://github.com/mkleehammer/pyodbc",
+    "schema:softwareVersion": "5.1.0"
+   },
+   "source": "cells 51-52; version from requirements.txt"
+  },
+  {
+   "id": "sw-gpt4o",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "GPT-4o (OpenAI), geocoding fallback",
+   "description": "Asked for latitude and longitude of an address when Google/OSM lookup found nothing. 2 of the 32 geocoded addresses carry source 'openai'.",
+   "props": {
+    "schema:url": "https://openai.com/"
+   },
+   "source": "script/Geo.ipynb cell 1; data/lux_addresses_geocoded_humanloop.csv"
+  },
+  {
+   "id": "sw-folium",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "folium (HeatMapWithTime)",
+   "description": "Builds the animated heat map of addresses.",
+   "props": {
+    "schema:url": "https://python-visualization.github.io/folium/",
+    "schema:softwareVersion": "0.20.0"
+   },
+   "source": "script/Geo.ipynb cell 3; version from requirements.txt"
+  },
+  {
+   "id": "sw-matplotlib",
+   "kind": "agent",
+   "type": "prov:SoftwareAgent",
+   "label": "Matplotlib + pandas",
+   "description": "Line plots of holdings per year, employees and Panama-linked companies.",
+   "props": {
+    "schema:url": "https://matplotlib.org/",
+    "schema:softwareVersion": "matplotlib 3.9.0, pandas 2.2.2"
+   },
+   "source": "script/Figures.ipynb cells 0-13; versions from requirements.txt"
+  },
+  {
+   "id": "src-memorial-1929-60",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Mémorial of the Grand Duchy of Luxembourg, company register annexes 1929-1960",
+   "description": "The Official Journal of Luxembourg. From the Act of 10 August 1915 every company had to publish certain details, first as an annex to the Mémorial. Paper copies for 1940-1959 are in some Luxembourg libraries; 1929-1939 are on the web.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1929 – 1960"
+    }
+   },
+   "source": "cells 14, 21"
+  },
+  {
+   "id": "src-memorial-c",
+   "kind": "entity",
+   "type": "hisrepo:PrimarySource",
+   "label": "Mémorial C (company register, separate publication from 1960/61 to 2016)",
+   "description": "From 1960 the register notices got their own publication, Mémorial C. Digitised by the National Library of Luxembourg (BNL, 1961-1995, e-luxemburgensia) and published by the State on legilux.public.lu (1996-2016). Multilingual: French, German, Luxembourgish.",
+   "props": {
+    "schema:dateCreated": {
+     "date": "1961 – 2016"
+    }
+   },
+   "source": "cells 14, 18, 21"
+  },
+  {
+   "id": "ds-scans-1929-60",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Scans of the register 1929-1960 (C2DH)",
+   "description": "Scanned on a Treventus ScanRobot 2.0 MDS book scanner at C2DH, 400 dpi, TIFF. Not published.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-memorial-1929-60"
+    ]
+   },
+   "source": "cell 15"
+  },
+  {
+   "id": "ds-pdf-1961-95",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "PDF scans 1961-1995 (BNL)",
+   "description": "Digitised by the National Library of Luxembourg; the project received access through an agreement. Publicly available on e-luxemburgensia with major restrictions (no index or search, only article titles).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-memorial-c"
+    ],
+    "schema:url": "https://eluxemburgensia.lu/"
+   },
+   "source": "cell 18"
+  },
+  {
+   "id": "ds-pdf-1996-2016",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "PDF files 1996-2016 (legilux.public.lu)",
+   "description": "Downloaded as unstructured PDFs; the administration refused access to the structured data it holds for these years.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@src-memorial-c"
+    ],
+    "schema:url": "https://legilux.public.lu/"
+   },
+   "source": "cell 18"
+  },
+  {
+   "id": "ds-ocr-text",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "OCR text of 1961-2016 pages",
+   "description": "Plain text blocks produced by the extract step. Quality problems: accented characters misread, 'I.' read as 'L', 'O.' as 'Q'. Not published.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-pdf-1961-95",
+     "@ds-pdf-1996-2016"
+    ]
+   },
+   "source": "cells 29-31"
+  },
+  {
+   "id": "ds-structured",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Structured relational database of the register 1961-2016",
+   "description": "SQL Server database of companies, alternative names, addresses, persons, countries and the original description texts, linked by junction tables. The article gives roughly 3 million business descriptions (cell 20), about 350,000 people (cell 23) and, in the abstract, about 2.9 million business entries. Not published; names are personal data (GDPR section, cells 22-23).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-ocr-text"
+    ]
+   },
+   "source": "cells 20, 23, 51-52"
+  },
+  {
+   "id": "ds-holdings-1929-59",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Database of holding companies 1929-1959 (built manually)",
+   "description": "Built by hand because the scans were too distorted for the OCR pipeline and the number of businesses was small. Per street address and notary, counts per year 1929-1940 and 1945-1959. The repository holds 32 address rows (addresses01.csv), which is the aggregate behind the heat map, not the register.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-scans-1929-60"
+    ],
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/data/addresses01.csv"
+   },
+   "source": "cells 16, 56; data/addresses01.csv"
+  },
+  {
+   "id": "ds-addresses-1960-2016",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Top addresses by number of companies, 1966-2016 (one year per decade)",
+   "description": "Shell companies from 1960 are identified by the concentration of companies at one address (criterion borrowed from the EU Tax Observatory). The repository file has 54 addresses with counts for 1966, 1976, 1986, 1996, 2006, 2016, with coordinates.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-structured"
+    ],
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/data/addresses02.csv"
+   },
+   "source": "cells 56, 62-63; data/addresses02.csv"
+  },
+  {
+   "id": "ds-geocoded",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Geocoded addresses (Google/OSM hints, GPT-4o fallback, human check)",
+   "description": "Coordinates for the 1929-1959 addresses, with the OSM and Google search links so a person can check each one. The file name says 'humanloop', but the notebook does not record who checked what.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-holdings-1929-59"
+    ],
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/data/lux_addresses_geocoded_humanloop.csv"
+   },
+   "source": "script/Geo.ipynb cell 1; data/lux_addresses_geocoded_humanloop.csv"
+  },
+  {
+   "id": "ds-holdings-series",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Holding companies created per year, 1960-1988",
+   "description": "Yearly counts used for Figure 6. Origin of the counts is not stated in the article.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-structured"
+    ],
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/data/holdings01.csv"
+   },
+   "source": "cell 82; data/holdings01.csv"
+  },
+  {
+   "id": "ds-employees",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Employees in the financial centre of Luxembourg, from 1985",
+   "description": "Yearly counts (thousands) used for Figure 4. The article does not say where the numbers come from; this is not the company register.",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/data/employees01.csv"
+   },
+   "source": "cell 65; data/employees01.csv"
+  },
+  {
+   "id": "ds-treasure",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "'Treasure island' corpus: companies linked to tax-haven countries, 1961-2016",
+   "description": "Companies whose entries mention a country on James Hines's list of 52 'treasure islands' (plus Curaçao). Share of countries per decade is Table 1. Not published.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-structured"
+    ]
+   },
+   "source": "cells 70-72"
+  },
+  {
+   "id": "ds-panama",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Share of treasure-island companies with a Panama reference, per year",
+   "description": "Columns: year, number of companies, percentage. 43 rows in the repository.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-treasure"
+    ],
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/data/panama.csv"
+   },
+   "source": "cell 80; data/panama.csv"
+  },
+  {
+   "id": "tab1",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Table 1: five most represented countries in the 'tax haven corpus', per decade",
+   "description": "Switzerland first in every decade: 61.15% (1961-69), 64.50%, 47.71%, 27.82%, 19.80%, 21.66% (2010-16). Others vary: Panama 13.19% (1980-89), British Virgin Islands 11.49% (2000-09), Jersey 10.41%, Cayman Islands 9.76% and Ireland 9.04% (2010-16).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-treasure"
+    ]
+   },
+   "source": "cell 71"
+  },
+  {
+   "id": "tab2",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Table 2: five most represented Swiss cantons (1961-2016)",
+   "description": "Geneva 34.81%, Zurich 33.08%, Zug 12.49%, Bern 3.91%, Ticino 2.15%.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-treasure"
+    ]
+   },
+   "source": "cell 73"
+  },
+  {
+   "id": "tab3",
+   "kind": "entity",
+   "type": "schema:Dataset",
+   "label": "Table 3: share of the treasure-island corpus with a reference to Niue, 1995-2006",
+   "description": "0% in 1995, rising to 4.78% (2000) and 4.79% (2001), then 0.68% in 2006.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-treasure"
+    ]
+   },
+   "source": "cell 91"
+  },
+  {
+   "id": "code-notebook",
+   "kind": "entity",
+   "type": "schema:SoftwareSourceCode",
+   "label": "article.ipynb (article notebook with ETL code)",
+   "description": "The article as one Jupyter notebook (104 cells). Contains the narrative, the hermeneutics layer and the code of the ETL workflow (cells 28-52). The code cells carry no outputs for the pipeline and cannot be run without the unpublished PDFs, models and database. One code cell contains a hard-coded Hugging Face access token; it is not reproduced here and should be revoked by the authors.",
+   "props": {
+    "schema:codeRepository": {
+     "uri": "https://github.com/jdh-observer/P8zdchqNKjw3"
+    },
+    "schema:version": "commit 643587e (merge of 2026-09-21)",
+    "schema:programmingLanguage": "Python (requirements.txt pins pandas 2.2.2, transformers 4.42.0, torch 2.4.0; runtime.txt says 3.7, the report flags a mismatch)",
+    "prov:wasAttributedTo": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ]
+   },
+   "source": "repository README.md, requirements.txt, runtime.txt; cells 17-52"
+  },
+  {
+   "id": "code-scripts",
+   "kind": "entity",
+   "type": "schema:SoftwareSourceCode",
+   "label": "script/Figures.ipynb and script/Geo.ipynb",
+   "description": "Figures.ipynb draws Figures 4-6 from three CSV files. Geo.ipynb geocodes the 1929-1959 addresses (Google/OSM, GPT-4o fallback) and builds the animated heat map (Figure 3) with folium.",
+   "props": {
+    "schema:codeRepository": {
+     "uri": "https://github.com/jdh-observer/P8zdchqNKjw3/tree/643587e88344c1b9eb203fde645a043baa4e6266/script"
+    },
+    "prov:wasAttributedTo": [
+     "@person-wieneke",
+     "@person-vasques"
+    ]
+   },
+   "source": "repository directory script/"
+  },
+  {
+   "id": "q-local",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "How were shell companies positioned in the local geography of Luxembourg City, and how did this change between 1929 and 2016?",
+   "source": "cell 12"
+  },
+  {
+   "id": "q-global",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "How were Luxembourg's shell companies linked to other offshore centres in larger global tax chains?",
+   "source": "cell 12"
+  },
+  {
+   "id": "q-actors",
+   "kind": "entity",
+   "type": "hisrepo:Question",
+   "label": "Who were the financial service providers behind shell companies (beyond banks)?",
+   "source": "cells 12, 101 (inferred: the introduction says banks are not the only actors; the question is not phrased as a question in the article)"
+  },
+  {
+   "id": "act-problematizing",
+   "kind": "activity",
+   "type": "hisrepo:Problematizing",
+   "label": "Framing the problem: shell companies as infrastructure of the Luxembourg offshore centre",
+   "description": "Starts from the EU 'Unshell' Directive (December 2021, proposed as ATAD 3), defines shell companies as lacking economic substance, notes that geographers studied the Luxembourg financial centre but historians concentrated on banks, and proposes company registers as a source for a parallel geography of the sector.",
+   "props": {
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@q-local",
+     "@q-global",
+     "@q-actors"
+    ]
+   },
+   "citingFromCells": [
+    9,
+    12
+   ],
+   "source": "cells 9-12 (Introduction)"
+  },
+  {
+   "id": "act-collect-scan",
+   "kind": "activity",
+   "type": "hisrepo:Collecting",
+   "label": "Scanning the register 1929-1960",
+   "description": "Book scanner at C2DH. Papers from 1940-1959 come from libraries in Luxembourg.",
+   "props": {
+    "prov:used": [
+     "@src-memorial-1929-60"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus"
+    ],
+    "prov:generated": [
+     "@ds-scans-1929-60"
+    ]
+   },
+   "source": "cell 15"
+  },
+  {
+   "id": "act-collect-bnl",
+   "kind": "activity",
+   "type": "hisrepo:Collecting",
+   "label": "Obtaining the BNL scans 1961-1995 through an agreement",
+   "description": "Access through an agreement with the National Library of Luxembourg. The article notes that the BNL imposes stricter protections on the older data than the State does for 1996-2016.",
+   "props": {
+    "prov:used": [
+     "@src-memorial-c"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus"
+    ],
+    "prov:generated": [
+     "@ds-pdf-1961-95"
+    ]
+   },
+   "source": "cell 18"
+  },
+  {
+   "id": "act-collect-legilux",
+   "kind": "activity",
+   "type": "hisrepo:Collecting",
+   "label": "Downloading the PDFs 1996-2016 from legilux.public.lu",
+   "description": "The administration refused access to its structured data, so only PDFs were taken.",
+   "props": {
+    "prov:used": [
+     "@src-memorial-c"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus"
+    ],
+    "prov:generated": [
+     "@ds-pdf-1996-2016"
+    ]
+   },
+   "source": "cell 18"
+  },
+  {
+   "id": "act-gdpr",
+   "kind": "activity",
+   "type": "hisrepo:Problematizing",
+   "label": "Deciding how to handle personal data under the GDPR",
+   "description": "Register entries name about 350,000 people. Asking for consent is judged disproportionate; pseudonymisation would defeat the aim (uncovering networks). Decision: names of service providers such as notaries, lawyers and bankers may be published if the argument needs it; a 'Your section' page on the project site lets people correct their data. This is an ethical and legal step with no HisRePO class of its own (see gaps).",
+   "props": {
+    "prov:wasAssociatedWith": [
+     "@person-majerus"
+    ],
+    "prov:used": [
+     "@ds-structured"
+    ]
+   },
+   "citingFromCells": [
+    22,
+    23
+   ],
+   "source": "cells 22-23"
+  },
+  {
+   "id": "act-manual",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Building the holdings database 1929-1959 by hand",
+   "description": "OCR was not used because margins split entries, pages were skewed, and the number of businesses was small. Which person did the transcription is not stated.",
+   "props": {
+    "prov:used": [
+     "@ds-scans-1929-60"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus"
+    ],
+    "prov:generated": [
+     "@ds-holdings-1929-59"
+    ],
+    "hisrepo:appliedMethod": "Manual transcription of holding companies and their addresses; notaries and banks identified from the entries."
+   },
+   "source": "cell 16"
+  },
+  {
+   "id": "act-extract",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "ETL step 1, Extract: OCR of the PDFs 1961-2016",
+   "description": "Pages to images (pdfplumber), greyscale and binary thresholding, morphological detection of horizontal lines to cut regions, Tesseract OCR in four languages, regions reassembled into blocks and saved as text. Matplotlib used to check pages visually.",
+   "props": {
+    "prov:used": [
+     "@ds-pdf-1961-95",
+     "@ds-pdf-1996-2016",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-wieneke",
+     "@person-vasques",
+     "@sw-pdfplumber",
+     "@sw-opencv",
+     "@sw-tesseract"
+    ],
+    "prov:generated": [
+     "@ds-ocr-text"
+    ],
+    "hisrepo:appliedMethod": "2D line detection to segment the page, then multilingual OCR.",
+    "hisrepo:appliedAlgorithm": "Greyscale + binary threshold; morphological operations for horizontal lines; Tesseract languages fra, deu, ltz, eng."
+   },
+   "source": "cells 25, 28-32"
+  },
+  {
+   "id": "act-postclean",
+   "kind": "activity",
+   "type": "hisrepo:SourceEditing",
+   "label": "Post-cleaning OCR text with LLMs and human review",
+   "description": "Generative AI plus human review to repair OCR errors. At about 30 seconds per correction, cleaning all ~3 million descriptions by hand would take about three years, so some inaccuracy remains. Which LLM was used for this step is not stated (the models in cells 35-45 are for extraction).",
+   "props": {
+    "prov:used": [
+     "@ds-ocr-text"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@ds-ocr-text"
+    ],
+    "hisrepo:appliedMethod": "LLM-assisted correction followed by human review of part of the data."
+   },
+   "source": "cell 20"
+  },
+  {
+   "id": "act-transform",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "ETL step 2, Transform: named-entity extraction with LLMs and rules",
+   "description": "Five sub-steps: company names (Orca-2-7b with regex clean-up), person names (regex candidates validated by Mistral-7B-Instruct), addresses (GPT-2 fine-tuned with LoRA), country names (multilingual dictionary and regex), removal of titles from person names (multilingual list). The delimiter '&&&****&&&' separates fields in the intermediate text file.",
+   "props": {
+    "prov:used": [
+     "@ds-ocr-text",
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-wieneke",
+     "@person-vasques",
+     "@sw-orca",
+     "@sw-mistral",
+     "@sw-gpt2-lora"
+    ],
+    "prov:generated": [
+     "@ds-structured"
+    ],
+    "hisrepo:appliedMethod": "Named-entity recognition by prompted LLMs, a fine-tuned small model and dictionaries.",
+    "hisrepo:appliedAlgorithm": "Orca-2-7b and Mistral-7B-Instruct-v0.3 with temperature 0.2 and max_new_tokens 30-50; GPT-2 LoRA address extractor, temperature 0.1, max_new_tokens 500."
+   },
+   "source": "cells 34-49"
+  },
+  {
+   "id": "act-load",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "ETL step 3, Load: writing entities and relations into SQL Server",
+   "description": "Existing records preloaded into dictionaries; entities inserted only if new; junction tables for many-to-many relations; descriptions stored in a messages table.",
+   "props": {
+    "prov:used": [
+     "@code-notebook"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-wieneke",
+     "@sw-pyodbc"
+    ],
+    "prov:generated": [
+     "@ds-structured"
+    ]
+   },
+   "source": "cells 51-52"
+  },
+  {
+   "id": "fig2",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 2: Schematic of a standard ETL workflow",
+   "description": "Caption (summary): extract = reading scans and capturing a business description per company; transform = named-entity recognition; load = saving the structured output and descriptions in a database.",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/media/etl-schematic.png"
+   },
+   "source": "cell 26"
+  },
+  {
+   "id": "fig1",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 1: Distorted and skewed scanned pages",
+   "description": "Caption (quoted): \"Distorted and skewed scanned pages, tilting either left or right.\" Shows why OCR failed for 1929-1960.",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/media/source-challenge.png",
+    "prov:wasDerivedFrom": [
+     "@ds-scans-1929-60"
+    ]
+   },
+   "source": "cell 17"
+  },
+  {
+   "id": "act-geocode",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Geocoding the 1929-1959 addresses",
+   "description": "Each address is looked up via Google/OSM hints; if nothing is found, GPT-4o is asked for coordinates (2 of 32 rows). A column with OSM and Google links supports checking by a person. The results of the human check are not recorded.",
+   "props": {
+    "prov:used": [
+     "@ds-holdings-1929-59",
+     "@code-scripts"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-vasques",
+     "@sw-gpt4o"
+    ],
+    "prov:generated": [
+     "@ds-geocoded"
+    ],
+    "hisrepo:appliedMethod": "Rule-based lookup with an LLM fallback and human-in-the-loop verification links."
+   },
+   "citing": [
+    "@ref:6915743/SFBR28VT"
+   ],
+   "source": "script/Geo.ipynb cell 1"
+  },
+  {
+   "id": "act-identify-1960",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Identifying shell companies after 1960 by address concentration",
+   "description": "The more companies are registered at one address, the more likely they are shell companies; the criterion is taken from the EU Tax Observatory (Aliprandi et al. 2024). The threshold used to select the 54 addresses is not stated.",
+   "props": {
+    "prov:used": [
+     "@ds-structured"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke"
+    ],
+    "prov:generated": [
+     "@ds-addresses-1960-2016"
+    ],
+    "hisrepo:appliedMethod": "Count of companies per address; top addresses per year."
+   },
+   "citing": [
+    "@ref:6915743/SFBR28VT"
+   ],
+   "source": "cells 56, 62"
+  },
+  {
+   "id": "act-treasure",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Building the 'treasure island' corpus and the country tables",
+   "description": "Companies whose entries mention one of the 52 'treasure islands' on James Hines's 2010 list (plus Curaçao) are kept; shares per decade and Swiss canton are computed.",
+   "props": {
+    "prov:used": [
+     "@ds-structured"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke"
+    ],
+    "prov:generated": [
+     "@ds-treasure",
+     "@tab1",
+     "@tab2"
+    ],
+    "hisrepo:appliedMethod": "Cross-referencing country mentions with a published list of tax havens."
+   },
+   "source": "cells 70-73"
+  },
+  {
+   "id": "act-network",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Network measures on notaries, fiduciaries and sham directors (Niue and Panama)",
+   "description": "Persons are ranked by 'weighted degree' (e.g. Norbert Muller 1387, Leticia Montoya 1309). The network, its definition of an edge and the code are not in the notebook or repository.",
+   "props": {
+    "prov:used": [
+     "@ds-structured"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus"
+    ],
+    "hisrepo:appliedMethod": "Weighted degree in a person-company network (only stated by the figures quoted in the text)."
+   },
+   "source": "cells 87, 94-95"
+  },
+  {
+   "id": "act-fig3",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 3",
+   "props": {
+    "prov:used": [
+     "@ds-geocoded",
+     "@ds-addresses-1960-2016",
+     "@code-scripts"
+    ],
+    "prov:wasAssociatedWith": [
+     "@sw-folium"
+    ],
+    "prov:generated": [
+     "@fig3"
+    ]
+   },
+   "source": "cell 57; script/Geo.ipynb cell 3"
+  },
+  {
+   "id": "fig3",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 3: Animated heat map of financial addresses in Luxembourg City, 1929-2016",
+   "description": "Caption (summary): time-series heat map over eight periods (1929-39, 1945-59, then 1966, 1976, 1986, 1996, 2006, 2016); blue low intensity to red high. The heat map repeats an address once per company, so intensity is a count of companies. This is an interactive HTML file, not a PNG.",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/media/heatmap_temporal_all.html",
+    "prov:wasDerivedFrom": [
+     "@ds-geocoded",
+     "@ds-addresses-1960-2016"
+    ]
+   },
+   "source": "cell 57 (jdh caption metadata)"
+  },
+  {
+   "id": "act-fig4",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 4",
+   "props": {
+    "prov:used": [
+     "@ds-employees",
+     "@code-scripts"
+    ],
+    "prov:wasAssociatedWith": [
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig4"
+    ]
+   },
+   "source": "cell 65; script/Figures.ipynb cells 5-9"
+  },
+  {
+   "id": "fig4",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 4: Number of employees in the financial centre of Luxembourg",
+   "description": "Caption (quoted): \"Evolution of the number of employees in the financial center of Luxembourg.\"",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/media/employees-evolution.png",
+    "prov:wasDerivedFrom": [
+     "@ds-employees"
+    ]
+   },
+   "source": "cell 65 (jdh caption metadata)"
+  },
+  {
+   "id": "act-fig5",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 5",
+   "props": {
+    "prov:used": [
+     "@ds-panama",
+     "@code-scripts"
+    ],
+    "prov:wasAssociatedWith": [
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig5"
+    ]
+   },
+   "source": "cell 80; script/Figures.ipynb cells 10-13"
+  },
+  {
+   "id": "fig5",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 5: Percentage of companies with a reference to Panama in the treasure island corpus",
+   "description": "Caption (quoted): \"Percentage of companies with a reference to Panama in the treasure island corpus.\" Plots number and percentage on two axes.",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/media/panama-evolution.png",
+    "prov:wasDerivedFrom": [
+     "@ds-panama"
+    ]
+   },
+   "source": "cell 80 (jdh caption metadata)"
+  },
+  {
+   "id": "act-fig6",
+   "kind": "activity",
+   "type": "hisrepo:Extracting",
+   "label": "Making Figure 6",
+   "props": {
+    "prov:used": [
+     "@ds-holdings-series",
+     "@code-scripts"
+    ],
+    "prov:wasAssociatedWith": [
+     "@sw-matplotlib"
+    ],
+    "prov:generated": [
+     "@fig6"
+    ]
+   },
+   "source": "cell 82; script/Figures.ipynb cells 1-4"
+  },
+  {
+   "id": "fig6",
+   "kind": "entity",
+   "type": "schema:ImageObject",
+   "label": "Figure 6: Number of holding companies created in Luxembourg between 1960 and 1988",
+   "description": "Caption (quoted): \"Number of holding companies created in Luxembourg between 1960 and 1988.\" Referenced in the text as Fig. 6 (cell 81).",
+   "props": {
+    "schema:url": "https://github.com/jdh-observer/P8zdchqNKjw3/blob/643587e88344c1b9eb203fde645a043baa4e6266/media/holdings-evolution.png",
+    "prov:wasDerivedFrom": [
+     "@ds-holdings-series"
+    ]
+   },
+   "source": "cell 82 (jdh caption metadata)"
+  },
+  {
+   "id": "act-i-1929",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figure 3 for 1929-1960: where holdings were domiciled",
+   "props": {
+    "prov:used": [
+     "@fig3",
+     "@ds-holdings-1929-59"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@k-hyperlocal",
+     "@k-banks",
+     "@k-ww2"
+    ]
+   },
+   "citingFromCells": [
+    58,
+    60
+   ],
+   "source": "cells 58-60"
+  },
+  {
+   "id": "k-hyperlocal",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "In the interwar period holding companies were hyper-localised: most had their seat within one kilometre of Boulevard Royal",
+   "description": "The avenue was built in the 1870s after the fortress was dismantled; the city had about 50,000 inhabitants.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig3"
+    ]
+   },
+   "source": "cell 58"
+  },
+  {
+   "id": "k-banks",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Before 1939 domiciliation was dominated by banks, with notaries (above all Paul Kuborn, nearly a quarter of holdings) as second group",
+   "description": "Four of the five most used addresses 1929-1939 are banks. Shares of holdings with known address: BIL 42%, Banque Commerciale 19%, Banque Lévy 14%, BGL 6% (from 1936). Five of 32 notaries specialised in holding deeds.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-holdings-1929-59",
+     "@ds-geocoded"
+    ]
+   },
+   "source": "cell 59"
+  },
+  {
+   "id": "k-ww2",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The Second World War did not change the geography of domiciliation",
+   "description": "German occupiers did not touch the holding regime; some banks closed or were placed under trusteeship; notaries kept offering domiciliation.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-holdings-1929-59"
+    ]
+   },
+   "source": "cell 60"
+  },
+  {
+   "id": "act-i-local",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figures 3-4 for 1960-2016: shift away from the historic centre",
+   "props": {
+    "prov:used": [
+     "@fig3",
+     "@fig4",
+     "@ds-addresses-1960-2016",
+     "@ds-employees"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@k-shift",
+     "@k-diversif",
+     "@k-periph"
+    ]
+   },
+   "citingFromCells": [
+    62,
+    67
+   ],
+   "source": "cells 62-67"
+  },
+  {
+   "id": "k-shift",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "From the 1980s shell-company addresses spread beyond Boulevard Royal to Kirchberg, Limpertsberg and Gasperich; by the 2010s only three of the 20 main addresses were in the historic centre",
+   "description": "The four most used addresses in the 2010s are in Gasperich. Domiciliation firms often arrive first in a new district.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig3",
+     "@ds-addresses-1960-2016"
+    ]
+   },
+   "source": "cells 62-64"
+  },
+  {
+   "id": "k-diversif",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The 1999 law on domiciliation agents pushed banks, lawyers and auditors to outsource domiciliation to new subsidiaries and specialised fiduciaries",
+   "description": "Examples: Experta (BIL, 2002), Alter Domus (PwC, 2004), Arendt Services (2009).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-addresses-1960-2016"
+    ]
+   },
+   "source": "cell 66"
+  },
+  {
+   "id": "k-periph",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Domiciliation became peripheral because it was seen as less prestigious, though it employed about 2,600 people and added 400 million euros (0.9% of GDP, one study)",
+   "description": "The employment and value-added numbers come from a 2014 study by an economist cited in the text, not from this research.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig4"
+    ]
+   },
+   "source": "cell 67"
+  },
+  {
+   "id": "act-i-global",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Tables 1-2: Luxembourg in the global geography of domiciliation",
+   "props": {
+    "prov:used": [
+     "@tab1",
+     "@tab2"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@k-swiss",
+     "@k-bvi",
+     "@k-lebanon"
+    ]
+   },
+   "citingFromCells": [
+    69,
+    76
+   ],
+   "source": "cells 69-76"
+  },
+  {
+   "id": "k-swiss",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Switzerland stays the main partner in every decade 1961-2016, though its share falls from 61% to about 20%",
+   "description": "Geneva and Zurich account for about two thirds of Swiss links.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tab1",
+     "@tab2"
+    ]
+   },
+   "source": "cells 72-73"
+  },
+  {
+   "id": "k-bvi",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "New hubs enter as they rise: the British Virgin Islands (about 11% in 2000-09) and Ireland (about 8-9% in the 1990s and 2010s)",
+   "description": "Links the BVI figures to its International Business Companies Act and Ireland's International Financial Services Centre (1987).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tab1"
+    ]
+   },
+   "source": "cell 74"
+  },
+  {
+   "id": "k-lebanon",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Lebanon's temporary presence reflects Beirut's role as a petrodollar hub in the 1970s",
+   "description": "The article gives the war from 1975 to 1990 as the cause of the decline.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tab1"
+    ]
+   },
+   "source": "cell 75"
+  },
+  {
+   "id": "act-i-panama",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Figures 5-6 and the Panama cases",
+   "props": {
+    "prov:used": [
+     "@fig5",
+     "@fig6",
+     "@ds-panama"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@k-panama-rise",
+     "@k-panama-bias",
+     "@k-hidden"
+    ]
+   },
+   "citingFromCells": [
+    78,
+    88
+   ],
+   "source": "cells 77-88"
+  },
+  {
+   "id": "k-panama-rise",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Panama-linked companies rose from the 1980s, when Panama sold domiciliation, matching Luxembourg's own growth in domiciliation from the late 1960s",
+   "description": "First Panama mention in the register is 1939; Mossack Fonseca opened in Luxembourg officially in 1988 but had been present since 1981.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@fig5",
+     "@fig6"
+    ]
+   },
+   "source": "cells 78-83"
+  },
+  {
+   "id": "k-panama-bias",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The Panama Papers list is biased because it covers only Mossack Fonseca; the register shows other Panamanian firms in Luxembourg",
+   "description": "Algocal (1985), Arifa (branch 1993) and Morgan & Morgan appear with Luxembourg lawyers.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@ds-structured"
+    ]
+   },
+   "source": "cells 84-85"
+  },
+  {
+   "id": "k-hidden",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Notaries and fiduciaries are the 'hidden helpers' of global tax chains: two notaries are involved in almost a quarter of Panama-linked companies",
+   "description": "Joseph Elvinger and Jean Seckler; Fiducenter (founded 1980) is a key fiduciary. The quarter share is stated in the text; the computation is not shown.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@act-network"
+    ]
+   },
+   "source": "cells 86-88"
+  },
+  {
+   "id": "act-i-niue",
+   "kind": "activity",
+   "type": "hisrepo:Interpreting",
+   "label": "Reading Table 3 and the Niue case",
+   "props": {
+    "prov:used": [
+     "@tab3"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@k-niue",
+     "@k-niue-micro"
+    ]
+   },
+   "citingFromCells": [
+    90,
+    97
+   ],
+   "source": "cells 89-97"
+  },
+  {
+   "id": "k-niue",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "Niue appears in the Luxembourg register only for a few years (peak 4.8% in 2001) because Mossack Fonseca drafted its offshore law and a monopoly from the early 1990s; international pressure ended it by 2002",
+   "description": "Sources for the Niue story are cited secondary works (Van Fossen, Fischer, Chambost).",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tab3"
+    ]
+   },
+   "source": "cells 90-93"
+  },
+  {
+   "id": "k-niue-micro",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalKnowledge",
+   "label": "The Niue links form a microhistory of domiciliation: small notaries, mostly women representatives, and sham directors working for law firms in Panama and the BVI",
+   "description": "Sham directors such as Leticia Montoya (weighted degree 1309, at least 3,200 companies) are invisible in the history of the financial centre.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@tab3",
+     "@act-network"
+    ]
+   },
+   "source": "cells 94-97"
+  },
+  {
+   "id": "desc-conclusion",
+   "kind": "entity",
+   "type": "hisrepo:HistoricalDescription",
+   "label": "Shell companies are a core function of the Luxembourg offshore centre since the 1930s; their local geography moved from one avenue to several districts, their global geography from Switzerland to a changing set of hubs, and 'hidden helpers' sustained the system",
+   "description": "Summary of the conclusion. The article itself calls the result an initial mapping and says transfer processes remain underexplored and the view is one-sided because only Luxembourgish sources were used.",
+   "props": {
+    "prov:wasDerivedFrom": [
+     "@k-hyperlocal",
+     "@k-banks",
+     "@k-ww2",
+     "@k-shift",
+     "@k-diversif",
+     "@k-periph",
+     "@k-swiss",
+     "@k-bvi",
+     "@k-lebanon",
+     "@k-panama-rise",
+     "@k-panama-bias",
+     "@k-hidden",
+     "@k-niue",
+     "@k-niue-micro"
+    ],
+    "hisrepo:satisfies": [
+     "@q-local",
+     "@q-global",
+     "@q-actors"
+    ],
+    "prov:wasGeneratedBy": "@act-colligating"
+   },
+   "source": "cells 99-101"
+  },
+  {
+   "id": "act-colligating",
+   "kind": "activity",
+   "type": "hisrepo:Colligating",
+   "label": "Drawing the conclusions",
+   "props": {
+    "prov:used": [
+     "@k-hyperlocal",
+     "@k-banks",
+     "@k-ww2",
+     "@k-shift",
+     "@k-diversif",
+     "@k-periph",
+     "@k-swiss",
+     "@k-bvi",
+     "@k-lebanon",
+     "@k-panama-rise",
+     "@k-panama-bias",
+     "@k-hidden",
+     "@k-niue",
+     "@k-niue-micro"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@desc-conclusion"
+    ]
+   },
+   "source": "cells 98-101"
+  },
+  {
+   "id": "act-narrating",
+   "kind": "activity",
+   "type": "hisrepo:Narrating",
+   "label": "Writing the article for the Journal of Digital History",
+   "description": "Narrative, hermeneutics and code in one notebook, as the JDH format requires. Publication status and date could not be verified (see note).",
+   "props": {
+    "prov:used": [
+     "@desc-conclusion",
+     "@code-notebook",
+     "@code-scripts"
+    ],
+    "prov:wasAssociatedWith": [
+     "@person-majerus",
+     "@person-wieneke",
+     "@person-vasques"
+    ],
+    "prov:generated": [
+     "@article"
+    ]
+   },
+   "citingFromCells": [
+    22,
+    101
+   ],
+   "source": "whole notebook; cells 0-12"
+  },
+  {
+   "id": "article",
+   "kind": "entity",
+   "type": "hisrepo:SecondarySource",
+   "label": "Local and global geographies. Shell companies in Luxembourg (1929-2016)",
+   "description": "Authors Benoît Majerus, Lars Wieneke, Demival Vasques Filho (C2DH, University of Luxembourg). Journal of Digital History, published by De Gruyter with C2DH; licence line in the notebook is CC BY-NC-ND 4.0 with a placeholder copyright holder. No DOI, volume, issue or year was found (not in Crossref on 2026-12-09; the article page is a script-rendered page that could not be read). The repository README holds the abstract.",
+   "props": {
+    "schema:author": [
+     "Majerus, Benoît",
+     "Wieneke, Lars",
+     "Vasques Filho, Demival"
+    ],
+    "schema:isPartOf": "Journal of Digital History",
+    "schema:url": {
+     "uri": "https://journalofdigitalhistory.org/en/article/P8zdchqNKjw3"
+    },
+    "prov:wasDerivedFrom": [
+     "@desc-conclusion"
+    ],
+    "prov:wasGeneratedBy": "@act-narrating"
+   },
+   "source": "cells 0-7; repository README.md"
+  }
+ ]
+}

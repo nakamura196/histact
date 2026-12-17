@@ -613,3 +613,24 @@ HISTACT_URL=http://localhost:3121 HISTACT_API_KEY=$(DEV_USER_ID=demouser npm run
 ```
 
 RDM なし・あり・別人のトークン（何も書き込まずに止まる）・ノートブックのセル・RDM のトークンだけ・別人／期限切れの RDM トークン・RDF の書き出しを確かめます。
+
+---
+
+## 9. 複数プロジェクト横断比較（`/api/cross-project/compare`）と全体プロセス図
+
+閲覧権限のある複数プロジェクト（論文）を横断し、共通のソフトウェア・史料・データセット・引用文献・場所・人物・作業と、各プロジェクトでそこから導かれた知見・叙述（`hisrepo:HistoricalKnowledge` / `hisrepo:HistoricalDescription`）を Postgres のみで比較できます（トリプルストア不使用）。
+
+```zsh
+curl -H "Authorization: Bearer $HISREPO_API_KEY" \
+  "https://histact.ldas.jp/api/cross-project/compare?q=pandas&category=software&minProjects=2"
+```
+
+| クエリ引数 | 意味 |
+|---|---|
+| `q` | 名称・URL の絞り込み（任意、200 文字まで） |
+| `category` | `software` / `source` / `cited` / `place` / `agent` / `activity` / `other`（任意） |
+| `minProjects` | 共通要素とみなす最小プロジェクト数（1〜50、既定 `2`） |
+| `project` | 対象プロジェクト ID（繰り返し指定可。省略時は閲覧権限のある参加プロジェクト全体） |
+| `limit` | 返すグループ数の上限（1〜200、既定 `100`） |
+
+また、`GET /api/projects/{id}/activities/network` は `includeCitations=1` を付けると引用文献（`hisrepo:citing`）と CiTO 関係（`cito:supports` / `qualifies` / `disputes`）も含めて返します（既定は `false`）。画面「研究の構造」の「プロセス図」タブがこのオプションを使ってプロジェクト全体の研究フローを俯瞰表示します。
